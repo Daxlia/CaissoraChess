@@ -155,6 +155,28 @@ const MIGRATIONS: &[&str] = &[
         data       TEXT NOT NULL
     ) WITHOUT ROWID;
     ",
+    // v5: memoria delle aperture (repertorio personale, ripetizione spaziata, riconoscimento)
+    "
+    CREATE TABLE memory_cards (
+        opening_id    INTEGER NOT NULL REFERENCES openings(id) ON DELETE CASCADE,
+        colour        TEXT NOT NULL CHECK (colour IN ('w','b')),
+        ease          REAL NOT NULL DEFAULT 2.5,
+        interval_days REAL NOT NULL DEFAULT 0,
+        due_at        INTEGER NOT NULL,
+        reps          INTEGER NOT NULL DEFAULT 0,
+        lapses        INTEGER NOT NULL DEFAULT 0,
+        attempts      INTEGER NOT NULL DEFAULT 0,
+        successes     INTEGER NOT NULL DEFAULT 0,
+        last_at       INTEGER,
+        PRIMARY KEY (opening_id, colour)
+    ) WITHOUT ROWID;
+    CREATE INDEX idx_memory_due ON memory_cards(due_at);
+    CREATE TABLE memory_recognition (
+        opening_id INTEGER PRIMARY KEY NOT NULL REFERENCES openings(id) ON DELETE CASCADE,
+        seen       INTEGER NOT NULL DEFAULT 0,
+        correct    INTEGER NOT NULL DEFAULT 0
+    );
+    ",
 ];
 
 pub fn latest_version() -> u32 {

@@ -181,3 +181,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; } label.field > s
 .study > .col:first-child { position: sticky; top: 16px; }
 a { color: var(--accent-text, var(--accent)); text-underline-offset: 2px; }
 .study-side .row { flex-wrap: wrap; }
+
+/* memoria delle aperture */
+.row.between { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }

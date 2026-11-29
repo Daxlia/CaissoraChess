@@ -5,6 +5,7 @@ use caissora_core::{
     engine::{parse::Score, spawn_process, Engine, GoParams, Position},
     analysis::{self, PlyEval}, historical::{self, Query as HistQuery},
     puzzle::{self, PuzzleSession, Step, PARTITIONS}, puzzle_index::PuzzleIndex, puzzle_store::{self, Query as PuzzleQuery}, theme, adaptive, personality::{self, Style},
+    memory,
     openings::{self, Opening, Practice, PracticeMode, Verdict, OPENINGS_URL},
 };
 use serde::Serialize;
@@ -221,6 +222,59 @@ pub fn practice_move(state: State<'_, AppState>, uci: String) -> Res<PracticeSte
 #[tauri::command]
 pub fn practice_hint(state: State<'_, AppState>) -> Res<Option<(String, String)>> {
     Ok(state.practice.lock().unwrap().as_ref().ok_or("no practice session")?.hint())
+}
+
+// ------------------------------------------------------------------ memoria delle aperture
+
+fn now_secs() -> i64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0)
+}
+
+#[tauri::command]
+pub fn memory_summary(state: State<'_, AppState>) -> Res<memory::Summary> {
+    memory::summary(&state.db.lock().unwrap(), now_secs()).map_err(s)
+}
+
+#[tauri::command]
+pub fn memory_add(state: State<'_, AppState>, opening_id: i64, colour: String) -> Res<()> {
+    memory::add(&state.db.lock().unwrap(), opening_id, &colour, now_secs()).map_err(s)
+}
+
+#[tauri::command]
+pub fn memory_remove(state: State<'_, AppState>, opening_id: i64, colour: String) -> Res<()> {
+    memory::remove(&state.db.lock().unwrap(), opening_id, &colour).map_err(s)
+}
+
+#[tauri::command]
+pub fn memory_repertoire(state: State<'_, AppState>) -> Res<Vec<memory::Card>> {
+    memory::repertoire(&state.db.lock().unwrap(), now_secs()).map_err(s)
+}
+
+#[tauri::command]
+pub fn memory_due(state: State<'_, AppState>, limit: Option<usize>) -> Res<Vec<memory::Card>> {
+    memory::due(&state.db.lock().unwrap(), now_secs(), limit.unwrap_or(20).min(200)).map_err(s)
+}
+
+#[tauri::command]
+pub fn memory_grade(state: State<'_, AppState>, opening_id: i64, colour: String, outcome: String) -> Res<memory::Card> {
+    let o = memory::Outcome::parse(&outcome).map_err(s)?;
+    memory::grade(&state.db.lock().unwrap(), opening_id, &colour, o, now_secs()).map_err(s)
+}
+
+#[tauri::command]
+pub fn memory_least_known(state: State<'_, AppState>, limit: Option<usize>) -> Res<Vec<memory::Card>> {
+    memory::least_known(&state.db.lock().unwrap(), now_secs(), limit.unwrap_or(10).min(100)).map_err(s)
+}
+
+#[tauri::command]
+pub fn memory_question(state: State<'_, AppState>, from_repertoire: bool) -> Res<memory::Question> {
+    let seed = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos() as u64).unwrap_or(1);
+    memory::question(&state.db.lock().unwrap(), seed, from_repertoire).map_err(s)
+}
+
+#[tauri::command]
+pub fn memory_answer(state: State<'_, AppState>, opening_id: i64, correct: bool) -> Res<()> {
+    memory::record_recognition(&state.db.lock().unwrap(), opening_id, correct).map_err(s)
 }
 
 // ------------------------------------------------------------------ impostazioni

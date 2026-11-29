@@ -140,7 +140,8 @@
   "training": {
     "subtitle": "Practice openings and solve puzzles — everything runs on this device.",
     "openings": "Opening Explorer",
-    "puzzles": "Puzzles"
+    "puzzles": "Puzzles",
+    "memory": "Opening Memory"
   },
   "openings": {
     "preparing": "Preparing the opening database…",
@@ -514,6 +515,61 @@
       "best": "{san} is the engine’s choice.",
       "mateAhead": "{side} played {san} and now a forced mate in {mate} is on the board.",
       "allowsMate": "{side} played {san}, which allows a forced mate in {mate}. The engine preferred {best}."
+    }
+  },
+  "memory": {
+    "title": "Your opening memory",
+    "intro": "Build a repertoire and Caissora will bring each line back just before you would forget it.",
+    "stat": {
+      "total": "Lines in repertoire",
+      "due": "Due now",
+      "learned": "Well learned",
+      "recognition": "Recognition accuracy"
+    },
+    "startReview": "Review due lines ({n})",
+    "emptyHint": "Your repertoire is empty. Search for an opening below and add it as White or Black.",
+    "nothingDue": "Nothing is due. Come back later — or practise recognition.",
+    "white": "White",
+    "black": "Black",
+    "lapses": "forgotten {n}× in {a} reviews",
+    "dueNow": "due now",
+    "dueIn": "due in {d} d",
+    "remove": "Remove from repertoire",
+    "added": "Added “{name}” to your repertoire.",
+    "weak": {
+      "title": "Least-known lines",
+      "hint": "The variations you forget most often or have left waiting longest.",
+      "none": "No weak lines yet — review some lines first."
+    },
+    "repertoire": {
+      "title": "Repertoire",
+      "none": "No lines yet."
+    },
+    "add": {
+      "title": "Add to repertoire",
+      "hint": "Choose the colour you will play this line with."
+    },
+    "addWhite": "As White",
+    "addBlack": "As Black",
+    "review": {
+      "go": "Play the line from memory.",
+      "as": "You play {colour}.",
+      "progress": "{n} of {total}",
+      "next": "Next",
+      "stop": "Back",
+      "done": "Review complete."
+    },
+    "result": {
+      "clean": "Remembered. Next review in {d} d.",
+      "hinted": "Remembered with help. Next review in {d} d.",
+      "failed": "Forgotten — it will come back tomorrow."
+    },
+    "recognition": {
+      "start": "Recognise the opening",
+      "title": "Which opening is this?",
+      "hint": "Name the opening from the moves played.",
+      "right": "Correct!",
+      "wrong": "It was {name} ({eco})."
     }
   }
 }

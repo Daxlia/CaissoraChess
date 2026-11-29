@@ -61,6 +61,15 @@ export const api = {
   openingsSave: (openingId: number, saved: boolean) => invoke<void>("openings_set_saved", { openingId, saved }),
   practiceStart: (openingId: number, userWhite: boolean, mode: "guided" | "recall") => invoke<PracticeStart>("practice_start", { openingId, userWhite, mode }),
   practiceMove: (uci: string) => invoke<PracticeStep>("practice_move", { uci }),
+  memorySummary: () => invoke<MemorySummary>("memory_summary"),
+  memoryAdd: (openingId: number, colour: "w" | "b") => invoke<void>("memory_add", { openingId, colour }),
+  memoryRemove: (openingId: number, colour: "w" | "b") => invoke<void>("memory_remove", { openingId, colour }),
+  memoryRepertoire: () => invoke<MemoryCard[]>("memory_repertoire"),
+  memoryDue: (limit?: number) => invoke<MemoryCard[]>("memory_due", { limit }),
+  memoryGrade: (openingId: number, colour: "w" | "b", outcome: "clean" | "hinted" | "failed") => invoke<MemoryCard>("memory_grade", { openingId, colour, outcome }),
+  memoryLeastKnown: (limit?: number) => invoke<MemoryCard[]>("memory_least_known", { limit }),
+  memoryQuestion: (fromRepertoire: boolean) => invoke<MemoryQuestion>("memory_question", { fromRepertoire }),
+  memoryAnswer: (openingId: number, correct: boolean) => invoke<void>("memory_answer", { openingId, correct }),
   practiceHint: () => invoke<[string, string] | null>("practice_hint"),
   gamesSave: (g: { opponent: string; engineElo: number | null; timeControl: string; userIsWhite: boolean; result: string; movesUci: string }) => invoke<number>("games_save", g),
   gamesList: () => invoke<GameRow[]>("games_list"),
@@ -75,3 +84,7 @@ export const api = {
 };
 
 export const errText = (e: unknown): string => (typeof e === "string" ? e : e instanceof Error ? e.message : String(e));
+
+export interface MemoryCard { opening: Opening; colour: "w" | "b"; ease: number; interval_days: number; due_at: number; reps: number; lapses: number; attempts: number; successes: number; last_at: number | null; weakness: number }
+export interface MemorySummary { total: number; due: number; learned: number; recognition_seen: number; recognition_correct: number }
+export interface MemoryQuestion { fen: string; moves_san: string[]; answer: number; choices: { id: number; eco: string; name: string }[] }

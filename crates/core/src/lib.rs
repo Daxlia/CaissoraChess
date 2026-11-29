@@ -9,6 +9,7 @@ pub mod error;
 pub mod games;
 pub mod historical;
 pub mod id_filter;
+pub mod memory;
 pub mod openings;
 pub mod personality;
 pub mod puzzle;

@@ -3,6 +3,7 @@ import { Board } from "../board/Board";
 import { bindAppearance, turnOf } from "../board/appearance";
 import { clear, h, toast } from "../dom";
 import { t } from "../i18n";
+import { MemoryTab } from "./memory";
 import { PuzzleExplorer } from "./puzzles";
 import { createReplay, type Replay } from "./replay";
 import type { View } from "./types";
@@ -14,13 +15,13 @@ export async function trainingView(): Promise<View> {
   const body = h("div");
   const tabs = h("div", { class: "tabs", role: "tablist" });
   let active: { destroy: () => void } | null = null;
-  const open = (id: "openings" | "puzzles") => {
+  const open = (id: "openings" | "memory" | "puzzles") => {
     for (const b of tabs.children) b.setAttribute("aria-selected", String((b as HTMLElement).dataset.id === id));
     active?.destroy(); clear(body);
-    const view = id === "openings" ? new OpeningExplorer(body) : new PuzzleExplorer(body);
+    const view = id === "openings" ? new OpeningExplorer(body) : id === "memory" ? new MemoryTab(body) : new PuzzleExplorer(body);
     active = view; void view.init();
   };
-  for (const id of ["openings", "puzzles"] as const) tabs.append(h("button", { class: "tab", role: "tab", "data-id": id, onClick: () => open(id) }, t(`training.${id}`)));
+  for (const id of ["openings", "memory", "puzzles"] as const) tabs.append(h("button", { class: "tab", role: "tab", "data-id": id, onClick: () => open(id) }, t(`training.${id}`)));
   root.append(h("div", { class: "page-head" }, h("h1", {}, t("nav.training")), h("p", { class: "dim" }, t("training.subtitle"))), tabs, body);
   open("openings");
   return { el: root, destroy: () => active?.destroy() };
