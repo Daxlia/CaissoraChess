@@ -185,3 +185,9 @@ a { color: var(--accent-text, var(--accent)); text-underline-offset: 2px; }
 /* memoria delle aperture */
 .row.between { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+/* Chess DNA */
+.dna-top { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 24px; align-items: center; }
+.dna-radar, .dna-evo { width: 100%; height: auto; color: var(--text-dim); }
+.dna-evo { height: 160px; }
+@media (max-width: 720px) { .dna-top { grid-template-columns: 1fr; } }

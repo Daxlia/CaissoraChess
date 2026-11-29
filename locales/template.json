@@ -115,7 +115,8 @@
     "subtitle": "Famous games and tournament broadcasts, with replay, engine analysis and “what if”.",
     "tab": {
       "historical": "Historical games",
-      "mine": "My games"
+      "mine": "My games",
+      "dna": "Chess DNA"
     },
     "back": "Back to the list",
     "matches": "{n} games",
@@ -571,5 +572,39 @@
       "right": "Correct!",
       "wrong": "It was {name} ({eco})."
     }
+  },
+  "dna": {
+    "title": "Your Chess DNA",
+    "empty": "Play and save some games first — your style profile is built from them.",
+    "noData": "not enough data",
+    "needMore": "needs more games ({n} so far)",
+    "dim": {
+      "aggression": "Aggression",
+      "tactics": "Tactics",
+      "defence": "Defence",
+      "strategy": "Strategy",
+      "endgames": "Endgames"
+    },
+    "label": {
+      "attacker": "You play like an attacker: captures and checks come early and often.",
+      "positional": "You play like a positional player: patient manoeuvring over quick strikes.",
+      "resilient": "You are resilient: you score well even after falling behind in material.",
+      "endgame": "You are an endgame specialist: you convert well once the board empties.",
+      "balanced": "Your style is balanced between attack and manoeuvring.",
+      "unknown": "Not enough games yet to describe your style."
+    },
+    "record": "{w} wins, {d} draws, {l} losses in {n} games; average length {plies} moves.",
+    "evolution": {
+      "title": "Evolution",
+      "need": "Play at least two blocks of games to see how your style changes.",
+      "hint": "Each point is a block of about {n} games."
+    },
+    "habits": {
+      "title": "Habits",
+      "first": "As White you open with {mv} in {n} of {of} games.",
+      "e4": "As Black against 1.e4 you reply {mv} in {n} of {of} games.",
+      "early": "Games lost in under 15 moves: {n}."
+    },
+    "method": "Scores are simple heuristics computed on this device from your saved games and puzzle results — no engine, no guesswork: a dimension stays empty until it has enough games behind it."
   }
 }

@@ -1,7 +1,7 @@
 use crate::{engine_path, state::{ActivePuzzle, AppState}};
 use caissora_core::{
     chess::{Board, GameStatus, Side},
-    db, download, games,
+    db, dna, download, games,
     engine::{parse::Score, spawn_process, Engine, GoParams, Position},
     analysis::{self, PlyEval}, historical::{self, Query as HistQuery},
     puzzle::{self, PuzzleSession, Step, PARTITIONS}, puzzle_index::PuzzleIndex, puzzle_store::{self, Query as PuzzleQuery}, theme, adaptive, personality::{self, Style},
@@ -222,6 +222,13 @@ pub fn practice_move(state: State<'_, AppState>, uci: String) -> Res<PracticeSte
 #[tauri::command]
 pub fn practice_hint(state: State<'_, AppState>) -> Res<Option<(String, String)>> {
     Ok(state.practice.lock().unwrap().as_ref().ok_or("no practice session")?.hint())
+}
+
+// ------------------------------------------------------------------ Chess DNA
+
+#[tauri::command]
+pub fn dna_profile(state: State<'_, AppState>) -> Res<dna::Profile> {
+    dna::from_db(&state.db.lock().unwrap(), 500).map_err(s)
 }
 
 // ------------------------------------------------------------------ memoria delle aperture

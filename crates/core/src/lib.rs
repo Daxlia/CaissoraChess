@@ -3,6 +3,7 @@ pub mod adaptive;
 pub mod analysis;
 pub mod chess;
 pub mod db;
+pub mod dna;
 pub mod download;
 pub mod engine;
 pub mod error;

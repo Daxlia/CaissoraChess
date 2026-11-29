@@ -48,6 +48,7 @@ pub fn run() {
             commands::practice_start,
             commands::practice_move,
             commands::practice_hint,
+            commands::dna_profile,
             commands::memory_summary,
             commands::memory_add,
             commands::memory_remove,

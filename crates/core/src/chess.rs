@@ -56,6 +56,10 @@ impl From<Color> for Side {
     }
 }
 
+/// Caratteristiche di una mossa (`piece` è la lettera minuscola del ruolo: p n b r q k).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MoveInfo { pub piece: char, pub capture: bool, pub check: bool, pub castle: bool, pub promotion: bool }
+
 #[derive(Clone, Debug)]
 pub struct Board {
     pos: Chess,
@@ -112,6 +116,33 @@ impl Board {
         let m = self.parse_uci(s)?;
         let san = shakmaty::san::SanPlus::from_move_and_play_unchecked(&mut self.pos, m).to_string(); // include + e #
         Ok(san)
+    }
+
+    /// Caratteristiche di una mossa legale (senza giocarla): serve ai profili di stile.
+    pub fn move_info(&self, uci: &str) -> Result<MoveInfo> {
+        let m = self.parse_uci(uci)?;
+        let mut after = self.pos.clone();
+        after.play_unchecked(m);
+        Ok(MoveInfo {
+            piece: m.role().char(),
+            capture: m.is_capture(),
+            check: after.is_check(),
+            castle: m.is_castle(),
+            promotion: m.promotion().is_some(),
+        })
+    }
+
+    /// Materiale (P=1, N=B=3, R=5, Q=9) del lato indicato.
+    pub fn material(&self, side: Side) -> u32 {
+        let c = if side == Side::White { Color::White } else { Color::Black };
+        let b = self.pos.board();
+        let n = |r: shakmaty::Role| (b.by_color(c) & b.by_role(r)).count() as u32;
+        n(shakmaty::Role::Pawn) + 3 * n(shakmaty::Role::Knight) + 3 * n(shakmaty::Role::Bishop) + 5 * n(shakmaty::Role::Rook) + 9 * n(shakmaty::Role::Queen)
+    }
+
+    /// Numero di pezzi sulla scacchiera, re esclusi.
+    pub fn piece_count(&self) -> u32 {
+        (self.pos.board().occupied().count() as u32).saturating_sub(2)
     }
 
     /// Gioca una mossa SAN e restituisce la sua forma UCI.

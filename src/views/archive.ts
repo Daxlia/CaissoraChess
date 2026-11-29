@@ -1,3 +1,4 @@
+import { dnaTab } from "./dna";
 import { api, errText, type HistQuery, type HistSource, type HistSummary } from "../api";
 import { clear, h, toast } from "../dom";
 import { t } from "../i18n";
@@ -16,16 +17,16 @@ const elo = (v: number | null) => (v ? ` (${v})` : "");
 export async function archiveView(): Promise<View> {
   const root = h("div", { class: "view" });
   let study: Study | null = null;
-  let tab: "historical" | "mine" = "historical";
+  let tab: "historical" | "mine" | "dna" = "historical";
   const query: HistQuery = {};
 
   const home = async () => {
     study?.destroy(); study = null; clear(root);
     const tabs = h("div", { class: "tabs", role: "tablist" });
-    for (const id of ["historical", "mine"] as const) tabs.append(h("button", { class: "tab", role: "tab", "aria-selected": String(tab === id), onClick: () => { tab = id; void home(); } }, t(`archive.tab.${id}`)));
+    for (const id of ["historical", "mine", "dna"] as const) tabs.append(h("button", { class: "tab", role: "tab", "aria-selected": String(tab === id), onClick: () => { tab = id; void home(); } }, t(`archive.tab.${id}`)));
     root.append(h("div", { class: "page-head" }, h("h1", {}, t("nav.archive")), h("p", { class: "dim" }, t("archive.subtitle"))), tabs);
     const body = h("div"); root.append(body);
-    try { await (tab === "historical" ? historical(body) : mine(body)); } catch (e) { body.append(h("div", { class: "error-box" }, errText(e))); }
+    try { await (tab === "historical" ? historical(body) : tab === "dna" ? dnaTab(body) : mine(body)); } catch (e) { body.append(h("div", { class: "error-box" }, errText(e))); }
   };
 
   const open = async (header: HTMLElement, moves: string[], flipped = false) => {

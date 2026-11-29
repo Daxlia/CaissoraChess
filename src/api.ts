@@ -61,6 +61,7 @@ export const api = {
   openingsSave: (openingId: number, saved: boolean) => invoke<void>("openings_set_saved", { openingId, saved }),
   practiceStart: (openingId: number, userWhite: boolean, mode: "guided" | "recall") => invoke<PracticeStart>("practice_start", { openingId, userWhite, mode }),
   practiceMove: (uci: string) => invoke<PracticeStep>("practice_move", { uci }),
+  dnaProfile: () => invoke<DnaProfile>("dna_profile"),
   memorySummary: () => invoke<MemorySummary>("memory_summary"),
   memoryAdd: (openingId: number, colour: "w" | "b") => invoke<void>("memory_add", { openingId, colour }),
   memoryRemove: (openingId: number, colour: "w" | "b") => invoke<void>("memory_remove", { openingId, colour }),
@@ -88,3 +89,13 @@ export const errText = (e: unknown): string => (typeof e === "string" ? e : e in
 export interface MemoryCard { opening: Opening; colour: "w" | "b"; ease: number; interval_days: number; due_at: number; reps: number; lapses: number; attempts: number; successes: number; last_at: number | null; weakness: number }
 export interface MemorySummary { total: number; due: number; learned: number; recognition_seen: number; recognition_correct: number }
 export interface MemoryQuestion { fen: string; moves_san: string[]; answer: number; choices: { id: number; eco: string; name: string }[] }
+
+export interface DnaScores { aggression: number | null; tactics: number | null; defence: number | null; strategy: number | null; endgames: number | null }
+export interface DnaHabit { mv: string; count: number; of: number }
+export interface DnaProfile {
+  games: number; wins: number; draws: number; losses: number; avg_plies: number;
+  scores: DnaScores; samples: DnaScores;
+  evolution: { first_game: number; last_game: number; date: string; games: number; scores: DnaScores }[];
+  first_move_white: DnaHabit | null; reply_to_e4: DnaHabit | null; early_losses: number;
+  label: "attacker" | "positional" | "resilient" | "endgame" | "balanced" | "unknown";
+}
