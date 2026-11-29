@@ -185,3 +185,32 @@ async fn every_personality_plays_legal_moves_from_real_multipv_lines() {
     let _ = Style::Neutral;
     e.quit().await.unwrap();
 }
+
+#[tokio::test]
+async fn analysis_flags_the_blunder_in_legals_mate() {
+    use caissora_core::analysis::{report, Class, PlyEval};
+    use caissora_core::engine::parse::Score;
+    let Some(e) = engine().await else { return };
+    e.set_full_strength().await.unwrap();
+    let moves: Vec<String> = "e2e4 e7e5 g1f3 d7d6 f1c4 c8g4 b1c3 g7g6 f3e5 g4d1 c4f7 e8e7 c3d5".split(' ').map(String::from).collect();
+    let mut b = Board::default();
+    let mut evals = vec![];
+    for i in 0..=moves.len() {
+        let fen = b.fen();
+        let white = b.turn() == caissora_core::chess::Side::White;
+        let ev = if matches!(b.status(), caissora_core::chess::GameStatus::Checkmate { .. }) {
+            PlyEval { cp: if white { -100_000 } else { 100_000 }, mate: None, best: None }
+        } else {
+            let r = e.go(&Position::Fen(fen), &[], &GoParams::movetime(150)).await.unwrap();
+            let (cp, mate) = match r.lines[0].score { Some(Score::Cp(v)) => (Some(v), None), Some(Score::Mate(v)) => (None, Some(v)), None => (None, None) };
+            PlyEval::from_side_to_move(cp, mate, white, r.best)
+        };
+        evals.push(ev);
+        if let Some(m) = moves.get(i) { b.play_uci(m).unwrap(); }
+    }
+    let r = report(None, &moves, &evals).unwrap();
+    assert!(matches!(r.moves[9].class, Class::Mistake | Class::Blunder), "5...Bxd1 must be flagged, got {:?}", r.moves[9]);
+    assert!(r.decisive.contains(&9), "{:?}", r.decisive);
+    assert!(r.accuracy_black < r.accuracy_white, "{} {}", r.accuracy_black, r.accuracy_white);
+    e.quit().await.unwrap();
+}

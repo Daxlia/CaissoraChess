@@ -8,13 +8,14 @@ import { activeIds, loadTheme, refreshThemes } from "./themes/registry";
 import { applyAccent, applyMode, applyReducedMotion, type Mode } from "./theme";
 import type { View } from "./views/types";
 
-type Section = "play" | "training" | "academy" | "themes" | "settings";
-const SECTIONS: Section[] = ["play", "training", "academy", "themes", "settings"];
+type Section = "play" | "training" | "academy" | "archive" | "themes" | "settings";
+const SECTIONS: Section[] = ["play", "training", "academy", "archive", "themes", "settings"];
 
 const loaders: Record<Section, () => Promise<View>> = {
   play: async () => (await import("./views/play")).playView(),
   training: async () => (await import("./views/training")).trainingView(),
   academy: async () => (await import("./views/academy")).academyView(),
+  archive: async () => (await import("./views/archive")).archiveView(),
   themes: async () => (await import("./views/themes")).themesView(),
   settings: async () => (await import("./views/settings")).settingsView(),
 };

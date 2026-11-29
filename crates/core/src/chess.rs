@@ -110,8 +110,7 @@ impl Board {
     /// Gioca una mossa UCI e restituisce la sua SAN.
     pub fn play_uci(&mut self, s: &str) -> Result<String> {
         let m = self.parse_uci(s)?;
-        let san = San::from_move(&self.pos, m).to_string();
-        self.pos.play_unchecked(m);
+        let san = shakmaty::san::SanPlus::from_move_and_play_unchecked(&mut self.pos, m).to_string(); // include + e #
         Ok(san)
     }
 

@@ -1,11 +1,13 @@
 //! caissora-core: logica di CaissoraChess indipendente da Tauri (testabile senza WebView).
 pub mod adaptive;
+pub mod analysis;
 pub mod chess;
 pub mod db;
 pub mod download;
 pub mod engine;
 pub mod error;
 pub mod games;
+pub mod historical;
 pub mod id_filter;
 pub mod openings;
 pub mod personality;

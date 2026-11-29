@@ -110,6 +110,51 @@ const MIGRATIONS: &[&str] = &[
     CREATE INDEX idx_attempts_puzzle ON puzzle_attempts(puzzle_id);
     CREATE INDEX idx_attempts_time   ON puzzle_attempts(attempted_at);
     ",
+    // v4: archivio storico (partite celebri e trasmissioni Lichess) con provenienza e licenza, analisi in cache
+    "
+    CREATE TABLE hist_sources (
+        id          TEXT PRIMARY KEY NOT NULL,
+        name        TEXT NOT NULL,
+        licence     TEXT NOT NULL,
+        licence_url TEXT NOT NULL,
+        url         TEXT NOT NULL,
+        attribution TEXT NOT NULL,
+        bytes       INTEGER NOT NULL DEFAULT 0,
+        sha256      TEXT NOT NULL DEFAULT '',
+        games       INTEGER NOT NULL,
+        skipped     INTEGER NOT NULL DEFAULT 0,
+        imported_at TEXT NOT NULL DEFAULT (datetime('now'))
+    ) WITHOUT ROWID;
+    CREATE TABLE hist_games (
+        id         INTEGER PRIMARY KEY,
+        source     TEXT NOT NULL REFERENCES hist_sources(id) ON DELETE CASCADE,
+        source_ref TEXT NOT NULL,
+        event      TEXT NOT NULL,
+        site       TEXT NOT NULL,
+        date       TEXT NOT NULL,
+        round      TEXT NOT NULL,
+        white      TEXT NOT NULL,
+        black      TEXT NOT NULL,
+        result     TEXT NOT NULL CHECK (result IN ('1-0','0-1','1/2-1/2','*')),
+        white_elo  INTEGER,
+        black_elo  INTEGER,
+        eco        TEXT NOT NULL DEFAULT '',
+        opening    TEXT NOT NULL DEFAULT '',
+        note       TEXT NOT NULL DEFAULT '',
+        url        TEXT NOT NULL DEFAULT '',
+        moves_uci  TEXT NOT NULL,
+        plies      INTEGER NOT NULL,
+        UNIQUE (source, source_ref)
+    );
+    CREATE INDEX idx_hist_date  ON hist_games(date);
+    CREATE INDEX idx_hist_white ON hist_games(white);
+    CREATE INDEX idx_hist_black ON hist_games(black);
+    CREATE TABLE analysis_cache (
+        key        TEXT PRIMARY KEY NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        data       TEXT NOT NULL
+    ) WITHOUT ROWID;
+    ",
 ];
 
 pub fn latest_version() -> u32 {

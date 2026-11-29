@@ -17,6 +17,7 @@ pub struct AppState {
     pub engine: tokio::sync::Mutex<Option<Arc<Engine>>>,
     pub practice: Mutex<Option<Practice>>,
     pub puzzle: Mutex<Option<ActivePuzzle>>,
+    pub analysis_cancel: std::sync::atomic::AtomicBool,
 }
 
 impl AppState {
@@ -28,6 +29,7 @@ impl AppState {
             engine: tokio::sync::Mutex::new(None),
             practice: Mutex::new(None),
             puzzle: Mutex::new(None),
+            analysis_cancel: std::sync::atomic::AtomicBool::new(false),
         })
     }
 }

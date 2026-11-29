@@ -14,6 +14,14 @@ export interface PuzzleStats { attempts: number; solved: number; clean: number; 
 export interface PuzzleOverview { partitions: { n: number; installed: boolean; rows: number | null; index_rows: number | null }[]; total: number; themes: [string, number][]; index_loaded: boolean; stats: PuzzleStats }
 export interface PuzzleStart { id: string; rating: number; themes: string[]; opening_tags: string[]; fen_before: string; opponent_move: string; fen: string; user_is_white: boolean; saved: boolean; plays: number }
 export interface PuzzleMoveResult { status: "correct" | "wrong" | "illegal"; reply: string | null; solved: boolean; fen: string }
+export interface HistSource { id: string; name: string; licence: string; licence_url: string; url: string; games: number; skipped: number }
+export interface HistQuery { text?: string | null; year_min?: number | null; year_max?: number | null; result?: string | null; min_elo?: number | null; source?: string | null }
+export interface HistSummary { id: number; source: string; event: string; date: string; white: string; black: string; result: string; white_elo: number | null; black_elo: number | null; opening: string; note: string; plies: number }
+export interface HistDetail extends HistSummary { site: string; round: string; eco: string; url: string; moves_uci: string; licence: string; licence_url: string; attribution: string; source_name: string }
+export interface PlyEval { cp: number; mate: number | null; best: string | null }
+export type MoveClass = "best" | "good" | "inaccuracy" | "mistake" | "blunder";
+export interface MoveReport { ply: number; san: string; uci: string; white: boolean; loss: number; class: MoveClass; best_san: string | null; best_uci: string | null; cp_after: number; mate_after: number | null }
+export interface AnalysisReport { moves: MoveReport[]; accuracy_white: number; accuracy_black: number; decisive: number[]; curve: number[]; counts_white: number[]; counts_black: number[] }
 export interface GameRow { id: number; played_at: string; opponent: string; engine_elo: number | null; time_control: string; user_is_white: boolean; result: string; moves_uci: string }
 
 export interface InstalledTheme { id: string; installed_at: string; manifest: unknown }
@@ -36,6 +44,15 @@ export const api = {
   puzzlesHint: () => invoke<string | null>("puzzles_hint"),
   puzzlesGiveUp: () => invoke<string[]>("puzzles_give_up"),
   puzzlesSave: (id: string, saved: boolean) => invoke<void>("puzzles_save", { id, saved }),
+  histOverview: () => invoke<HistSource[]>("hist_overview"),
+  histFind: (query: HistQuery, limit = 50, offset = 0) => invoke<{ total: number; items: HistSummary[] }>("hist_find", { query, limit, offset }),
+  histGet: (id: number) => invoke<HistDetail | null>("hist_get", { id }),
+  histDownload: (month: string) => invoke<{ games: number; skipped: number }>("hist_download", { month }),
+  histRemove: (id: string) => invoke<void>("hist_remove", { id }),
+  engineEval: (fen: string, movetimeMs: number) => invoke<PlyEval>("engine_eval", { fen, movetimeMs }),
+  analysisRun: (fen: string | null, moves: string[], movetimeMs: number) => invoke<AnalysisReport>("analysis_run", { fen, moves, movetimeMs }),
+  analysisCancel: () => invoke<void>("analysis_cancel"),
+  onAnalysisProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> => listen("analysis-progress", (e) => cb(e.payload as { done: number; total: number })),
   adaptiveSuggest: (current: number, min: number, max: number) => invoke<number>("adaptive_suggest", { current, min, max }),
   engineStop: () => invoke<void>("engine_stop"),
   openingsEnsure: () => invoke<number>("openings_ensure"),

@@ -9,7 +9,8 @@
     "training": "Training",
     "academy": "Academy",
     "themes": "Themes",
-    "settings": "Settings"
+    "settings": "Settings",
+    "archive": "Archive"
   },
   "common": {
     "retry": "Try again",
@@ -106,11 +107,35 @@
   },
   "archive": {
     "mine": "My games",
-    "empty": "No games yet. Finished games appear here.",
+    "empty": "No saved games yet — finish a game in Play and it will appear here.",
     "pick": "Select a game to replay it.",
     "win": "Win",
     "loss": "Loss",
-    "unfinished": "Unfinished"
+    "unfinished": "Unfinished",
+    "subtitle": "Famous games and tournament broadcasts, with replay, engine analysis and “what if”.",
+    "tab": {
+      "historical": "Historical games",
+      "mine": "My games"
+    },
+    "back": "Back to the list",
+    "matches": "{n} games",
+    "noMatch": "No game matches these filters.",
+    "searchPlaceholder": "Player or event",
+    "yearMin": "From year",
+    "yearMax": "To year",
+    "minElo": "Minimum Elo (either player)",
+    "result": "Result",
+    "anyResult": "Any result",
+    "source": "Source",
+    "allSources": "All sources",
+    "licence": "Licence",
+    "round": "Round",
+    "original": "Original game on Lichess",
+    "sources": "Sources and licences",
+    "broadcastText": "Tournament games from Lichess Broadcasts (CC BY-SA 4.0): one file per month, 1–30 MB. Games are checked move by move and the original file is kept untouched.",
+    "month": "Month",
+    "download": "Download",
+    "imported": "{month}: {games} games imported ({skipped} skipped because invalid or not standard chess)."
   },
   "training": {
     "subtitle": "Practice openings and solve puzzles — everything runs on this device.",
@@ -435,6 +460,60 @@
       "vukovicMate": "Vuković mate",
       "xRayAttack": "X-ray attack",
       "zugzwang": "Zugzwang"
+    }
+  },
+  "study": {
+    "white": "White",
+    "black": "Black",
+    "thinking": "The engine is thinking…",
+    "yourMove": "Your move.",
+    "mateWhite": "Checkmate — White wins.",
+    "mateBlack": "Checkmate — Black wins.",
+    "drawn": "The game is drawn.",
+    "playWhite": "Play from here as White",
+    "playBlack": "Play from here as Black",
+    "hint": "Move any piece on the board to try a different move (“what if”): the engine answers and you can compare with the real game.",
+    "variation": "Variation from move {move}",
+    "engineReplies": "Engine replies",
+    "level": "Engine level",
+    "levelMax": "Maximum",
+    "compare": "Compare with the game",
+    "backToGame": "Back to the game",
+    "compareNone": "The variation has not reached the same point as the game yet. Play a few more moves.",
+    "compareBetter": "After move {move}: your line is better than the game (game {orig}, yours {mine}).",
+    "compareWorse": "After move {move}: your line is worse than the game (game {orig}, yours {mine}).",
+    "compareEqual": "After move {move}: about the same as the game (game {orig}, yours {mine}).",
+    "analyse": "Analyse the game",
+    "cancel": "Stop",
+    "analysing": "Analysing every position…",
+    "depth": "Analysis speed",
+    "fast": "Fast",
+    "normal": "Normal",
+    "deep": "Deep",
+    "accuracy": "Accuracy · mistakes",
+    "graph": "Evaluation graph (White above the line)",
+    "decisive": "Decisive moments",
+    "noDecisive": "No decisive mistakes: both sides played cleanly.",
+    "showBest": "Show the best move",
+    "tryIt": "Find it yourself",
+    "exercise": "Find the better move for {side}.",
+    "exerciseOk": "Yes — that is the engine’s choice.",
+    "exerciseNo": "Not that one. Try again.",
+    "class": {
+      "best": "Best",
+      "good": "Good",
+      "inaccuracy": "Inaccuracy",
+      "mistake": "Mistake",
+      "blunder": "Blunder"
+    },
+    "comment": {
+      "inaccuracy": "{side} played {san}: a small slip of about {pawns} pawns. The engine preferred {best}.",
+      "mistake": "{side} played {san}, a mistake worth about {pawns} pawns. The engine preferred {best}.",
+      "blunder": "{side} played {san}, a serious blunder worth about {pawns} pawns. The engine preferred {best}.",
+      "good": "{san} is fine.",
+      "best": "{san} is the engine’s choice.",
+      "mateAhead": "{side} played {san} and now a forced mate in {mate} is on the board.",
+      "allowsMate": "{side} played {san}, which allows a forced mate in {mate}. The engine preferred {best}."
     }
   }
 }

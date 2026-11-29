@@ -3,6 +3,7 @@ use caissora_core::{
     chess::{Board, GameStatus, Side},
     db, download, games,
     engine::{parse::Score, spawn_process, Engine, GoParams, Position},
+    analysis::{self, PlyEval}, historical::{self, Query as HistQuery},
     puzzle::{self, PuzzleSession, Step, PARTITIONS}, puzzle_index::PuzzleIndex, puzzle_store::{self, Query as PuzzleQuery}, theme, adaptive, personality::{self, Style},
     openings::{self, Opening, Practice, PracticeMode, Verdict, OPENINGS_URL},
 };
@@ -438,4 +439,113 @@ pub fn puzzles_give_up(state: State<'_, AppState>) -> Res<Vec<String>> {
 #[tauri::command]
 pub fn puzzles_save(state: State<'_, AppState>, id: String, saved: bool) -> Res<()> {
     puzzle_store::set_saved(&state.db.lock().unwrap(), &id, saved).map_err(s)
+}
+
+// ------------------------------------------------------------------ archivio storico
+
+#[tauri::command]
+pub fn hist_overview(state: State<'_, AppState>) -> Res<Vec<historical::SourceInfo>> {
+    let mut conn = state.db.lock().unwrap();
+    historical::ensure_curated(&mut conn).map_err(s)?;
+    historical::sources(&conn).map_err(s)
+}
+
+#[derive(Serialize)]
+pub struct HistList { total: u64, items: Vec<historical::Summary> }
+
+#[tauri::command]
+pub fn hist_find(state: State<'_, AppState>, query: HistQuery, limit: Option<usize>, offset: Option<usize>) -> Res<HistList> {
+    let mut conn = state.db.lock().unwrap();
+    historical::ensure_curated(&mut conn).map_err(s)?;
+    Ok(HistList { total: historical::count(&conn, &query).map_err(s)?, items: historical::list(&conn, &query, limit.unwrap_or(50), offset.unwrap_or(0)).map_err(s)? })
+}
+
+#[tauri::command]
+pub fn hist_get(state: State<'_, AppState>, id: i64) -> Res<Option<historical::GameDetail>> {
+    historical::get(&state.db.lock().unwrap(), id).map_err(s)
+}
+
+/// Scarica il mese `YYYY-MM` delle trasmissioni Lichess (CC BY-SA 4.0), conserva il file originale e lo importa.
+#[tauri::command]
+pub async fn hist_download(app: AppHandle, state: State<'_, AppState>, month: String) -> Res<historical::ParseStats> {
+    let url = historical::broadcast_url(&month).map_err(s)?;
+    let dest = state.data_dir.join("historical").join(format!("lichess_db_broadcast_{month}.pgn.zst"));
+    let name = format!("hist-{month}");
+    let dl = download::download_to(&url, &dest, None, 400 * 1024 * 1024, |done, total| {
+        let _ = app.emit("download-progress", Progress { name: name.clone(), done, total });
+    }).await.map_err(s)?;
+    let id = historical::broadcast_source_id(&month);
+    let attribution = format!("Games from Lichess broadcasts, {month}. Licensed under CC BY-SA 4.0. Source: {url}");
+    let src = historical::Source { id: &id, name: &format!("Lichess Broadcasts {month}"), licence: historical::BROADCAST_LICENCE, licence_url: historical::BROADCAST_LICENCE_URL, url: &url, attribution: &attribution, bytes: dl.bytes, sha256: &dl.sha256 };
+    let r = historical::import_zst_file(&mut state.db.lock().unwrap(), &src, &dest).map_err(s);
+    if r.is_err() { let _ = std::fs::remove_file(&dest); }
+    r
+}
+
+#[tauri::command]
+pub fn hist_remove(state: State<'_, AppState>, id: String) -> Res<()> {
+    historical::remove_source(&state.db.lock().unwrap(), &id).map_err(s)?;
+    if let Some(month) = id.strip_prefix("broadcast-") {
+        if historical::valid_month(month).is_ok() { let _ = std::fs::remove_file(state.data_dir.join("historical").join(format!("lichess_db_broadcast_{month}.pgn.zst"))); }
+    }
+    Ok(())
+}
+
+// ------------------------------------------------------------------ analisi
+
+#[derive(Serialize, Clone)]
+struct AnalysisProgress { done: usize, total: usize }
+
+/// Valuta una posizione (punto di vista del bianco).
+async fn eval_position(e: &Engine, fen: &str, movetime: u64) -> Res<PlyEval> {
+    let b = Board::from_fen(fen).map_err(s)?;
+    let white = b.turn() == Side::White;
+    match b.status() {
+        GameStatus::Checkmate { winner } => return Ok(PlyEval { cp: if winner == Side::White { 100_000 } else { -100_000 }, mate: None, best: None }),
+        GameStatus::Stalemate | GameStatus::InsufficientMaterial => return Ok(PlyEval { cp: 0, mate: None, best: None }),
+        GameStatus::Ongoing => {}
+    }
+    let r = e.go(&Position::Fen(fen.to_string()), &[], &GoParams::movetime(movetime)).await.map_err(s)?;
+    let sc = r.lines.first().and_then(|l| l.score);
+    let (cp, mate) = match sc { Some(Score::Cp(v)) => (Some(v), None), Some(Score::Mate(v)) => (None, Some(v)), None => (None, None) };
+    Ok(PlyEval::from_side_to_move(cp, mate, white, r.best))
+}
+
+/// Valutazione di una singola posizione (usata da "E se…" per confrontare le linee).
+#[tauri::command]
+pub async fn engine_eval(state: State<'_, AppState>, fen: String, movetime_ms: u64) -> Res<PlyEval> {
+    let e = engine(&state).await?;
+    e.set_full_strength().await.map_err(s)?;
+    eval_position(&e, &fen, movetime_ms.clamp(20, 20_000)).await
+}
+
+/// Analizza tutta la partita (mosse UCI da `fen`, o dalla posizione iniziale). I risultati sono in cache.
+#[tauri::command]
+pub async fn analysis_run(app: AppHandle, state: State<'_, AppState>, fen: Option<String>, moves: Vec<String>, movetime_ms: u64) -> Res<analysis::Report> {
+    let movetime = movetime_ms.clamp(20, 5_000);
+    let e = engine(&state).await?;
+    let start = match &fen { Some(f) => Board::from_fen(f).map_err(s)?, None => Board::default() };
+    let key = analysis::cache_key(&start.fen(), &moves, movetime, &e.name);
+    if let Some(evals) = analysis::cache_get(&state.db.lock().unwrap(), &key, moves.len() + 1) {
+        return analysis::report(fen.as_deref(), &moves, &evals).map_err(s);
+    }
+    state.analysis_cancel.store(false, std::sync::atomic::Ordering::SeqCst);
+    e.set_full_strength().await.map_err(s)?;
+    let mut b = start;
+    let mut evals = Vec::with_capacity(moves.len() + 1);
+    let total = moves.len() + 1;
+    for i in 0..total {
+        if state.analysis_cancel.load(std::sync::atomic::Ordering::SeqCst) { return Err("analysis cancelled".into()); }
+        evals.push(eval_position(&e, &b.fen(), movetime).await?);
+        let _ = app.emit("analysis-progress", AnalysisProgress { done: i + 1, total });
+        if let Some(m) = moves.get(i) { b.play_uci(m).map_err(s)?; }
+    }
+    analysis::cache_put(&state.db.lock().unwrap(), &key, &evals).map_err(s)?;
+    analysis::report(fen.as_deref(), &moves, &evals).map_err(s)
+}
+
+#[tauri::command]
+pub fn analysis_cancel(state: State<'_, AppState>) {
+    state.analysis_cancel.store(true, std::sync::atomic::Ordering::SeqCst);
+    if let Ok(g) = state.engine.try_lock() { if let Some(e) = g.as_ref() { let _ = e.stop(); } }
 }
