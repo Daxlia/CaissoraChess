@@ -16,6 +16,7 @@ pub mod personality;
 pub mod puzzle;
 pub mod puzzle_index;
 pub mod puzzle_store;
+pub mod stress;
 pub mod theme;
 
 pub use error::{Error, Result};

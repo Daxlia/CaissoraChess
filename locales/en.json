@@ -571,6 +571,27 @@
       "hint": "Name the opening from the moves played.",
       "right": "Correct!",
       "wrong": "It was {name} ({eco})."
+    },
+    "stress": {
+      "title": "Repertoire stress test",
+      "intro": "Stockfish plays the opponent: at each point where they could deviate, it finds sensible replies your repertoire does not cover.",
+      "run": "Run stress test",
+      "running": "Stockfish is probing your repertoire…",
+      "needRepertoire": "Add some lines to your repertoire first.",
+      "none": "No uncovered replies found — your repertoire holds up on this check.",
+      "summary": "{n} uncovered replies found, {danger} of them dangerous for you.",
+      "danger": "Dangerous",
+      "playable": "Playable",
+      "detail": "Engine evaluation for you: {eval}. Opponent styles that would choose it: {styles}.",
+      "noStyle": "none in particular",
+      "train": "Train this variation",
+      "more": "{n} more not shown.",
+      "trainAs": "Targeted training — you play {colour}: find the engine's best moves.",
+      "result": {
+        "clean": "You found the best line.",
+        "hinted": "Done, with hints.",
+        "failed": "Not the engine's choice — try again from the list."
+      }
     }
   },
   "dna": {

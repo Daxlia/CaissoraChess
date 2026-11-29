@@ -61,6 +61,9 @@ export const api = {
   openingsSave: (openingId: number, saved: boolean) => invoke<void>("openings_set_saved", { openingId, saved }),
   practiceStart: (openingId: number, userWhite: boolean, mode: "guided" | "recall") => invoke<PracticeStart>("practice_start", { openingId, userWhite, mode }),
   practiceMove: (uci: string) => invoke<PracticeStep>("practice_move", { uci }),
+  stressRun: (movetimeMs: number, maxNodes: number) => invoke<StressFinding[]>("stress_run", { movetimeMs, maxNodes }),
+  onStressProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> => listen("stress-progress", (e) => cb(e.payload as { done: number; total: number })),
+  practiceStartLine: (uci: string[], userWhite: boolean, mode: "guided" | "recall") => invoke<PracticeStart>("practice_start_line", { uci, userWhite, mode }),
   dnaProfile: () => invoke<DnaProfile>("dna_profile"),
   memorySummary: () => invoke<MemorySummary>("memory_summary"),
   memoryAdd: (openingId: number, colour: "w" | "b") => invoke<void>("memory_add", { openingId, colour }),
@@ -98,4 +101,9 @@ export interface DnaProfile {
   evolution: { first_game: number; last_game: number; date: string; games: number; scores: DnaScores }[];
   first_move_white: DnaHabit | null; reply_to_e4: DnaHabit | null; early_losses: number;
   label: "attacker" | "positional" | "resilient" | "endgame" | "balanced" | "unknown";
+}
+
+export interface StressFinding {
+  opening_id: number; name: string; eco: string; user_white: boolean; ply: number; path: string[]; path_san: string;
+  mv_uci: string; mv_san: string; user_cp: number; loss_cp: number; styles: string[]; pv: string[]; severity: "danger" | "playable";
 }

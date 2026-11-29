@@ -1,4 +1,4 @@
-import { api, errText, type MemoryCard, type MemoryQuestion, type Opening } from "../api";
+import { api, errText, type MemoryCard, type MemoryQuestion, type Opening, type StressFinding } from "../api";
 import { Board } from "../board/Board";
 import { bindAppearance, turnOf } from "../board/appearance";
 import { clear, h, toast } from "../dom";
@@ -44,7 +44,7 @@ export class MemoryTab {
         h("div", { class: "stat-grid" }, stat(sum.total, t("memory.stat.total")), stat(sum.due, t("memory.stat.due")), stat(sum.learned, t("memory.stat.learned")), stat(rec, t("memory.stat.recognition"))),
         h("div", { class: "row" }, review, quiz),
         sum.total === 0 ? h("p", { class: "dim" }, t("memory.emptyHint")) : sum.due === 0 ? h("p", { class: "dim" }, t("memory.nothingDue")) : ""),
-      this.weakCard(weak), this.repertoireCard(rep), this.addCard());
+      this.weakCard(weak), this.stressCard(rep.length), this.repertoireCard(rep), this.addCard());
   }
 
   private weakCard(weak: MemoryCard[]): HTMLElement {
@@ -89,6 +89,47 @@ export class MemoryTab {
     return h("div", { class: "card col" }, h("h3", {}, t("memory.add.title")), h("p", { class: "dim" }, t("memory.add.hint")), input, results);
   }
 
+  // ------------------------------------------------------------ stress test
+
+  private stressCard(repLen: number): HTMLElement {
+    const out = h("div", { class: "col" });
+    const bar = h("div", { class: "progress", hidden: true }, h("i", { style: "width:0%" }));
+    const run = h("button", { class: "btn primary", type: "button", disabled: repLen === 0 }, t("memory.stress.run"));
+    const cancel = h("button", { class: "btn", type: "button", hidden: true, onClick: () => void api.analysisCancel() }, t("common.cancel"));
+    run.onclick = async () => {
+      clear(out); run.disabled = true; cancel.hidden = false; bar.hidden = false; (bar.firstElementChild as HTMLElement).style.width = "0%";
+      out.append(h("p", { class: "dim" }, t("memory.stress.running")));
+      const un = await api.onStressProgress((p) => { (bar.firstElementChild as HTMLElement).style.width = `${(p.done / p.total) * 100}%`; });
+      try {
+        await api.engineStart();
+        const f = await api.stressRun(300, 30);
+        clear(out); this.stressResults(out, f);
+      } catch (e) { clear(out); out.append(h("div", { class: "error-box" }, errText(e))); }
+      finally { un(); run.disabled = false; cancel.hidden = true; bar.hidden = true; }
+    };
+    return h("div", { class: "card col" }, h("h3", {}, t("memory.stress.title")), h("p", { class: "dim" }, t("memory.stress.intro")),
+      repLen === 0 ? h("p", { class: "dim" }, t("memory.stress.needRepertoire")) : "", h("div", { class: "row" }, run, cancel), bar, out);
+  }
+
+  private stressResults(out: HTMLElement, found: StressFinding[]): void {
+    if (!found.length) { out.append(h("p", {}, t("memory.stress.none"))); return; }
+    const danger = found.filter((f) => f.severity === "danger").length;
+    out.append(h("p", {}, t("memory.stress.summary", { n: found.length, danger })));
+    for (const f of found.slice(0, 12)) {
+      const ev = `${f.user_cp > 0 ? "+" : ""}${(f.user_cp / 100).toFixed(1)}`;
+      const train = h("button", { class: "btn small", type: "button", onClick: () => {
+        const card = { opening: { id: f.opening_id, eco: f.eco, name: f.name, pgn: "", uci: "" }, colour: f.user_white ? "w" : "b" } as MemoryCard;
+        void this.reviewCard(card, 1, 1, () => void this.home(), trainingLine(f));
+      } }, t("memory.stress.train"));
+      out.append(h("div", { class: "card col stress-item" },
+        h("div", { class: "row between" }, h("strong", {}, `${f.name} `, h("span", { class: "badge" }, f.eco)), h("span", { class: f.severity === "danger" ? "badge danger" : "badge" }, t(`memory.stress.${f.severity}`))),
+        h("p", { class: "mono" }, `${f.path_san || "—"} … ${f.mv_san}`),
+        h("p", { class: "dim" }, t("memory.stress.detail", { eval: ev, styles: f.styles.length ? f.styles.map((x) => t(`play.personality.${x}`)).join(", ") : t("memory.stress.noStyle") })),
+        h("div", { class: "row" }, train)));
+    }
+    if (found.length > 12) out.append(h("p", { class: "dim" }, t("memory.stress.more", { n: found.length - 12 })));
+  }
+
   // ------------------------------------------------------------ ripasso
 
   private async review(): Promise<void> {
@@ -102,7 +143,7 @@ export class MemoryTab {
     await next();
   }
 
-  private async reviewCard(card: MemoryCard, n: number, total: number, onNext: () => void): Promise<void> {
+  private async reviewCard(card: MemoryCard, n: number, total: number, onNext: () => void, line?: string[]): Promise<void> {
     this.freeBoard(); clear(this.root);
     const white = card.colour === "w";
     const host = h("div", { class: "board-host compact" });
@@ -111,19 +152,22 @@ export class MemoryTab {
     const hintBtn = h("button", { class: "btn small", type: "button" }, t("openings.practice.hint"));
     const result = h("p", { class: "dim" });
     this.root.append(h("div", { class: "card col" },
-      h("div", { class: "row between" }, h("h3", {}, `${card.opening.name} `, h("span", { class: "badge" }, card.opening.eco)), h("span", { class: "dim" }, t("memory.review.progress", { n, total }))),
-      h("p", { class: "dim" }, t("memory.review.as", { colour: t(white ? "memory.white" : "memory.black") })),
+      h("div", { class: "row between" }, h("h3", {}, `${card.opening.name} `, h("span", { class: "badge" }, card.opening.eco)), h("span", { class: "dim" }, line ? "" : t("memory.review.progress", { n, total }))),
+      h("p", { class: "dim" }, t(line ? "memory.stress.trainAs" : "memory.review.as", { colour: t(white ? "memory.white" : "memory.black") })),
       host, h("div", { class: "row" }, msg, hintBtn), result, h("div", { class: "row" }, nextBtn, h("button", { class: "btn", type: "button", onClick: () => void this.home() }, t("memory.review.stop")))));
     let fen = START; let finished = false; let hinted = false; let failed = false;
     const board = new Board(host, { legalMoves: () => api.legalMoves(fen), onMove: (uci) => void move(uci), askPromotion: async () => "q" });
     this.board = board; this.cleanup.push(bindAppearance(board)); board.setFlipped(!white);
     const sync = async () => { board.setPosition(fen, turnOf(fen)); board.setInteractive(!finished && !failed); await board.reloadLegal(); };
     const finish = async (outcome: "clean" | "hinted" | "failed") => {
+      if (line) { // allenamento mirato: nessuna pianificazione, solo l'esito
+        result.textContent = t(`memory.stress.result.${outcome}`); hintBtn.hidden = true; return;
+      }
       const g = await api.memoryGrade(card.opening.id, card.colour, outcome);
       result.textContent = t(`memory.result.${outcome}`, { d: Math.max(1, Math.round(g.interval_days)) });
       nextBtn.hidden = false; nextBtn.focus(); hintBtn.hidden = true;
     };
-    const s = await api.practiceStart(card.opening.id, white, "recall");
+    const s = line ? await api.practiceStartLine(line, white, "recall") : await api.practiceStart(card.opening.id, white, "recall");
     fen = s.fen; finished = s.finished; await sync();
     if (finished) await finish("clean");
     hintBtn.onclick = async () => { hinted = true; board.setHint(await api.practiceHint()); };
@@ -183,4 +227,12 @@ export class MemoryTab {
 
 function sanLine(m: string[]): string {
   return m.map((x, i) => (i % 2 === 0 ? `${i / 2 + 1}. ${x}` : x)).join(" ");
+}
+
+/** Percorso fino alla deviazione + continuazione del motore, terminando sulla mossa dell'utente (al massimo 8 semimosse dopo il percorso). */
+function trainingLine(f: StressFinding): string[] {
+  const line = [...f.path, ...f.pv].slice(0, Math.max(f.path.length + 4, 8));
+  const parity = f.user_white ? 0 : 1;
+  while (line.length > 0 && (line.length - 1) % 2 !== parity) line.pop();
+  return line;
 }

@@ -1,7 +1,7 @@
 use crate::{engine_path, state::{ActivePuzzle, AppState}};
 use caissora_core::{
     chess::{Board, GameStatus, Side},
-    db, dna, download, games,
+    db, dna, download, games, stress,
     engine::{parse::Score, spawn_process, Engine, GoParams, Position},
     analysis::{self, PlyEval}, historical::{self, Query as HistQuery},
     puzzle::{self, PuzzleSession, Step, PARTITIONS}, puzzle_index::PuzzleIndex, puzzle_store::{self, Query as PuzzleQuery}, theme, adaptive, personality::{self, Style},
@@ -222,6 +222,59 @@ pub fn practice_move(state: State<'_, AppState>, uci: String) -> Res<PracticeSte
 #[tauri::command]
 pub fn practice_hint(state: State<'_, AppState>) -> Res<Option<(String, String)>> {
     Ok(state.practice.lock().unwrap().as_ref().ok_or("no practice session")?.hint())
+}
+
+// ------------------------------------------------------------------ stress test del repertorio
+
+#[derive(Serialize, Clone)]
+struct StressProgress { done: usize, total: usize }
+
+/// Mette alla prova il repertorio con Stockfish reale: cerca le risposte ragionevoli dell'avversario che non sono preparate.
+#[tauri::command]
+pub async fn stress_run(app: AppHandle, state: State<'_, AppState>, movetime_ms: u64, max_nodes: usize) -> Res<Vec<stress::Finding>> {
+    let movetime = movetime_ms.clamp(50, 5_000);
+    let e = engine(&state).await?;
+    let lines: Vec<stress::Line> = {
+        let conn = state.db.lock().unwrap();
+        memory::repertoire(&conn, 0).map_err(s)?.into_iter()
+            .map(|c| stress::Line { opening_id: c.opening.id, name: c.opening.name, eco: c.opening.eco, user_white: c.colour == "w", uci: c.opening.uci.split_whitespace().map(String::from).collect() })
+            .collect()
+    };
+    if lines.is_empty() { return Err("repertoire is empty".into()); }
+    let mut nodes = stress::opponent_nodes(&lines).map_err(s)?;
+    nodes.truncate(max_nodes.clamp(1, 80));
+    state.analysis_cancel.store(false, std::sync::atomic::Ordering::SeqCst);
+    e.set_full_strength().await.map_err(s)?;
+    e.set_multipv(5).await.map_err(s)?;
+    let total = nodes.len();
+    let mut all = vec![];
+    let mut err = None;
+    for (i, n) in nodes.iter().enumerate() {
+        if state.analysis_cancel.load(std::sync::atomic::Ordering::SeqCst) { err = Some("cancelled".to_string()); break; }
+        match e.go(&Position::Fen(n.fen.clone()), &[], &GoParams::movetime(movetime)).await {
+            Ok(r) => match stress::findings(n, &r.lines, 100) { Ok(mut f) => all.append(&mut f), Err(x) => { err = Some(s(x)); break; } },
+            Err(x) => { err = Some(s(x)); break; }
+        }
+        let _ = app.emit("stress-progress", StressProgress { done: i + 1, total });
+    }
+    let _ = e.set_multipv(1).await;
+    if let Some(x) = err { return Err(x); }
+    stress::rank(&mut all);
+    Ok(all)
+}
+
+/// Allenamento mirato: percorso fino alla deviazione + risposta del motore, da giocare a memoria.
+#[tauri::command]
+pub fn practice_start_line(state: State<'_, AppState>, uci: Vec<String>, user_white: bool, mode: String) -> Res<PracticeStart> {
+    if uci.is_empty() || uci.len() > 40 { return Err("invalid line".into()); }
+    let mut b = Board::default();
+    for m in &uci { b.play_uci(m).map_err(s)?; }
+    let mode = match mode.as_str() { "guided" => PracticeMode::Guided, "recall" => PracticeMode::Recall, m => return Err(format!("unknown mode `{m}`")) };
+    let mut p = Practice::new(&uci.join(" "), user_white, mode);
+    let opp = p.advance_opponent().map_err(s)?;
+    let out = PracticeStart { fen: p.fen(), opponent_moves: opp, hint: if mode == PracticeMode::Guided { p.hint() } else { None }, finished: p.finished() };
+    *state.practice.lock().unwrap() = Some(p);
+    Ok(out)
 }
 
 // ------------------------------------------------------------------ Chess DNA

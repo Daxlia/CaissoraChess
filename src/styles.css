@@ -191,3 +191,6 @@ a { color: var(--accent-text, var(--accent)); text-underline-offset: 2px; }
 .dna-radar, .dna-evo { width: 100%; height: auto; color: var(--text-dim); }
 .dna-evo { height: 160px; }
 @media (max-width: 720px) { .dna-top { grid-template-columns: 1fr; } }
+
+.badge.danger { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+.stress-item { padding: 12px; }
