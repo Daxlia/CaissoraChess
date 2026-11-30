@@ -653,5 +653,131 @@
     "created": "Backup saved: {name} ({size}).",
     "restored": "Restored {n} items and {themes} themes. Reloading…",
     "tooLarge": "That file is too large to be a backup."
+  },
+  "companion": {
+    "name": "Caissora",
+    "opening": "Opening: {name} ({eco})",
+    "tone": {
+      "label": "Companion",
+      "coach": "Coach — explains",
+      "friend": "Friend — casual",
+      "brief": "Brief — few words",
+      "off": "Off"
+    },
+    "hint": "Comments come from rules and Stockfish’s evaluation, on this device. No online AI is involved.",
+    "coach": {
+      "best": {
+        "0": "Excellent — that is the kind of move the engine likes too.",
+        "1": "Accurate. You kept the balance of the position in your favour.",
+        "2": "Well played: precise and purposeful."
+      },
+      "good": {
+        "0": "Fine move. There was slightly more, but nothing to worry about.",
+        "1": "Solid choice. You keep the position under control.",
+        "2": "Reasonable. A small improvement was available, yet the plan holds."
+      },
+      "inaccuracy": {
+        "0": "A small inaccuracy: check whether a more active option existed.",
+        "1": "Not the most precise. Ask yourself what your opponent threatens before moving.",
+        "2": "Slightly imprecise — the position got a little harder."
+      },
+      "mistake": {
+        "0": "That was a mistake. Before each move, list checks, captures and threats.",
+        "1": "A real slip: the evaluation shifted noticeably. Review this position afterwards.",
+        "2": "Careful — this move gave your opponent real chances."
+      },
+      "blunder": {
+        "0": "That is a serious blunder. Take a breath; look for the best defence now.",
+        "1": "A big error — but games are not over until they are over. Find the most resilient move.",
+        "2": "Ouch. Save this position for your Move Autopsy later."
+      },
+      "status": {
+        "winning": "You are now clearly better. Convert carefully: trade pieces, avoid counterplay.",
+        "losing": "You are in difficulty. Look for tricks, keep pieces on and make it hard for your opponent.",
+        "equal": "The position has balanced out.",
+        "mating": "There is a forced mate in {n}. Calculate it to the end!",
+        "mated": "Warning: your opponent has a forced mate in {n}."
+      },
+      "start": "Welcome. Play with a plan: develop, control the centre, castle.",
+      "won": "Congratulations! Review the game to see where the win was decided.",
+      "lost": "Every loss is a lesson. The Archive can analyse this game for you.",
+      "draw": "A draw — a fair share of the points."
+    },
+    "friend": {
+      "best": {
+        "0": "Nice one! Chef's kiss.",
+        "1": "Yes! That is exactly it.",
+        "2": "Ooh, good move. You are cooking."
+      },
+      "good": {
+        "0": "Good stuff.",
+        "1": "Not bad at all!",
+        "2": "Works for me."
+      },
+      "inaccuracy": {
+        "0": "Hmm, a tiny wobble there.",
+        "1": "Eh, probably not the best — no big deal.",
+        "2": "I would have looked for something sharper."
+      },
+      "mistake": {
+        "0": "Oops — that one hurt a bit.",
+        "1": "Uh-oh. That gave them a chance.",
+        "2": "Ah, that was a slip. Shake it off!"
+      },
+      "blunder": {
+        "0": "Yikes!! Deep breaths. Look for the best defence.",
+        "1": "Oh no. Okay — it happens to everyone. Fight on!",
+        "2": "That was rough. But keep going, anything can happen."
+      },
+      "status": {
+        "winning": "You are totally winning now! Do not rush it.",
+        "losing": "Things look tough… but make them work for it.",
+        "equal": "Back to even. Game on!",
+        "mating": "Mate in {n}! Do you see it?",
+        "mated": "Careful — there is a mate in {n} against you!"
+      },
+      "start": "Let's go! Have fun and play your game.",
+      "won": "You did it! Great game!",
+      "lost": "Good fight. Want to look at what went wrong?",
+      "draw": "A draw. Shake hands!"
+    },
+    "brief": {
+      "best": {
+        "0": "Best.",
+        "1": "Precise.",
+        "2": "Strong."
+      },
+      "good": {
+        "0": "Good.",
+        "1": "Fine.",
+        "2": "OK."
+      },
+      "inaccuracy": {
+        "0": "Inaccuracy.",
+        "1": "Imprecise.",
+        "2": "Slight slip."
+      },
+      "mistake": {
+        "0": "Mistake.",
+        "1": "Error.",
+        "2": "That hurts."
+      },
+      "blunder": {
+        "0": "Blunder.",
+        "1": "Serious error.",
+        "2": "Big mistake."
+      },
+      "status": {
+        "winning": "Winning.",
+        "losing": "Losing.",
+        "equal": "Equal.",
+        "mating": "Mate in {n}.",
+        "mated": "Mated in {n}."
+      },
+      "start": "Good luck.",
+      "won": "Won.",
+      "lost": "Lost.",
+      "draw": "Drawn."
+    }
   }
 }

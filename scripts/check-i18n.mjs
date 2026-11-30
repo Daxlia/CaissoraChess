@@ -21,7 +21,7 @@ const dynamicPrefixes = new Set();
 for (const f of files) {
   const src = readFileSync(f, "utf8");
   for (const m of src.matchAll(/\bt\(\s*["'`]([\w.]+)["'`]/g)) used.add(m[1]);
-  for (const m of src.matchAll(/\bt\(\s*`([\w.]+\.)\$\{/g)) dynamicPrefixes.add(m[1]); // t(`play.preset.${x}`)
+  for (const m of src.matchAll(/\b(?:t|say)\(\s*`([\w.]+\.)\$\{/g)) dynamicPrefixes.add(m[1]); // t(`play.preset.${x}`)
   for (const m of src.matchAll(/data-i18n="([\w.]+)"/g)) used.add(m[1]);
   // una chiave passata come stringa a un helper (field("settings.x", ...)) conta come usata
   for (const k of defined) if (src.includes(`"${k}"`) || src.includes(`'${k}'`) || src.includes(`\`${k}\``)) usedLiteral.add(k);

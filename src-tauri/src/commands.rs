@@ -1,7 +1,7 @@
 use crate::{engine_path, state::{ActivePuzzle, AppState}};
 use caissora_core::{
     chess::{Board, GameStatus, Side},
-    backup, db, dna, download, locale, games, stress,
+    backup, companion, db, dna, download, locale, games, stress,
     engine::{parse::Score, spawn_process, Engine, GoParams, Position},
     analysis::{self, PlyEval}, historical::{self, Query as HistQuery},
     puzzle::{self, PuzzleSession, Step, PARTITIONS}, puzzle_index::PuzzleIndex, puzzle_store::{self, Query as PuzzleQuery}, theme, adaptive, personality::{self, Style},
@@ -224,6 +224,16 @@ pub fn practice_hint(state: State<'_, AppState>) -> Res<Option<(String, String)>
     Ok(state.practice.lock().unwrap().as_ref().ok_or("no practice session")?.hint())
 }
 
+// ------------------------------------------------------------------ compagna di gioco
+
+#[tauri::command]
+pub fn companion_comment(prev: Option<companion::Eval>, now: companion::Eval, seed: u64) -> companion::Comment { companion::comment(prev, now, seed) }
+
+#[tauri::command]
+pub fn companion_opening(state: State<'_, AppState>, moves: Vec<String>) -> Res<Option<(String, String)>> {
+    companion::opening_name(&state.db.lock().unwrap(), &moves).map_err(s)
+}
+
 // ------------------------------------------------------------------ lingue
 
 #[tauri::command]
@@ -416,7 +426,7 @@ pub fn memory_answer(state: State<'_, AppState>, opening_id: i64, correct: bool)
 // ------------------------------------------------------------------ impostazioni
 
 /// Solo queste chiavi sono scrivibili dal frontend.
-const SETTING_KEYS: &[&str] = &["theme_mode", "accent", "language", "reduce_motion", "engine_elo", "time_control", "board_theme", "piece_set", "academy_progress", "quality", "default_time_control", "allow_undo", "view_mode", "personality", "adaptive_elo"];
+const SETTING_KEYS: &[&str] = &["theme_mode", "accent", "language", "reduce_motion", "engine_elo", "time_control", "board_theme", "piece_set", "academy_progress", "quality", "default_time_control", "allow_undo", "view_mode", "personality", "adaptive_elo", "companion"];
 
 #[tauri::command]
 pub fn settings_get_all(state: State<'_, AppState>) -> Res<std::collections::HashMap<String, String>> {

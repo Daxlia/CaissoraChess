@@ -1,4 +1,4 @@
-import { api, errText, type EngineInfo } from "../api";
+import { api, errText, type CompanionEval, type EngineInfo } from "../api";
 import { Board } from "../board/Board";
 import { bindAppearance, turnOf } from "../board/appearance";
 import { clear, h, modal, toast, type Modal } from "../dom";
@@ -69,6 +69,7 @@ async function gameTab(): Promise<{ el: HTMLElement; destroy: () => void }> {
   let view = 0; let over = false; let busy = false; let started = false; let userWhite = true;
   let clocks = [0, 0]; let lastTick = 0; let ticker = 0;
   let result = "*"; let message = "";
+  let prevEval: CompanionEval | null = null; let pendingComment = false; let lastOpening = "";
 
   const board = new Board(host, {
     legalMoves: () => api.legalMoves(fens[fens.length - 1]!),
@@ -95,10 +96,30 @@ async function gameTab(): Promise<{ el: HTMLElement; destroy: () => void }> {
     navBtn(ICONS.first, "replay.first", () => goto(0)), navBtn(ICONS.prev, "replay.prev", () => goto(view - 1)),
     navBtn(ICONS.next, "replay.next", () => goto(view + 1)), navBtn(ICONS.last, "replay.last", () => goto(fens.length - 1)), flipBtn);
   const engineBox = h("div", { class: "col" });
+  const companionText = h("p", { class: "companion-text", role: "status", "aria-live": "polite" }); const companionSub = h("p", { class: "dim small" });
+  const companionBox = h("div", { class: "companion", hidden: true }, h("div", { class: "companion-avatar", "aria-hidden": "true" }, "♛"), h("div", { class: "col" }, h("strong", {}, t("companion.name")), companionText, companionSub));
+  const tone = () => getSetting("companion", "coach");
+  function say(key: string, params: Record<string, string | number> = {}, append = false): void {
+    if (tone() === "off") { companionBox.hidden = true; return; }
+    companionBox.hidden = false;
+    const text = t(key, params);
+    companionText.textContent = append && companionText.textContent ? `${companionText.textContent} ${text}` : text;
+  }
+  const toUser = (r: { cp: number | null; mate: number | null }): CompanionEval => ({ cp: r.cp === null ? null : -r.cp, mate: r.mate === null ? null : -r.mate });
+  async function comment(now: CompanionEval): Promise<void> {
+    if (tone() === "off") return;
+    const c = await api.companionComment(prevEval, now, moves.length * 7919 + Date.now() % 1000);
+    say(`companion.${tone()}.${c.class}.${c.variant}`);
+    if (c.status) say(`companion.${tone()}.status.${c.status}`, { n: Math.abs(c.mate ?? 0) }, true);
+  }
+  async function noteOpening(): Promise<void> {
+    const o = await api.companionOpening(moves).catch(() => null);
+    if (o && o[1] !== lastOpening) { lastOpening = o[1]; companionSub.textContent = t("companion.opening", { name: o[1], eco: o[0] }); }
+  }
 
   const panel = h("div", { class: "col card" },
     h("div", { class: "row spread" }, h("h2", {}, t("play.vsEngine")), newBtn),
-    engineBox, banner, nav, movesEl,
+    engineBox, companionBox, banner, nav, movesEl,
     h("div", { class: "row" }, undoBtn, drawBtn, resignBtn));
   el.append(
     h("div", { class: "board-col" }, h("div", { class: "player-bar" }, topName, topClock), host, h("div", { class: "player-bar" }, botName, botClock)),
@@ -221,6 +242,7 @@ async function gameTab(): Promise<{ el: HTMLElement; destroy: () => void }> {
       await api.engineSetStrength(c.elo); await api.engineNewGame();
     } catch (e) { toast(errText(e), "error"); busy = false; return; }
     cfg = c; userWhite = c.color === "white"; started = true; over = false; message = ""; result = "*";
+    prevEval = null; pendingComment = false; lastOpening = ""; companionSub.textContent = ""; say(`companion.${tone()}.start`);
     setHistory([], [START], [], [null]); view = 0;
     clocks = [c.tc.initial * 1000, c.tc.initial * 1000];
     void setSetting("engine_elo", c.elo ? String(c.elo) : "full"); void setSetting("default_time_control", tcString(c.tc));
@@ -267,7 +289,9 @@ async function gameTab(): Promise<{ el: HTMLElement; destroy: () => void }> {
     if (busy || over) return;
     busy = true; const my = token; renderControls();
     try {
+      pendingComment = true;
       const cont = await applyMove(uci, true);
+      void noteOpening();
       if (cont && my === token) { busy = false; await engineMove(my); }
     } catch (e) { toast(errText(e), "error"); }
     busy = false; renderControls();
@@ -281,8 +305,10 @@ async function gameTab(): Promise<{ el: HTMLElement; destroy: () => void }> {
       const think = cfg.tc.initial ? Math.round(Math.min(2500, Math.max(150, clocks[idx]! / 40 + cfg.tc.inc * 500))) : 1200;
       const r = await api.engineGo(null, moves, think, cfg.style, (Date.now() + moves.length * 7919) % 2147483647);
       if (my !== token || over) return;
+      if (r.best) { const now = toUser(r); if (pendingComment) { pendingComment = false; await comment(now); } prevEval = now; }
       if (!r.best) { await finish("1/2-1/2", t("play.result.stalemate")); return; }
       await applyMove(r.best, false);
+      void noteOpening();
     } catch (e) { if (my === token) toast(errText(e), "error"); }
     finally { if (my === token) { busy = false; renderControls(); if (!over && view === fens.length - 1) await board.reloadLegal(); } }
   }
@@ -294,6 +320,7 @@ async function gameTab(): Promise<{ el: HTMLElement; destroy: () => void }> {
     const user = userWhite ? "1-0" : "0-1";
     const verdict = res === "1/2-1/2" ? t("play.draw") : res === user ? t("play.youWon") : t("play.youLost");
     message = `${verdict} — ${why}`;
+    if (tone() !== "off") say(`companion.${tone()}.${res === "1/2-1/2" ? "draw" : res === user ? "won" : "lost"}`);
     renderBars(); renderControls();
     try {
       await api.gamesSave({ opponent: engineInfo?.name ?? "Engine", engineElo: cfg.elo, timeControl: tcString(cfg.tc), userIsWhite: userWhite, result, movesUci: moves.join(" ") });

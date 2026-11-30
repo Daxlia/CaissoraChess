@@ -18,6 +18,7 @@ export async function settingsView(): Promise<View> {
   const undo = h("input", { type: "checkbox", checked: getSetting("allow_undo", "1") === "1", onChange: (e: Event) => void save("allow_undo", (e.target as HTMLInputElement).checked ? "1" : "0") });
   const viewMode = select("view_mode", "auto", [["auto", t("settings.viewAuto")], ["2d", t("settings.view2d")]]);
   const quality = select("quality", "auto", [["auto", t("settings.qualityAuto")], ["high", t("settings.qualityHigh")], ["low", t("settings.qualityLow")]]);
+  const companion = select("companion", "coach", [["coach", t("companion.tone.coach")], ["friend", t("companion.tone.friend")], ["brief", t("companion.tone.brief")], ["off", t("companion.tone.off")]]);
   const tc = select("default_time_control", "5+0", [["1+0", t("play.tc.bullet")], ["5+0", t("play.tc.blitz")], ["10+0", t("play.tc.rapid")], ["30+0", t("play.tc.classical")], ["unlimited", t("play.tc.unlimited")]]);
   const lang = h("select", { disabled: true }, h("option", { value: language }, language));
   const langNote = h("span", { class: "dim small" }, t("settings.languageHint", { current: language, system: systemLanguage() }));
@@ -33,7 +34,7 @@ export async function settingsView(): Promise<View> {
     h("div", { class: "col", style: "max-width:640px" },
       h("section", { class: "card col" }, h("h2", {}, t("settings.appearance")), field("settings.colorMode", mode), field("settings.viewMode", viewMode, t("settings.viewHint")), h("div", { class: "row" }, field("settings.accent", accent)), h("label", { class: "row" }, reduce, h("span", {}, t("settings.reduceMotion"))), field("settings.qualityLabel", quality, t("settings.qualityHint"))),
       h("section", { class: "card col" }, h("h2", {}, t("settings.language")), h("label", { class: "field" }, h("span", {}, t("settings.language")), lang, langNote)),
-      h("section", { class: "card col" }, h("h2", {}, t("settings.game")), field("settings.defaultTc", tc), h("label", { class: "row" }, undo, h("span", {}, t("settings.allowUndo")))),
+      h("section", { class: "card col" }, h("h2", {}, t("settings.game")), field("settings.defaultTc", tc), field("companion.tone.label", companion, t("companion.hint")), h("label", { class: "row" }, undo, h("span", {}, t("settings.allowUndo")))),
       backupCard(),
       h("section", { class: "card col" }, h("h2", {}, t("settings.about")), h("p", { class: "dim" }, t("settings.aboutText")))));
   return { el };

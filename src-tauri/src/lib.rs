@@ -48,6 +48,8 @@ pub fn run() {
             commands::practice_start,
             commands::practice_move,
             commands::practice_hint,
+            commands::companion_comment,
+            commands::companion_opening,
             commands::locales_installed,
             commands::locales_remote,
             commands::locales_install,

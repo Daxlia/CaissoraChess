@@ -64,6 +64,8 @@ export const api = {
   stressRun: (movetimeMs: number, maxNodes: number) => invoke<StressFinding[]>("stress_run", { movetimeMs, maxNodes }),
   onStressProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> => listen("stress-progress", (e) => cb(e.payload as { done: number; total: number })),
   practiceStartLine: (uci: string[], userWhite: boolean, mode: "guided" | "recall") => invoke<PracticeStart>("practice_start_line", { uci, userWhite, mode }),
+  companionComment: (prev: CompanionEval | null, now: CompanionEval, seed: number) => invoke<CompanionComment>("companion_comment", { prev, now, seed }),
+  companionOpening: (moves: string[]) => invoke<[string, string] | null>("companion_opening", { moves }),
   localesInstalled: () => invoke<LocaleInfo[]>("locales_installed"),
   localesRemote: () => invoke<string[]>("locales_remote"),
   localesInstall: (code: string) => invoke<LocaleInfo>("locales_install", { code }),
@@ -120,3 +122,6 @@ export interface StressFinding {
 export interface LocaleInfo { code: string; name: string; coverage: { total: number; translated: number } }
 export interface BackupFile { name: string; bytes: number; path: string }
 export interface BackupReport { created: string; restored: Record<string, number>; skipped: number; themes: number; themes_failed: string[] }
+
+export interface CompanionEval { cp: number | null; mate: number | null }
+export interface CompanionComment { class: "best" | "good" | "inaccuracy" | "mistake" | "blunder"; variant: number; status: "winning" | "losing" | "equal" | "mating" | "mated" | null; mate: number | null; loss_pp: number }
