@@ -64,6 +64,15 @@ export const api = {
   stressRun: (movetimeMs: number, maxNodes: number) => invoke<StressFinding[]>("stress_run", { movetimeMs, maxNodes }),
   onStressProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> => listen("stress-progress", (e) => cb(e.payload as { done: number; total: number })),
   practiceStartLine: (uci: string[], userWhite: boolean, mode: "guided" | "recall") => invoke<PracticeStart>("practice_start_line", { uci, userWhite, mode }),
+  localesInstalled: () => invoke<LocaleInfo[]>("locales_installed"),
+  localesRemote: () => invoke<string[]>("locales_remote"),
+  localesInstall: (code: string) => invoke<LocaleInfo>("locales_install", { code }),
+  localesLoad: (code: string) => invoke<Record<string, unknown>>("locales_load", { code }),
+  localesRemove: (code: string) => invoke<void>("locales_remove", { code }),
+  backupCreate: () => invoke<BackupFile>("backup_create"),
+  backupList: () => invoke<BackupFile[]>("backup_list"),
+  backupRestoreSaved: (name: string) => invoke<BackupReport>("backup_restore_saved", { name }),
+  backupRestoreBytes: (bytes: Uint8Array) => invoke<BackupReport>("backup_restore_bytes", bytes),
   dnaProfile: () => invoke<DnaProfile>("dna_profile"),
   memorySummary: () => invoke<MemorySummary>("memory_summary"),
   memoryAdd: (openingId: number, colour: "w" | "b") => invoke<void>("memory_add", { openingId, colour }),
@@ -107,3 +116,7 @@ export interface StressFinding {
   opening_id: number; name: string; eco: string; user_white: boolean; ply: number; path: string[]; path_san: string;
   mv_uci: string; mv_san: string; user_cp: number; loss_cp: number; styles: string[]; pv: string[]; severity: "danger" | "playable";
 }
+
+export interface LocaleInfo { code: string; name: string; coverage: { total: number; translated: number } }
+export interface BackupFile { name: string; bytes: number; path: string }
+export interface BackupReport { created: string; restored: Record<string, number>; skipped: number; themes: number; themes_failed: string[] }

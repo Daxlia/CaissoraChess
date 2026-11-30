@@ -1,7 +1,7 @@
 use crate::{engine_path, state::{ActivePuzzle, AppState}};
 use caissora_core::{
     chess::{Board, GameStatus, Side},
-    db, dna, download, games, stress,
+    backup, db, dna, download, locale, games, stress,
     engine::{parse::Score, spawn_process, Engine, GoParams, Position},
     analysis::{self, PlyEval}, historical::{self, Query as HistQuery},
     puzzle::{self, PuzzleSession, Step, PARTITIONS}, puzzle_index::PuzzleIndex, puzzle_store::{self, Query as PuzzleQuery}, theme, adaptive, personality::{self, Style},
@@ -222,6 +222,82 @@ pub fn practice_move(state: State<'_, AppState>, uci: String) -> Res<PracticeSte
 #[tauri::command]
 pub fn practice_hint(state: State<'_, AppState>) -> Res<Option<(String, String)>> {
     Ok(state.practice.lock().unwrap().as_ref().ok_or("no practice session")?.hint())
+}
+
+// ------------------------------------------------------------------ lingue
+
+#[tauri::command]
+pub fn locales_installed(state: State<'_, AppState>) -> Vec<locale::Installed> { locale::installed(&state.data_dir) }
+
+/// Lingue presenti nel repository (richiede rete). In caso di errore il frontend usa solo quelle installate.
+#[tauri::command]
+pub async fn locales_remote() -> Res<Vec<String>> { locale::remote_codes().await.map_err(s) }
+
+#[tauri::command]
+pub async fn locales_install(state: State<'_, AppState>, code: String) -> Res<locale::Installed> {
+    locale::install_remote(&state.data_dir, &code).await.map_err(s)
+}
+
+#[tauri::command]
+pub fn locales_load(state: State<'_, AppState>, code: String) -> Res<serde_json::Value> { locale::load(&state.data_dir, &code).map_err(s) }
+
+#[tauri::command]
+pub fn locales_remove(state: State<'_, AppState>, code: String) -> Res<()> { locale::remove(&state.data_dir, &code).map_err(s) }
+
+// ------------------------------------------------------------------ backup .caissora
+
+#[derive(Serialize)]
+pub struct BackupFile { name: String, bytes: u64, path: String }
+
+fn backups_dir(state: &AppState) -> std::path::PathBuf { state.data_dir.join("backups") }
+
+fn write_backup(state: &AppState, prefix: &str) -> Res<BackupFile> {
+    let conn = state.db.lock().unwrap();
+    let (stamp, iso): (String, String) = conn.query_row("SELECT strftime('%Y%m%d-%H%M%S','now'), strftime('%Y-%m-%dT%H:%M:%SZ','now')", [], |r| Ok((r.get(0)?, r.get(1)?))).map_err(s)?;
+    let bytes = backup::export(&conn, &state.data_dir, &iso).map_err(s)?;
+    let dir = backups_dir(state);
+    std::fs::create_dir_all(&dir).map_err(s)?;
+    let name = format!("{prefix}-{stamp}.caissora");
+    let path = dir.join(&name);
+    std::fs::write(&path, &bytes).map_err(s)?;
+    Ok(BackupFile { name, bytes: bytes.len() as u64, path: path.to_string_lossy().into_owned() })
+}
+
+#[tauri::command]
+pub fn backup_create(state: State<'_, AppState>) -> Res<BackupFile> { write_backup(&state, "caissora") }
+
+#[tauri::command]
+pub fn backup_list(state: State<'_, AppState>) -> Res<Vec<BackupFile>> {
+    let dir = backups_dir(&state);
+    let mut v = vec![];
+    if let Ok(rd) = std::fs::read_dir(&dir) {
+        for e in rd.flatten() {
+            let name = e.file_name().to_string_lossy().into_owned();
+            if name.ends_with(".caissora") { v.push(BackupFile { bytes: e.metadata().map(|m| m.len()).unwrap_or(0), path: e.path().to_string_lossy().into_owned(), name }); }
+        }
+    }
+    v.sort_by(|a, b| b.name.cmp(&a.name));
+    Ok(v)
+}
+
+fn restore_bytes(state: &AppState, bytes: &[u8]) -> Res<backup::Report> {
+    // Copia di sicurezza dello stato attuale, poi sostituzione atomica.
+    let _ = write_backup(state, "before-restore");
+    let mut conn = state.db.lock().unwrap();
+    backup::import(&mut conn, &state.data_dir, bytes, SETTING_KEYS, BUILTIN_THEMES).map_err(s)
+}
+
+#[tauri::command]
+pub fn backup_restore_saved(state: State<'_, AppState>, name: String) -> Res<backup::Report> {
+    if !name.ends_with(".caissora") || name.contains(['/', '\\']) || name.contains("..") { return Err("invalid backup name".into()); }
+    let bytes = std::fs::read(backups_dir(&state).join(&name)).map_err(s)?;
+    restore_bytes(&state, &bytes)
+}
+
+#[tauri::command]
+pub fn backup_restore_bytes(state: State<'_, AppState>, request: tauri::ipc::Request<'_>) -> Res<backup::Report> {
+    let tauri::ipc::InvokeBody::Raw(bytes) = request.body() else { return Err("expected the raw bytes of a .caissora file".into()) };
+    restore_bytes(&state, bytes)
 }
 
 // ------------------------------------------------------------------ stress test del repertorio

@@ -1,4 +1,7 @@
 {
+  "meta": {
+    "name": "English"
+  },
   "app": {
     "startFailed": "CaissoraChess could not start: {error}",
     "viewFailed": "This section could not be loaded: {error}"
@@ -328,7 +331,9 @@
     "viewMode": "Board view",
     "viewAuto": "Follow theme (2D or 3D)",
     "view2d": "Always flat 2D",
-    "viewHint": "Flat 2D is lighter on battery and old graphics cards. 3D-only pieces are replaced by the classic set."
+    "viewHint": "Flat 2D is lighter on battery and old graphics cards. 3D-only pieces are replaced by the classic set.",
+    "languageOnline": "Languages marked “download” are fetched once from the project repository, then work offline.",
+    "languageOffline": "You are offline: only installed languages are listed."
   },
   "puzzles": {
     "tab": {
@@ -627,5 +632,26 @@
       "early": "Games lost in under 15 moves: {n}."
     },
     "method": "Scores are simple heuristics computed on this device from your saved games and puzzle results — no engine, no guesswork: a dimension stays empty until it has enough games behind it."
+  },
+  "language": {
+    "choose": "Choose your language",
+    "chooseHint": "Languages are downloaded once and then work offline.",
+    "offlineHint": "You are offline: only English and already installed languages are listed.",
+    "download": "download",
+    "downloading": "Downloading…",
+    "failed": "Could not install the language: {error}"
+  },
+  "backup": {
+    "title": "Backup and restore",
+    "intro": "A .caissora file holds your games, settings, repertoire, puzzle progress and installed themes. Downloaded datasets are not included.",
+    "create": "Create backup",
+    "fromFile": "Restore from file…",
+    "restore": "Restore",
+    "confirm": "Replace my data?",
+    "none": "No backups yet.",
+    "where": "Saved in: {path}",
+    "created": "Backup saved: {name} ({size}).",
+    "restored": "Restored {n} items and {themes} themes. Reloading…",
+    "tooLarge": "That file is too large to be a backup."
   }
 }

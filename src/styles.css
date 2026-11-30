@@ -194,3 +194,7 @@ a { color: var(--accent-text, var(--accent)); text-underline-offset: 2px; }
 
 .badge.danger { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
 .stress-item { padding: 12px; }
+
+.first-run-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.first-run { width: min(440px, 100%); }
+.btn.btn.danger, .btn.btn.danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); }

@@ -29,7 +29,8 @@ for (const f of files) {
 
 let bad = 0;
 for (const k of used) if (!defined.has(k)) { console.error(`missing in en.json: ${k}`); bad++; }
-for (const k of defined) if (!used.has(k) && !usedLiteral.has(k) && ![...dynamicPrefixes].some((p) => k.startsWith(p))) { console.error(`unused key: ${k}`); bad++; }
+// `meta.name` è il nome della lingua mostrato nel selettore (letto dal codice Rust/TS dei file lingua)
+for (const k of defined) if (k !== "meta.name" && !used.has(k) && !usedLiteral.has(k) && ![...dynamicPrefixes].some((p) => k.startsWith(p))) { console.error(`unused key: ${k}`); bad++; }
 if (template !== readFileSync(join(root, "locales/en.json"), "utf8")) { console.error("locales/template.json differs from en.json (run: cp locales/en.json locales/template.json)"); bad++; }
 console.log(`${defined.size} keys, ${used.size} used statically, ${dynamicPrefixes.size} dynamic prefixes; ${bad} problem(s)`);
 process.exit(bad ? 1 : 0);

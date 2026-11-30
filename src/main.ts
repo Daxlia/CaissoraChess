@@ -3,6 +3,7 @@ import { api, errText } from "./api";
 import { clear, h } from "./dom";
 import { ICONS } from "./icons";
 import { t } from "./i18n";
+import { applySavedLanguage, firstRunLanguage } from "./language";
 import { getSetting, loadSettings } from "./settings";
 import { activeIds, loadTheme, refreshThemes } from "./themes/registry";
 import { applyAccent, applyMode, applyReducedMotion, type Mode } from "./theme";
@@ -24,6 +25,7 @@ async function boot(): Promise<void> {
   const app = document.getElementById("app")!;
   try {
     await loadSettings();
+    if (!(await applySavedLanguage())) { await firstRunLanguage(app); return; }
     await refreshThemes();
     const ids = activeIds();
     await Promise.all([loadTheme(ids.board), loadTheme(ids.pieces)]); // la prima scacchiera si disegna subito, senza attese
