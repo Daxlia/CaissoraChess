@@ -22,6 +22,7 @@ pub mod puzzle_store;
 pub mod scenario;
 pub mod stress;
 pub mod theme;
+pub mod tournament;
 
 pub use error::{Error, Result};
 pub use rusqlite; // riesportato: stessa versione ovunque

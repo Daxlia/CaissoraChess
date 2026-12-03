@@ -29,10 +29,11 @@ const TABLES: &[(&str, Option<&str>)] = &[
     ("memory_recognition", Some("opening_id")),
     ("scenarios", None),
     ("scenario_progress", None),
+    ("tournaments", None),
 ];
 
 /// Tabelle introdotte dopo la prima versione del formato: un backup più vecchio può non averle (restano intatte).
-const OPTIONAL: &[&str] = &["scenarios", "scenario_progress"];
+const OPTIONAL: &[&str] = &["scenarios", "scenario_progress", "tournaments"];
 
 fn bad<T>(m: impl Into<String>) -> Result<T> { Err(Error::Data(m.into())) }
 fn zerr(e: impl std::fmt::Display) -> Error { Error::Data(format!("backup archive: {e}")) }

@@ -2,6 +2,8 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 
+export interface TournamentStandings { played: number; total: number; points: number; wins: number; draws: number; losses: number; complete: boolean; performance: number | null }
+export interface Tournament { id: string; name: string; created_at: string; opponents: { name: string; elo: number; style: string }[]; colors: ("white" | "black")[]; results: ("win" | "draw" | "loss" | null)[]; standings: TournamentStandings }
 export interface BoardAfter { fen: string; san: string; status: "ongoing" | "checkmate" | "stalemate" | "insufficient_material"; winner: "white" | "black" | null; check: boolean; check_square: string | null }
 export interface EngineInfo { name: string; elo_min: number | null; elo_max: number | null }
 export interface BestMove { best: string | null; cp: number | null; mate: number | null }
@@ -70,6 +72,10 @@ export const api = {
   scenarioRemove: (id: string) => invoke<void>("scenario_remove", { id }),
   scenarioEncode: (sc: Scenario) => invoke<string>("scenario_encode", { sc }),
   scenarioDecode: (code: string) => invoke<Scenario>("scenario_decode", { code }),
+  tournamentCreate: (name: string, opponents: number, eloStart: number, eloStep: number, userWhiteFirst: boolean) => invoke<Tournament>("tournament_create", { name, opponents, eloStart, eloStep, userWhiteFirst }),
+  tournamentList: () => invoke<Tournament[]>("tournament_list"),
+  tournamentRecord: (id: string, round: number, outcome: "win" | "draw" | "loss") => invoke<Tournament>("tournament_record", { id, round, outcome }),
+  tournamentRemove: (id: string) => invoke<void>("tournament_remove", { id }),
   scenarioProgress: () => invoke<{ chapter_id: string; attempts: number; completed: boolean }[]>("scenario_progress"),
   scenarioRecord: (chapter: string, success: boolean) => invoke<void>("scenario_record", { chapter, success }),
   scenarioStatus: (fen: string, moves: string[]) => invoke<"ongoing" | "white" | "black" | "draw">("scenario_status", { fen, moves }),

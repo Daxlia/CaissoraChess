@@ -1,7 +1,7 @@
 use crate::{engine_path, state::{ActivePuzzle, AppState}};
 use caissora_core::{
     chess::{Board, GameStatus, Side},
-    backup, companion, db, dna, download, locale, scenario, games, stress,
+    backup, companion, db, dna, download, locale, scenario, games, stress, tournament,
     engine::{parse::Score, spawn_process, Engine, GoParams, Position},
     analysis::{self, PlyEval}, historical::{self, Query as HistQuery},
     puzzle::{self, PuzzleSession, Step, PARTITIONS}, puzzle_index::PuzzleIndex, puzzle_store::{self, Query as PuzzleQuery}, theme, adaptive, personality::{self, Style},
@@ -795,3 +795,22 @@ pub fn analysis_cancel(state: State<'_, AppState>) {
     state.analysis_cancel.store(true, std::sync::atomic::Ordering::SeqCst);
     if let Ok(g) = state.engine.try_lock() { if let Some(e) = g.as_ref() { let _ = e.stop(); } }
 }
+
+// ---- Tornei locali ----
+
+#[tauri::command]
+pub fn tournament_create(state: State<'_, AppState>, name: String, opponents: u32, elo_start: u32, elo_step: u32, user_white_first: bool) -> Res<tournament::Tournament> {
+    tournament::create(&state.db.lock().unwrap(), &tournament::Config { name, opponents, elo_start, elo_step, user_white_first }).map_err(s)
+}
+
+#[tauri::command]
+pub fn tournament_list(state: State<'_, AppState>) -> Res<Vec<tournament::Tournament>> { tournament::list(&state.db.lock().unwrap()).map_err(s) }
+
+#[tauri::command]
+pub fn tournament_record(state: State<'_, AppState>, id: String, round: u32, outcome: String) -> Res<tournament::Tournament> {
+    let o = tournament::Outcome::parse(&outcome).ok_or_else(|| "unknown outcome".to_string())?;
+    tournament::record(&state.db.lock().unwrap(), &id, round, o).map_err(s)
+}
+
+#[tauri::command]
+pub fn tournament_remove(state: State<'_, AppState>, id: String) -> Res<()> { tournament::remove(&state.db.lock().unwrap(), &id).map_err(s) }

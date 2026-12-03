@@ -45,7 +45,8 @@
   "play": {
     "tab": {
       "game": "Game",
-      "archive": "My games"
+      "archive": "My games",
+      "tournaments": "Tournaments"
     },
     "moves": "Moves",
     "vsEngine": "Play Stockfish",
@@ -958,6 +959,54 @@
           "done": "When you are ahead, simplify and keep everything protected."
         }
       }
+    }
+  },
+  "tournament": {
+    "title": "Local tournament",
+    "intro": "A gauntlet against computer opponents of rising strength and different styles. One game each, colours alternate, offline. Results are saved so you can resume later.",
+    "defaultName": "My tournament",
+    "opponents": "Number of opponents",
+    "eloStart": "First opponent's Elo",
+    "eloStep": "Elo increase per opponent",
+    "firstColor": "Your colour in round 1",
+    "engineRange": "This engine plays between Elo {lo} and {hi}; values outside are adjusted.",
+    "create": "Create tournament",
+    "none": "No tournaments yet.",
+    "progress": "{done} of {total} games",
+    "finished": "finished",
+    "resume": "Resume",
+    "view": "View",
+    "delete": "Delete tournament",
+    "all": "All tournaments",
+    "record": "{w} wins · {d} draws · {l} losses",
+    "performance": "Performance rating: {elo}",
+    "complete": "Tournament complete!",
+    "playRound": "Play round {n}",
+    "starting": "Starting the engine…",
+    "resign": "Resign",
+    "leave": "Leave (game not counted)",
+    "continue": "Continue",
+    "roundTitle": "Round {n} of {total}",
+    "youWhite": "You play White.",
+    "youBlack": "You play Black.",
+    "eloClamped": "Opponent adjusted to Elo {elo} (the engine's limit).",
+    "result": {
+      "win": "You won!",
+      "draw": "Draw.",
+      "loss": "You lost."
+    },
+    "why": {
+      "checkmate": "checkmate",
+      "stalemate": "stalemate",
+      "insufficient_material": "insufficient material",
+      "threefold_repetition": "threefold repetition",
+      "fifty_move_rule": "fifty-move rule"
+    },
+    "col": {
+      "opponent": "Opponent",
+      "style": "Style",
+      "color": "Colour",
+      "result": "Result"
     }
   }
 }

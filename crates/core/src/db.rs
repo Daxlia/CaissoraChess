@@ -191,6 +191,15 @@ const MIGRATIONS: &[&str] = &[
         completed_at TEXT
     ) WITHOUT ROWID;
     ",
+    // v7: tornei locali (gauntlet contro bot)
+    "
+    CREATE TABLE tournaments (
+        id         TEXT PRIMARY KEY NOT NULL,
+        name       TEXT NOT NULL,
+        data       TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    ) WITHOUT ROWID;
+    ",
 ];
 
 pub fn latest_version() -> u32 {

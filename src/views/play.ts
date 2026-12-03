@@ -7,6 +7,7 @@ import { t } from "../i18n";
 import { getSetting, setSetting } from "../settings";
 import { createReplay, type Replay } from "./replay";
 import type { View } from "./types";
+import { tournamentsTab } from "./tournaments";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
@@ -39,11 +40,12 @@ export async function playView(): Promise<View> {
   const body = h("div");
   let replay: Replay | null = null;
   let live: { destroy: () => void } | null = null;
-  const tabDefs = [{ id: "game", label: t("play.tab.game") }, { id: "archive", label: t("play.tab.archive") }];
+  const tabDefs = [{ id: "game", label: t("play.tab.game") }, { id: "tournaments", label: t("play.tab.tournaments") }, { id: "archive", label: t("play.tab.archive") }];
   const select = async (id: string) => {
     for (const b of tabs.children) b.setAttribute("aria-selected", String((b as HTMLElement).dataset.id === id));
     replay?.destroy(); replay = null; live?.destroy(); live = null; clear(body);
     if (id === "game") { const g = await gameTab(); live = g; body.append(g.el); }
+    else if (id === "tournaments") { const stopT = await tournamentsTab(body); live = { destroy: stopT }; }
     else body.append(await archiveTab((r) => { replay?.destroy(); replay = r; }));
   };
   for (const d of tabDefs) tabs.append(h("button", { class: "tab", role: "tab", "data-id": d.id, onClick: () => void select(d.id) }, d.label));

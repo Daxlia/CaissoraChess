@@ -222,3 +222,7 @@ a { color: var(--accent-text, var(--accent)); text-underline-offset: 2px; }
 .scenario-play + .card { grid-column: 1 / -1; }
 .campaign-card .badge { align-self: flex-start; }
 .campaign-card progress { width: 100%; height: 8px; accent-color: var(--accent, #d9a441); }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border, #ddd3bf); }
+.table th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
+.table tr.current td { background: rgba(217, 164, 65, .18); font-weight: 600; }
