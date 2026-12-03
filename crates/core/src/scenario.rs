@@ -164,7 +164,7 @@ pub fn remove(conn: &Connection, id: &str) -> Result<()> {
 // ------------------------------------------------------------------ avanzamento nelle campagne
 
 pub fn record_attempt(conn: &Connection, chapter: &str, success: bool) -> Result<()> {
-    if chapter.is_empty() || chapter.len() > 40 || !chapter.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') { return bad("invalid chapter id"); }
+    if chapter.is_empty() || chapter.len() > 40 || !chapter.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '/')) { return bad("invalid chapter id"); }
     conn.execute(
         "INSERT INTO scenario_progress(chapter_id, attempts, completed_at) VALUES (?1, 1, CASE WHEN ?2 THEN datetime('now') END)
          ON CONFLICT(chapter_id) DO UPDATE SET attempts = attempts + 1, completed_at = coalesce(completed_at, CASE WHEN ?2 THEN datetime('now') END)",
@@ -259,5 +259,6 @@ mod tests {
         let p = progress(&c).unwrap();
         assert_eq!((p[0].attempts, p[0].completed), (3, true), "completion is never lost by a later failed attempt");
         assert!(record_attempt(&c, "../x", true).is_err());
+        record_attempt(&c, "tactics/backrank", true).unwrap(); // id di capitolo "campagna/capitolo"
     }
 }

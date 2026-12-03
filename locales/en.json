@@ -206,7 +206,8 @@
     },
     "tab": {
       "lessons": "Lessons",
-      "scenarios": "Scenarios"
+      "scenarios": "Scenarios",
+      "campaigns": "Campaigns"
     }
   },
   "themes": {
@@ -820,8 +821,8 @@
     },
     "goal": {
       "win": "Checkmate your opponent.",
-      "winWithin": "Checkmate within {n} moves.",
-      "survive": "Do not lose for {n} moves.",
+      "winWithin": "Checkmate within {n} move(s).",
+      "survive": "Do not lose for {n} move(s).",
       "kindWin": "Win",
       "kindWinWithin": "Win within N moves",
       "kindSurvive": "Survive N moves"
@@ -845,6 +846,118 @@
       "share": "Share code",
       "start": "Starting position",
       "kingsOnly": "Kings only"
+    }
+  },
+  "campaign": {
+    "title": "Campaigns",
+    "intro": "Short chains of chapters. Finish one to unlock the next.",
+    "chapterCount": "{done} of {total} chapters",
+    "locked": "Locked — finish the previous chapter first.",
+    "start": "Start chapter",
+    "next": "Next chapter",
+    "back": "All campaigns",
+    "chapter": "Chapter {n}",
+    "goalHeader": "Your task",
+    "lesson": "What to remember",
+    "allDone": "Campaign complete!",
+    "attempts": "{n} attempts"
+  },
+  "campaigns": {
+    "endgames": {
+      "title": "Endgame Essentials",
+      "summary": "Learn the technique that turns a winning endgame into a real win.",
+      "chapters": {
+        "queen": {
+          "title": "King and queen",
+          "task": "Mate with the queen",
+          "intro": "Use the queen to cut the king off, then bring your own king close. Beware of stalemate: never leave the enemy king without a move unless it is mate.",
+          "done": "Queen and king mate: restrict, approach, mate — and always check for stalemate first."
+        },
+        "rook": {
+          "title": "King and rook",
+          "task": "Mate with the rook",
+          "intro": "Cut the enemy king off along a rank, then use your king to push it back one step at a time. The rook delivers the final check along the edge.",
+          "done": "Rook and king mate: shrink the box step by step; the rook never stands where the king can attack it."
+        },
+        "bishops": {
+          "title": "Two bishops",
+          "task": "Mate with two bishops",
+          "intro": "Two bishops cover neighbouring diagonals and sweep the king into a corner. Keep them side by side and bring your king to help.",
+          "done": "Two bishops can force mate, but only in the right corner — be patient."
+        },
+        "lucena": {
+          "title": "The Lucena position",
+          "task": "Build the bridge",
+          "intro": "The pawn is on the seventh and your king is in front of it. Free the king from the pawn's path by building a bridge with the rook on the fourth rank.",
+          "done": "Lucena: rook to the fourth rank, then shield your king from the checks."
+        },
+        "pawn": {
+          "title": "Queen against a pawn",
+          "task": "Stop the pawn",
+          "intro": "A pawn about to promote is dangerous, but your queen can use checks to drag the enemy king in front of its own pawn. Then your king catches up.",
+          "done": "Checks that force the king onto an awkward square win tempi."
+        }
+      }
+    },
+    "tactics": {
+      "title": "Tactical Patterns",
+      "summary": "Spot the classic mating patterns and finish the game.",
+      "chapters": {
+        "backrank": {
+          "title": "Back-rank mate",
+          "task": "Find the mate",
+          "intro": "A king boxed in by its own pawns has no escape square. A rook or queen landing on the back rank gives mate.",
+          "done": "Back-rank mate: look for it whenever the enemy king has no luft."
+        },
+        "scholar": {
+          "title": "The weak f7 square",
+          "task": "Strike at f7",
+          "intro": "At the start of the game f7 is guarded only by the king. Queen and bishop aiming at it can end the game quickly.",
+          "done": "Never leave f7 (or f2) defended only by the king."
+        },
+        "smothered": {
+          "title": "Smothered mate",
+          "task": "Sacrifice to smother",
+          "intro": "The king is surrounded by its own pieces. A knight check is enough — but first the queen must be given up to drag the rook onto g8.",
+          "done": "Smothered mate: the king's own pieces build the trap."
+        },
+        "sacrifice": {
+          "title": "Attack on the king",
+          "task": "Break through",
+          "intro": "When your pieces point at the king, a sacrifice that opens the position often wins by force. Count the attackers and the defenders.",
+          "done": "Pieces near the king beat material elsewhere — calculate forcing moves first."
+        }
+      }
+    },
+    "defence": {
+      "title": "Defence and Conversion",
+      "summary": "Hold what is difficult and convert what is easy.",
+      "chapters": {
+        "pawns": {
+          "title": "Hold the fortress",
+          "task": "Keep your pawns safe",
+          "intro": "This pawn ending is balanced. Keep your king active, avoid creating weaknesses and do not rush.",
+          "done": "In a balanced ending the safest plan is usually to keep your king active."
+        },
+        "opposition": {
+          "title": "Fight for the opposition",
+          "task": "Draw by opposition",
+          "intro": "You are the defender with the king in front of the pawn. Keep the opposition and stay in front of the pawn: the attacker cannot make progress.",
+          "done": "Opposition decides pawn endings: the side NOT to move wins it."
+        },
+        "philidor": {
+          "title": "The Philidor defence",
+          "task": "Hold the rook ending",
+          "intro": "Keep your rook on the sixth rank until the pawn advances, then switch to checks from behind.",
+          "done": "Philidor: rook on the sixth rank, then checks from behind once the pawn moves."
+        },
+        "convert": {
+          "title": "Convert the advantage",
+          "task": "Use your extra queen",
+          "intro": "You are a full queen up. Develop, castle, and trade pieces; do not walk into cheap tricks.",
+          "done": "When you are ahead, simplify and keep everything protected."
+        }
+      }
     }
   }
 }

@@ -7,6 +7,7 @@ import { getSetting, setSetting } from "../settings";
 import data from "../academy/lessons.json";
 import type { View } from "./types";
 import { scenariosTab } from "./scenarios";
+import { campaignsTab } from "./campaigns";
 
 interface Step { type: "text" | "position" | "exercise"; key: string; fen?: string; goal?: "mate" | "move"; solutions?: string[] }
 interface Lesson { id: string; steps: Step[] }
@@ -72,14 +73,14 @@ export async function academyView(): Promise<View> {
   const root = h("div", { class: "view" });
   const body = h("div"); const tabs = h("div", { class: "tabs", role: "tablist" });
   let active: { destroy: () => void } | null = null; let seq = 0;
-  const open = async (id: "lessons" | "scenarios") => {
+  const open = async (id: "lessons" | "campaigns" | "scenarios") => {
     const my = ++seq;
     for (const b of tabs.children) b.setAttribute("aria-selected", String((b as HTMLElement).dataset.id === id));
     active?.destroy(); active = null; clear(body);
     if (id === "lessons") { const v = await lessonsPanel(); if (my !== seq) { v.destroy?.(); return; } body.append(v.el); active = { destroy: () => v.destroy?.() }; }
-    else { const stop = await scenariosTab(body); if (my !== seq) { stop(); return; } active = { destroy: stop }; }
+    else { const stop = await (id === "campaigns" ? campaignsTab : scenariosTab)(body); if (my !== seq) { stop(); return; } active = { destroy: stop }; }
   };
-  for (const id of ["lessons", "scenarios"] as const) tabs.append(h("button", { class: "tab", role: "tab", "data-id": id, onClick: () => void open(id) }, t(`academy.tab.${id}`)));
+  for (const id of ["lessons", "campaigns", "scenarios"] as const) tabs.append(h("button", { class: "tab", role: "tab", "data-id": id, onClick: () => void open(id) }, t(`academy.tab.${id}`)));
   root.append(h("div", { class: "page-head" }, h("h1", {}, t("nav.academy"))), tabs, body);
   await open("lessons");
   return { el: root, destroy: () => { seq++; active?.destroy(); } };

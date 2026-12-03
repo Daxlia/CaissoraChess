@@ -23,11 +23,12 @@ export function playScenario(root: HTMLElement, sc: Scenario, opts: PlayOptions)
   const msg = h("p", { role: "status", "aria-live": "polite" }, t("scenario.go"));
   const clock = h("span", { class: "badge mono", hidden: sc.seconds === null }, sc.seconds === null ? "" : fmtClock(left));
   const counter = h("span", { class: "dim" });
+  const oppo = h("p", { class: "dim small" });
   const again = h("button", { class: "btn primary", type: "button", hidden: true, onClick: () => { dispose(); playScenario(root, sc, opts); } }, t("scenario.retry"));
   const back = h("button", { class: "btn", type: "button", onClick: () => { dispose(); opts.onClose(); } }, t("scenario.back"));
   root.append(h("div", { class: "scenario-play" }, host, h("div", { class: "card col" },
     h("h3", {}, sc.name), h("p", {}, h("strong", {}, t("scenario.goalLabel")), " ", goalText(sc.goal)), sc.note ? h("p", { class: "dim" }, sc.note) : "",
-    h("div", { class: "row between" }, counter, clock), msg, h("div", { class: "row" }, again, back))));
+    oppo, h("div", { class: "row between" }, counter, clock), msg, h("div", { class: "row" }, again, back))));
   const board = new Board(host, { legalMoves: () => api.legalMoves(fen), askPromotion: async () => "q", onMove: (uci) => void userMove(uci) });
   const unbind = bindAppearance(board);
   board.setFlipped(!userWhite); board.setPosition(fen, turnOf(fen));
@@ -81,8 +82,11 @@ export function playScenario(root: HTMLElement, sc: Scenario, opts: PlayOptions)
   void (async () => {
     updateCounter();
     try {
-      await api.engineStart();
-      await api.engineSetStrength(sc.elo); await api.engineNewGame();
+      const info = await api.engineStart();
+      // La forza è limitata dal motore: si usa l'intervallo UCI_Elo letto dal motore stesso.
+      const elo = sc.elo === null || info.elo_min === null ? null : Math.min(info.elo_max!, Math.max(info.elo_min, sc.elo));
+      oppo.textContent = elo === null ? t("play.fullStrength") : t("play.strengthElo", { elo });
+      await api.engineSetStrength(elo); await api.engineNewGame();
     } catch (e) { msg.textContent = t("scenario.engineError", { error: errText(e) }); return; }
     if (sc.seconds !== null) {
       let last = Date.now();

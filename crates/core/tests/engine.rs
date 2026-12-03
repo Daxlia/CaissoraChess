@@ -214,3 +214,47 @@ async fn analysis_flags_the_blunder_in_legals_mate() {
     assert!(r.accuracy_black < r.accuracy_white, "{} {}", r.accuracy_black, r.accuracy_white);
     e.quit().await.unwrap();
 }
+
+// ---- Campagne: ogni capitolo deve essere realmente risolvibile secondo il motore ----
+
+#[tokio::test]
+async fn every_campaign_chapter_is_achievable_by_the_engine() {
+    let Some(e) = engine().await else { return };
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let data: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(root.join("src/academy/campaigns.json")).unwrap()).unwrap();
+    let en: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(root.join("locales/en.json")).unwrap()).unwrap();
+    let mut ids = std::collections::HashSet::new();
+    for c in data["campaigns"].as_array().unwrap() {
+        let cid = c["id"].as_str().unwrap();
+        for k in ["title", "summary"] { assert!(en["campaigns"][cid][k].is_string(), "missing text {cid}.{k}"); }
+        for ch in c["chapters"].as_array().unwrap() {
+            let id = ch["id"].as_str().unwrap();
+            assert!(ids.insert(format!("{cid}/{id}")), "duplicate chapter {cid}/{id}");
+            for k in ["title", "task", "intro", "done"] { assert!(en["campaigns"][cid]["chapters"][id][k].is_string(), "missing text {cid}.{id}.{k}"); }
+            let sc = caissora_core::scenario::Scenario {
+                name: id.into(), fen: ch["fen"].as_str().unwrap().into(), color: ch["color"].as_str().unwrap().into(),
+                elo: ch["elo"].as_u64().map(|x| x as u32), style: ch["style"].as_str().unwrap().into(), seconds: ch["seconds"].as_u64().map(|x| x as u32),
+                goal: serde_json::from_value(ch["goal"].clone()).unwrap(), note: String::new(),
+            };
+            sc.validate().unwrap_or_else(|er| panic!("{cid}/{id}: {er}"));
+            let b = Board::from_fen(&sc.fen).unwrap();
+            // l'utente deve essere al tratto nei capitoli "win"; nei "survive" può toccare a chiunque
+            let user_to_move = (sc.color == "white") == b.fen().split(' ').nth(1).map(|s| s == "w").unwrap();
+            e.new_game().await.unwrap();
+            let res = e.go(&Position::Fen(sc.fen.clone()), &[], &GoParams { depth: Some(20), ..Default::default() }).await.unwrap();
+            let score = res.lines.first().and_then(|i| i.score).expect("engine score");
+            let user_cp = |s: Score| match s { Score::Cp(v) => (if user_to_move { v } else { -v }) as i64, Score::Mate(m) => (if (m > 0) == user_to_move { 10_000 } else { -10_000 }) as i64 };
+            let cp = user_cp(score);
+            eprintln!("{cid}/{id}: user cp {cp} ({:?})", score);
+            match sc.goal {
+                caissora_core::scenario::Goal::Win { within: Some(n) } => {
+                    assert!(user_to_move, "{cid}/{id}: user must move first");
+                    match score { Score::Mate(m) => assert!(m > 0 && m as u32 <= n, "{cid}/{id}: mate in {m} exceeds {n}"), s => assert!(cp >= 300, "{cid}/{id}: not a forced mate and not winning ({s:?})") }
+                }
+                caissora_core::scenario::Goal::Win { within: None } => assert!(cp >= 300, "{cid}/{id}: not winning (cp {cp})"),
+                caissora_core::scenario::Goal::Survive { .. } => assert!(cp >= -80, "{cid}/{id}: not holdable (cp {cp})"),
+            }
+        }
+    }
+    e.quit().await.unwrap();
+}

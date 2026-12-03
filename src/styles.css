@@ -216,3 +216,9 @@ a { color: var(--accent-text, var(--accent)); text-underline-offset: 2px; }
 .ok-text { color: #5fbf7a; } .error-text { color: #ff8a80; }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .scenario-list-gap, .view .card + .card { margin-top: 10px; }
+.campaign-card, .chapter-card { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; margin-top: 10px; }
+.chapter-card { flex-direction: row; align-items: center; gap: 12px; }
+.chapter-card.locked { opacity: .5; cursor: not-allowed; }
+.scenario-play + .card { grid-column: 1 / -1; }
+.campaign-card .badge { align-self: flex-start; }
+.campaign-card progress { width: 100%; height: 8px; accent-color: var(--accent, #d9a441); }
