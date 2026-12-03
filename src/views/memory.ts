@@ -52,7 +52,7 @@ export class MemoryTab {
     if (!weak.length) { box.append(h("div", { class: "empty" }, t("memory.weak.none"))); return box; }
     for (const c of weak) box.append(h("div", { class: "row between" },
       h("span", {}, `${c.opening.name} `, h("span", { class: "badge" }, c.opening.eco), " ", h("span", { class: "dim" }, t(c.colour === "w" ? "memory.white" : "memory.black"))),
-      h("span", { class: "dim" }, t("memory.lapses", { n: c.lapses, a: c.attempts }))));
+      h("span", { class: "dim" }, c.attempts === 0 ? t("memory.notReviewed") : t("memory.lapses", { n: c.lapses, a: c.attempts }))));
     return box;
   }
 

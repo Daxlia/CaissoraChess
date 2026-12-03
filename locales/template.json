@@ -603,7 +603,8 @@
         "hinted": "Done, with hints.",
         "failed": "Not the engine's choice — try again from the list."
       }
-    }
+    },
+    "notReviewed": "not reviewed yet"
   },
   "dna": {
     "title": "Your Chess DNA",

@@ -104,7 +104,8 @@ export function playScenario(root: HTMLElement, sc: Scenario, opts: PlayOptions)
 
 // ------------------------------------------------------------------ editor di posizione
 
-const GLYPH: Record<string, string> = { K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙", k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+const GLYPH: Record<string, string> = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞", P: "♟", k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+const glyph = (p: string) => h("span", { class: p === p.toUpperCase() ? "pw" : "pb", "aria-hidden": "true" }, GLYPH[p]!);
 
 function gridFromFen(fen: string): string[] | null {
   const rows = fen.split(" ")[0]?.split("/");
@@ -153,13 +154,13 @@ export function scenarioEditor(root: HTMLElement, initial: Scenario | null, onCl
     for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
       const p = grid[r]![f]!;
       const b = h("button", { type: "button", class: `ed-sq ${(r + f) % 2 ? "dark" : "light"}`, "aria-label": `${"abcdefgh"[f]}${8 - r}${p === "." ? "" : ` ${p}`}`,
-        onClick: () => { const row = grid[r]!.split(""); row[f] = brush === "." || row[f] === brush ? "." : brush; grid[r] = row.join(""); drawBoard(); validate(); } }, h("span", { "aria-hidden": "true" }, p === "." ? "" : GLYPH[p]!));
+        onClick: () => { const row = grid[r]!.split(""); row[f] = brush === "." || row[f] === brush ? "." : brush; grid[r] = row.join(""); drawBoard(); validate(); } }, p === "." ? h("span", { "aria-hidden": "true" }) : glyph(p));
       sq.append(b);
     }
   };
   const drawPalette = () => {
     clear(palette);
-    for (const p of ["K", "Q", "R", "B", "N", "P", "k", "q", "r", "b", "n", "p", "."]) palette.append(h("button", { type: "button", class: `btn small${brush === p ? " primary" : ""}`, "aria-pressed": String(brush === p), "aria-label": p === "." ? t("scenario.editor.erase") : p, onClick: () => { brush = p; drawPalette(); } }, p === "." ? "✕" : GLYPH[p]!));
+    for (const p of ["K", "Q", "R", "B", "N", "P", "k", "q", "r", "b", "n", "p", "."]) palette.append(h("button", { type: "button", class: `btn small${brush === p ? " primary" : ""}`, "aria-pressed": String(brush === p), "aria-label": p === "." ? t("scenario.editor.erase") : p, onClick: () => { brush = p; drawPalette(); } }, p === "." ? "✕" : glyph(p)));
   };
   fenInput.onchange = () => { const g = gridFromFen(fenInput.value.trim()); if (!g) { status.textContent = t("scenario.editor.badFen"); status.className = "error-text"; return; } grid = g; turn = fenInput.value.split(" ")[1] === "b" ? "b" : "w"; turnSel.value = turn; drawBoard(); validate(); };
 
