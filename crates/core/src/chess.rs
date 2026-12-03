@@ -24,8 +24,11 @@ pub enum DrawKind {
 
 /// Rigioca `moves` dalla posizione iniziale e dice se la posizione finale è una patta per
 /// triplice ripetizione o per la regola delle 50 mosse (100 semimosse senza cattura né pedone).
-pub fn history_draw(moves: &[String]) -> Result<Option<DrawKind>> {
-    let mut b = Board::default();
+pub fn history_draw(moves: &[String]) -> Result<Option<DrawKind>> { history_draw_from(None, moves) }
+
+/// Come `history_draw`, ma a partire da una posizione qualsiasi (`None` = posizione iniziale).
+pub fn history_draw_from(start_fen: Option<&str>, moves: &[String]) -> Result<Option<DrawKind>> {
+    let mut b = match start_fen { Some(f) => Board::from_fen(f)?, None => Board::default() };
     let mut seen: HashMap<String, u32> = HashMap::new();
     seen.insert(b.repetition_key(), 1);
     let mut last = 1;

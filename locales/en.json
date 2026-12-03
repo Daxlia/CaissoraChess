@@ -203,6 +203,10 @@
         "s3": "Black has taken space in the center. Develop a knight toward the center.",
         "s4": "Well done. Remember: center, development, king safety."
       }
+    },
+    "tab": {
+      "lessons": "Lessons",
+      "scenarios": "Scenarios"
     }
   },
   "themes": {
@@ -778,6 +782,69 @@
       "won": "Won.",
       "lost": "Lost.",
       "draw": "Drawn."
+    }
+  },
+  "scenario": {
+    "title": "Scenarios",
+    "intro": "Set up any position, choose your colour, the opponent, a clock and a goal — then play it, save it, or share it as a code.",
+    "new": "New scenario",
+    "none": "No saved scenarios yet.",
+    "import": "Import code",
+    "imported": "Imported “{name}”.",
+    "play": "Play",
+    "edit": "Edit",
+    "delete": "Delete scenario",
+    "back": "Back",
+    "retry": "Try again",
+    "full": "full strength",
+    "name": "Name",
+    "yourColor": "You play",
+    "opponent": "Opponent",
+    "goalLabel": "Goal",
+    "noteLabel": "Note",
+    "saved": "Scenario saved.",
+    "code": "Scenario code",
+    "copied": "Code copied to the clipboard.",
+    "copyManually": "Select the code and copy it.",
+    "go": "Get ready…",
+    "thinking": "Opponent is thinking…",
+    "yourTurn": "Your move.",
+    "moves": "Your moves: {n}",
+    "success": "Goal reached!",
+    "engineError": "The engine is not available: {error}",
+    "fail": {
+      "lost": "You lost this one. Try again!",
+      "drawn": "It was a draw — the goal needed a win.",
+      "too_slow": "Too slow: the goal had a move limit.",
+      "timeout": "Your time ran out."
+    },
+    "goal": {
+      "win": "Checkmate your opponent.",
+      "winWithin": "Checkmate within {n} moves.",
+      "survive": "Do not lose for {n} moves.",
+      "kindWin": "Win",
+      "kindWinWithin": "Win within N moves",
+      "kindSurvive": "Survive N moves"
+    },
+    "editor": {
+      "title": "Scenario",
+      "board": "Position editor",
+      "palette": "Pieces",
+      "erase": "Erase",
+      "valid": "The position is valid.",
+      "badFen": "That FEN could not be read.",
+      "toMove": "Side to move",
+      "whiteToMove": "White to move",
+      "blackToMove": "Black to move",
+      "fullStrength": "Full strength",
+      "clock": "Your clock",
+      "noClock": "No clock",
+      "minutes": "{n} min",
+      "test": "Test play",
+      "save": "Save",
+      "share": "Share code",
+      "start": "Starting position",
+      "kingsOnly": "Kings only"
     }
   }
 }

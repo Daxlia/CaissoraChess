@@ -6,6 +6,7 @@ import { t } from "../i18n";
 import { getSetting, setSetting } from "../settings";
 import data from "../academy/lessons.json";
 import type { View } from "./types";
+import { scenariosTab } from "./scenarios";
 
 interface Step { type: "text" | "position" | "exercise"; key: string; fen?: string; goal?: "mate" | "move"; solutions?: string[] }
 interface Lesson { id: string; steps: Step[] }
@@ -13,14 +14,14 @@ const LESSONS = (data as { lessons: Lesson[] }).lessons;
 
 const progress = (): Set<string> => { try { return new Set(JSON.parse(getSetting("academy_progress", "[]")) as string[]); } catch { return new Set(); } };
 
-export async function academyView(): Promise<View> {
-  const root = h("div", { class: "view" });
+async function lessonsPanel(): Promise<View> {
+  const root = h("div");
   let board: Board | null = null; let unbind: (() => void) | null = null;
   const dispose = () => { unbind?.(); board?.destroy(); board = null; unbind = null; };
   const list = () => {
     dispose(); clear(root);
     const done = progress();
-    root.append(h("div", { class: "page-head" }, h("h1", {}, t("nav.academy")), h("p", { class: "dim" }, t("academy.subtitle", { done: done.size, total: LESSONS.length }))),
+    root.append(h("div", { class: "page-head" }, h("p", { class: "dim" }, t("academy.subtitle", { done: done.size, total: LESSONS.length }))),
       h("div", { class: "grid-cards" }, ...LESSONS.map((l) => h("button", { class: "choice", type: "button", onClick: () => void open(l) }, h("h3", {}, t(`academy.lessons.${l.id}.title`)), h("p", { class: "dim small" }, t(`academy.lessons.${l.id}.summary`)), h("span", { class: "badge" }, done.has(l.id) ? t("academy.completed") : t("academy.steps", { n: l.steps.length }))))));
   };
 
@@ -65,4 +66,21 @@ export async function academyView(): Promise<View> {
   };
   list();
   return { el: root, destroy: dispose };
+}
+
+export async function academyView(): Promise<View> {
+  const root = h("div", { class: "view" });
+  const body = h("div"); const tabs = h("div", { class: "tabs", role: "tablist" });
+  let active: { destroy: () => void } | null = null; let seq = 0;
+  const open = async (id: "lessons" | "scenarios") => {
+    const my = ++seq;
+    for (const b of tabs.children) b.setAttribute("aria-selected", String((b as HTMLElement).dataset.id === id));
+    active?.destroy(); active = null; clear(body);
+    if (id === "lessons") { const v = await lessonsPanel(); if (my !== seq) { v.destroy?.(); return; } body.append(v.el); active = { destroy: () => v.destroy?.() }; }
+    else { const stop = await scenariosTab(body); if (my !== seq) { stop(); return; } active = { destroy: stop }; }
+  };
+  for (const id of ["lessons", "scenarios"] as const) tabs.append(h("button", { class: "tab", role: "tab", "data-id": id, onClick: () => void open(id) }, t(`academy.tab.${id}`)));
+  root.append(h("div", { class: "page-head" }, h("h1", {}, t("nav.academy"))), tabs, body);
+  await open("lessons");
+  return { el: root, destroy: () => { seq++; active?.destroy(); } };
 }

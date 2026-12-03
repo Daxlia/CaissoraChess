@@ -19,6 +19,7 @@ pub mod personality;
 pub mod puzzle;
 pub mod puzzle_index;
 pub mod puzzle_store;
+pub mod scenario;
 pub mod stress;
 pub mod theme;
 

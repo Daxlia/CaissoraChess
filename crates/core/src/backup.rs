@@ -27,7 +27,12 @@ const TABLES: &[(&str, Option<&str>)] = &[
     ("puzzle_attempts", None),
     ("memory_cards", Some("opening_id")),
     ("memory_recognition", Some("opening_id")),
+    ("scenarios", None),
+    ("scenario_progress", None),
 ];
+
+/// Tabelle introdotte dopo la prima versione del formato: un backup più vecchio può non averle (restano intatte).
+const OPTIONAL: &[&str] = &["scenarios", "scenario_progress"];
 
 fn bad<T>(m: impl Into<String>) -> Result<T> { Err(Error::Data(m.into())) }
 fn zerr(e: impl std::fmt::Display) -> Error { Error::Data(format!("backup archive: {e}")) }
@@ -128,7 +133,9 @@ pub fn import(conn: &mut Connection, data_dir: &Path, bytes: &[u8], setting_keys
     // 1. Lettura e validazione completa prima di scrivere.
     let mut parsed: Vec<(&str, Vec<String>, Vec<Vec<Value>>, Option<usize>)> = vec![];
     for (t, fk) in TABLES {
-        let rows: Vec<Json> = serde_json::from_slice(&read_entry(&mut z, &format!("data/{t}.json"))?).map_err(|_| Error::Data(format!("`{t}` is not valid JSON")))?;
+        let name = format!("data/{t}.json");
+        if OPTIONAL.contains(t) && z.by_name(&name).is_err() { continue; }
+        let rows: Vec<Json> = serde_json::from_slice(&read_entry(&mut z, &name)?).map_err(|_| Error::Data(format!("`{t}` is not valid JSON")))?;
         let real = columns(conn, t)?;
         let mut cols: Vec<String> = vec![];
         let mut data = vec![];
@@ -284,5 +291,43 @@ mod tests {
             out.write_all(&f(&name, data)).unwrap();
         }
         out.finish().unwrap().into_inner()
+    }
+}
+
+#[cfg(test)]
+mod compat_tests {
+    use super::*;
+    use crate::{db, scenario};
+    use std::io::Write;
+
+    #[test]
+    fn scenarios_roundtrip_and_old_backups_without_them_still_restore() {
+        let dir = tempfile::tempdir().unwrap();
+        let src = db::open_in_memory().unwrap();
+        let s = scenario::Scenario { name: "t".into(), fen: "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1".into(), color: "white".into(), elo: None, style: "neutral".into(), seconds: None, goal: scenario::Goal::Win { within: None }, note: String::new() };
+        scenario::save(&src, &s).unwrap();
+        scenario::record_attempt(&src, "c1", true).unwrap();
+        let bytes = export(&src, dir.path(), "t").unwrap();
+        let mut dst = db::open_in_memory().unwrap();
+        import(&mut dst, dir.path(), &bytes, &[], &[]).unwrap();
+        assert_eq!(scenario::list(&dst).unwrap().len(), 1);
+        assert!(scenario::progress(&dst).unwrap()[0].completed);
+
+        // backup "vecchio": stesso archivio senza le tabelle nuove
+        let mut z = zip::ZipArchive::new(std::io::Cursor::new(bytes)).unwrap();
+        let mut out = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        for i in 0..z.len() {
+            let mut e = z.by_index(i).unwrap();
+            let name = e.name().unwrap().into_owned();
+            if name.contains("scenario") { continue; }
+            let mut d = vec![]; std::io::Read::read_to_end(&mut e, &mut d).unwrap();
+            out.start_file(name, zip::write::SimpleFileOptions::default()).unwrap();
+            out.write_all(&d).unwrap();
+        }
+        let old = out.finish().unwrap().into_inner();
+        let mut dst2 = db::open_in_memory().unwrap();
+        scenario::save(&dst2, &s).unwrap();
+        import(&mut dst2, dir.path(), &old, &[], &[]).unwrap();
+        assert_eq!(scenario::list(&dst2).unwrap().len(), 1, "tables missing from an old backup are left alone");
     }
 }

@@ -29,7 +29,7 @@ export interface InstalledTheme { id: string; installed_at: string; manifest: un
 export const api = {
   legalMoves: (fen: string) => invoke<string[]>("board_legal_moves", { fen }),
   play: (fen: string, uci: string) => invoke<BoardAfter>("board_play", { fen, uci }),
-  drawStatus: (moves: string[]) => invoke<"threefold_repetition" | "fifty_move_rule" | null>("game_draw_status", { moves }),
+  drawStatus: (moves: string[], fen?: string | null) => invoke<"threefold_repetition" | "fifty_move_rule" | null>("game_draw_status", { moves, fen: fen ?? null }),
   engineStart: () => invoke<EngineInfo>("engine_start"),
   engineSetStrength: (elo: number | null) => invoke<void>("engine_set_strength", { elo }),
   engineNewGame: () => invoke<void>("engine_new_game"),
@@ -64,6 +64,16 @@ export const api = {
   stressRun: (movetimeMs: number, maxNodes: number) => invoke<StressFinding[]>("stress_run", { movetimeMs, maxNodes }),
   onStressProgress: (cb: (p: { done: number; total: number }) => void): Promise<UnlistenFn> => listen("stress-progress", (e) => cb(e.payload as { done: number; total: number })),
   practiceStartLine: (uci: string[], userWhite: boolean, mode: "guided" | "recall") => invoke<PracticeStart>("practice_start_line", { uci, userWhite, mode }),
+  scenarioValidate: (sc: Scenario) => invoke<void>("scenario_validate", { sc }),
+  scenarioSave: (sc: Scenario) => invoke<string>("scenario_save", { sc }),
+  scenarioList: () => invoke<SavedScenario[]>("scenario_list"),
+  scenarioRemove: (id: string) => invoke<void>("scenario_remove", { id }),
+  scenarioEncode: (sc: Scenario) => invoke<string>("scenario_encode", { sc }),
+  scenarioDecode: (code: string) => invoke<Scenario>("scenario_decode", { code }),
+  scenarioProgress: () => invoke<{ chapter_id: string; attempts: number; completed: boolean }[]>("scenario_progress"),
+  scenarioRecord: (chapter: string, success: boolean) => invoke<void>("scenario_record", { chapter, success }),
+  scenarioStatus: (fen: string, moves: string[]) => invoke<"ongoing" | "white" | "black" | "draw">("scenario_status", { fen, moves }),
+  scenarioEvaluate: (goal: ScenarioGoal, end: "ongoing" | "won" | "lost" | "drawn", userMoves: number, timedOut: boolean) => invoke<{ state: "continue" | "success" | "failure"; reason?: "lost" | "drawn" | "too_slow" | "timeout" }>("scenario_evaluate", { goal, end, userMoves, timedOut }),
   companionComment: (prev: CompanionEval | null, now: CompanionEval, seed: number) => invoke<CompanionComment>("companion_comment", { prev, now, seed }),
   companionOpening: (moves: string[]) => invoke<[string, string] | null>("companion_opening", { moves }),
   localesInstalled: () => invoke<LocaleInfo[]>("locales_installed"),
@@ -125,3 +135,7 @@ export interface BackupReport { created: string; restored: Record<string, number
 
 export interface CompanionEval { cp: number | null; mate: number | null }
 export interface CompanionComment { class: "best" | "good" | "inaccuracy" | "mistake" | "blunder"; variant: number; status: "winning" | "losing" | "equal" | "mating" | "mated" | null; mate: number | null; loss_pp: number }
+
+export type ScenarioGoal = { kind: "win"; within: number | null } | { kind: "survive"; moves: number };
+export interface Scenario { name: string; fen: string; color: "white" | "black"; elo: number | null; style: string; seconds: number | null; goal: ScenarioGoal; note: string }
+export type SavedScenario = Scenario & { id: string; created_at: string };

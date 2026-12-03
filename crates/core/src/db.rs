@@ -177,6 +177,20 @@ const MIGRATIONS: &[&str] = &[
         correct    INTEGER NOT NULL DEFAULT 0
     );
     ",
+    // v6: scenari personalizzati e avanzamento nelle campagne
+    "
+    CREATE TABLE scenarios (
+        id         TEXT PRIMARY KEY NOT NULL,
+        name       TEXT NOT NULL,
+        data       TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    ) WITHOUT ROWID;
+    CREATE TABLE scenario_progress (
+        chapter_id   TEXT PRIMARY KEY NOT NULL,
+        attempts     INTEGER NOT NULL DEFAULT 0,
+        completed_at TEXT
+    ) WITHOUT ROWID;
+    ",
 ];
 
 pub fn latest_version() -> u32 {

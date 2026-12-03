@@ -1,7 +1,7 @@
 use crate::{engine_path, state::{ActivePuzzle, AppState}};
 use caissora_core::{
     chess::{Board, GameStatus, Side},
-    backup, companion, db, dna, download, locale, games, stress,
+    backup, companion, db, dna, download, locale, scenario, games, stress,
     engine::{parse::Score, spawn_process, Engine, GoParams, Position},
     analysis::{self, PlyEval}, historical::{self, Query as HistQuery},
     puzzle::{self, PuzzleSession, Step, PARTITIONS}, puzzle_index::PuzzleIndex, puzzle_store::{self, Query as PuzzleQuery}, theme, adaptive, personality::{self, Style},
@@ -48,9 +48,9 @@ pub fn board_play(fen: String, uci: String) -> Res<BoardAfter> {
 
 /// "threefold_repetition" | "fifty_move_rule" | null, per la partita giocata da `moves` (UCI).
 #[tauri::command]
-pub fn game_draw_status(moves: Vec<String>) -> Res<Option<&'static str>> {
-    use caissora_core::chess::{history_draw, DrawKind};
-    Ok(history_draw(&moves).map_err(s)?.map(|d| match d {
+pub fn game_draw_status(moves: Vec<String>, fen: Option<String>) -> Res<Option<&'static str>> {
+    use caissora_core::chess::{history_draw_from, DrawKind};
+    Ok(history_draw_from(fen.as_deref(), &moves).map_err(s)?.map(|d| match d {
         DrawKind::ThreefoldRepetition => "threefold_repetition",
         DrawKind::FiftyMoveRule => "fifty_move_rule",
     }))
@@ -222,6 +222,52 @@ pub fn practice_move(state: State<'_, AppState>, uci: String) -> Res<PracticeSte
 #[tauri::command]
 pub fn practice_hint(state: State<'_, AppState>) -> Res<Option<(String, String)>> {
     Ok(state.practice.lock().unwrap().as_ref().ok_or("no practice session")?.hint())
+}
+
+// ------------------------------------------------------------------ scenari e campagne
+
+#[tauri::command]
+pub fn scenario_validate(sc: scenario::Scenario) -> Res<()> { sc.validate().map_err(s) }
+
+#[tauri::command]
+pub fn scenario_save(state: State<'_, AppState>, sc: scenario::Scenario) -> Res<String> { scenario::save(&state.db.lock().unwrap(), &sc).map_err(s) }
+
+#[tauri::command]
+pub fn scenario_list(state: State<'_, AppState>) -> Res<Vec<scenario::Saved>> { scenario::list(&state.db.lock().unwrap()).map_err(s) }
+
+#[tauri::command]
+pub fn scenario_remove(state: State<'_, AppState>, id: String) -> Res<()> { scenario::remove(&state.db.lock().unwrap(), &id).map_err(s) }
+
+#[tauri::command]
+pub fn scenario_encode(sc: scenario::Scenario) -> Res<String> { scenario::encode(&sc).map_err(s) }
+
+#[tauri::command]
+pub fn scenario_decode(code: String) -> Res<scenario::Scenario> { scenario::decode(&code).map_err(s) }
+
+#[tauri::command]
+pub fn scenario_progress(state: State<'_, AppState>) -> Res<Vec<scenario::Progress>> { scenario::progress(&state.db.lock().unwrap()).map_err(s) }
+
+#[tauri::command]
+pub fn scenario_record(state: State<'_, AppState>, chapter: String, success: bool) -> Res<()> { scenario::record_attempt(&state.db.lock().unwrap(), &chapter, success).map_err(s) }
+
+#[tauri::command]
+pub fn scenario_evaluate(goal: scenario::Goal, end: String, user_moves: u32, timed_out: bool) -> Res<scenario::Verdict> {
+    let e = match end.as_str() { "ongoing" => scenario::End::Ongoing, "won" => scenario::End::UserWon, "lost" => scenario::End::UserLost, "drawn" => scenario::End::Drawn, o => return Err(format!("unknown end `{o}`")) };
+    Ok(scenario::evaluate(goal, e, user_moves, timed_out))
+}
+
+/// Esito della partita da una posizione qualsiasi: "ongoing" | "white" | "black" | "draw", per posizione e mosse (UCI).
+#[tauri::command]
+pub fn scenario_status(fen: String, moves: Vec<String>) -> Res<String> {
+    use caissora_core::chess::{history_draw_from, GameStatus, Side};
+    let mut b = Board::from_fen(&fen).map_err(s)?;
+    for m in &moves { b.play_uci(m).map_err(s)?; }
+    Ok(match b.status() {
+        GameStatus::Checkmate { winner: Side::White } => "white",
+        GameStatus::Checkmate { winner: Side::Black } => "black",
+        GameStatus::Stalemate | GameStatus::InsufficientMaterial => "draw",
+        GameStatus::Ongoing => if history_draw_from(Some(&fen), &moves).map_err(s)?.is_some() { "draw" } else { "ongoing" },
+    }.to_string())
 }
 
 // ------------------------------------------------------------------ compagna di gioco
