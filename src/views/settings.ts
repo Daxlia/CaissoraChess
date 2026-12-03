@@ -31,7 +31,7 @@ export async function settingsView(): Promise<View> {
 
   const el = h("div", { class: "view" },
     h("div", { class: "page-head" }, h("h1", {}, t("nav.settings"))),
-    h("div", { class: "col", style: "max-width:640px" },
+    h("div", { class: "settings-grid" },
       h("section", { class: "card col" }, h("h2", {}, t("settings.appearance")), field("settings.colorMode", mode), field("settings.viewMode", viewMode, t("settings.viewHint")), h("div", { class: "row" }, field("settings.accent", accent)), h("label", { class: "row" }, reduce, h("span", {}, t("settings.reduceMotion"))), field("settings.qualityLabel", quality, t("settings.qualityHint"))),
       h("section", { class: "card col" }, h("h2", {}, t("settings.language")), h("label", { class: "field" }, h("span", {}, t("settings.language")), lang, langNote)),
       h("section", { class: "card col" }, h("h2", {}, t("settings.game")), field("settings.defaultTc", tc), field("companion.tone.label", companion, t("companion.hint")), h("label", { class: "row" }, undo, h("span", {}, t("settings.allowUndo")))),
