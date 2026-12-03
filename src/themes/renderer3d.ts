@@ -190,7 +190,7 @@ export class Scene3D {
       for (const g of pieceParts(type)) { const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; inner.add(m); }
       for (const g of detailParts(type)) { const m = new THREE.Mesh(g, this.pieceMats.dark); m.castShadow = false; inner.add(m); }
       inner.scale.setScalar(sc);
-      if (type === "n") inner.rotation.y = p.color === "w" ? Math.PI / 2 - 0.75 : -Math.PI / 2 - 0.75; // girati di tre quarti: si legge il profilo del cavallo
+      if (type === "n") inner.rotation.y = p.color === "w" ? 0.3 : -2.84; // quasi di profilo (≈75° dalla direzione di marcia), uno verso destra e uno verso sinistra: si legge sempre la testa
       return { id, root, inner, sprite: false };
     }
     if (spec && this.sprites) {
