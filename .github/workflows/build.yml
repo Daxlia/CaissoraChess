@@ -80,6 +80,8 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null || true
           set -o pipefail
           "$SDKM" "ndk;27.2.12479018" "platforms;android-35" "build-tools;35.0.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi
@@ -87,9 +89,6 @@ jobs:
       - run: npm ci
       - run: node scripts/fetch-stockfish.mjs android-arm64 android-armv7
       - name: Generate the Android project and package Stockfish
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: |
           npx tauri android init --ci
           node scripts/android-prepare.mjs
