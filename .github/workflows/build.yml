@@ -71,9 +71,15 @@ jobs:
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - uses: android-actions/setup-android@v3
-      - name: NDK
-        run: sdkmanager "ndk;27.2.12479018" "platforms;android-35" "build-tools;35.0.0"
+      # L'immagine ubuntu-24.04 include già l'SDK Android (ANDROID_HOME): accettiamo le licenze e installiamo NDK/piattaforma.
+      - name: Android SDK, NDK
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKM" ] || SDKM="$(ls $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1)"
+          set +o pipefail
+          yes | "$SDKM" --licenses > /dev/null || true
+          set -o pipefail
+          "$SDKM" "ndk;27.2.12479018" "platforms;android-35" "build-tools;35.0.0"
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi
