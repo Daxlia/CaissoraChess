@@ -41,3 +41,10 @@ export function toast(message: string, kind: "info" | "error" = "info"): void {
   host.append(el);
   setTimeout(() => el.remove(), kind === "error" ? 6000 : 3000);
 }
+
+/** Riquadro ben visibile per esiti importanti (es. apertura completata): icona, titolo, testo e pulsanti opzionali. */
+export function banner(kind: "success" | "warn" | "fail", title: string, text = "", actions: HTMLElement[] = []): HTMLElement {
+  const icon = kind === "success" ? "✓" : kind === "warn" ? "!" : "✕";
+  return h("div", { class: `banner ${kind}`, role: "status" }, h("span", { class: "banner-icon", "aria-hidden": "true" }, icon),
+    h("div", { class: "col tight" }, h("strong", {}, title), text ? h("span", {}, text) : null, actions.length ? h("div", { class: "row" }, ...actions) : null));
+}

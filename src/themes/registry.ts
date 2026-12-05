@@ -20,7 +20,7 @@ export const DEFAULT_THEME = "classic";
 
 export async function refreshThemes(): Promise<ThemeEntry[]> {
   const builtin: ThemeEntry[] = Object.values(MANIFESTS).map((m) => ({ manifest: m, builtin: true }));
-  const order = ["classic", "obsidian", "neon", "glacier", "ivory-ebony", "emerald"];
+  const order = ["classic", "obsidian", "glacier"];
   builtin.sort((a, b) => order.indexOf(a.manifest.id) - order.indexOf(b.manifest.id));
   let installed: InstalledTheme[] = [];
   try { installed = await api.themesList(); } catch { installed = []; }

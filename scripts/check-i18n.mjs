@@ -33,5 +33,20 @@ for (const k of used) if (!defined.has(k)) { console.error(`missing in en.json: 
 // `meta.name` è il nome della lingua mostrato nel selettore (letto dal codice Rust/TS dei file lingua)
 for (const k of defined) if (k !== "meta.name" && !used.has(k) && !usedLiteral.has(k) && ![...dynamicPrefixes].some((p) => k.startsWith(p))) { console.error(`unused key: ${k}`); bad++; }
 if (template !== readFileSync(join(root, "locales/en.json"), "utf8")) { console.error("locales/template.json differs from en.json (run: cp locales/en.json locales/template.json)"); bad++; }
+// Ogni lingua inclusa (locales/XX.json) deve avere esattamente le chiavi di en.json e gli stessi segnaposto.
+const ph = (str) => [...String(str).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+const enFlat = Object.fromEntries(flat(en).map((k) => [k, k.split(".").reduce((o, p) => o[p], en)]));
+for (const f of readdirSync(join(root, "locales")).filter((n) => /^[A-Z]{2}(-[A-Z]{2})?\.json$/.test(n))) {
+  const d = JSON.parse(readFileSync(join(root, "locales", f), "utf8"));
+  const lf = Object.fromEntries(flat(d).map((k) => [k, k.split(".").reduce((o, p) => o[p], d)]));
+  let n = 0;
+  for (const k of Object.keys(enFlat)) {
+    if (!(k in lf) || !String(lf[k]).trim()) { console.error(`${f}: missing ${k}`); n++; }
+    else if (ph(lf[k]) !== ph(enFlat[k])) { console.error(`${f}: placeholders differ in ${k}: ${enFlat[k]} -> ${lf[k]}`); n++; }
+  }
+  for (const k of Object.keys(lf)) if (!(k in enFlat)) { console.error(`${f}: unknown key ${k}`); n++; }
+  console.log(`${f}: ${n ? n + " problem(s)" : "complete"} (${d.meta?.name ?? "?"})`);
+  bad += n;
+}
 console.log(`${defined.size} keys, ${used.size} used statically, ${dynamicPrefixes.size} dynamic prefixes; ${bad} problem(s)`);
 process.exit(bad ? 1 : 0);

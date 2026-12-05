@@ -121,16 +121,7 @@ def main():
         pieces=piece_block(mat("#e8c46a", metalness=1.0, roughness=0.18, clearcoat=0.4), mat("#17171d", metalness=0.9, roughness=0.22, clearcoat=0.6), idle=dict(style="float", amplitude=0.012, periodSeconds=4.2),
             motion=dict(style="arc", durationMs=420, easing="ease-in-out", lift=0.5, squash=0.1, trail=dict(color="#ffcf70", length=0.5, width=0.16), impact=dict(color="#ffcf70", size=0.7)),
             capture=dict(effect="shatter", color="#ffcf70", particles=34, durationMs=600))))
-    write_json("neon", theme_json("neon", "Neon Night", "A dark circuit-grid board with pulsing cyan edges, floating sparks and translucent crystal pieces. Hop moves leave a magenta trail.",
-        board=dict(view=dict(tilt=30, camera=2.8), scene=dict(gradient=dict(kind="radial", stops=[dict(at=0, color="#1a1240"), dict(at=1, color="#02010a")])),
-            frame=dict(width=0.2, paint=dict(gradient=dict(kind="linear", angle=90, stops=[dict(at=0, color="#1c1844"), dict(at=1, color="#0a0820")])), bevel=0.5, glow=dict(color="#19e6ff", radius=0.7, pulseSeconds=3.2)),
-            squares=dict(light=dict(gradient=dict(kind="linear", angle=135, stops=[dict(at=0, color="#2a2660"), dict(at=1, color="#1b1845")])), dark=dict(gradient=dict(kind="linear", angle=135, stops=[dict(at=0, color="#100d2e"), dict(at=1, color="#0a0822")])), gloss=0.4, grid=dict(color="#19e6ff", width=0.012, glow=0.85)),
-            highlights=dict(style="glow", lastMove="rgba(255,61,242,0.6)", selected="rgba(25,230,255,0.85)", legal="rgba(25,230,255,0.9)", check="rgba(255,60,90,0.9)", hint="#7dff9a"),
-            coordinates=dict(color="rgba(125,249,255,0.85)"),
-            ambient=[dict(type="sweep", color="#ff3df2", periodSeconds=6, opacity=0.22, width=0.18), dict(type="particles", color="#7df9ff", count=48, size=0.006, speed=0.04, direction="up", glow=1.0), dict(type="vignette", color="#000000", strength=0.6)]),
-        pieces=piece_block(mat("#7df9ff", roughness=0.05, transmission=0.9, ior=1.45, emissive="#19e6ff", emissiveIntensity=0.35, clearcoat=1.0), mat("#ff5cf4", roughness=0.05, transmission=0.9, ior=1.45, emissive="#ff3df2", emissiveIntensity=0.35, clearcoat=1.0), idle=dict(style="glow", amplitude=0.02, periodSeconds=2.8, color="#7df9ff"),
-            motion=dict(style="hop", durationMs=360, easing="spring", lift=0.6, squash=0.12, trail=dict(color="#ff3df2", length=0.6, width=0.2), impact=dict(color="#19e6ff", size=0.8)),
-            capture=dict(effect="burst", color="#ff3df2", particles=48, durationMs=620))))
+
     write_json("glacier", theme_json("glacier", "Glacier", "Frozen blue marble with a frosted-metal frame, falling snow, a slow light sweep and frosted-glass pieces that breathe.",
         board=dict(view=dict(tilt=42, camera=2.5), scene=dict(gradient=dict(kind="radial", stops=[dict(at=0, color="#eaf5fb"), dict(at=1, color="#7da3c2")])),
             frame=dict(width=0.28, paint=dict(color="#a9c6dc", texture="frame.webp"), bevel=0.85),
@@ -141,15 +132,8 @@ def main():
         pieces=piece_block(mat("#f4fbff", roughness=0.18, transmission=0.85, ior=1.31, clearcoat=0.8, opacity=1.0), mat("#2f6aa8", roughness=0.15, transmission=0.8, ior=1.33, clearcoat=0.8), idle=dict(style="breathe", amplitude=0.02, periodSeconds=3.6),
             motion=dict(style="arc", durationMs=360, easing="ease-out", lift=0.32, squash=0.06, impact=dict(color="#ffffff", size=0.6)),
             capture=dict(effect="dissolve", color="#ffffff", particles=40, durationMs=600))))
-    write_json("ivory-ebony", theme_json("ivory-ebony", "Ivory & Ebony", "Glossy rendered pieces in ivory and ebony. Pieces only: combine them with any board.",
-        pieces=piece_block(mat("#efe6d2", roughness=0.28, clearcoat=0.6), mat("#2a211d", roughness=0.3, clearcoat=0.7), motion=dict(style="arc", durationMs=300, easing="ease-out", lift=0.35, squash=0.05), capture=dict(effect="shatter", durationMs=500, particles=20))))
-    write_json("emerald", theme_json("emerald", "Emerald Club", "A flat, light board made only of gradients (no images): cream and emerald with a deep green frame. Board only.",
-        board=dict(scene=dict(gradient=dict(kind="linear", angle=160, stops=[dict(at=0, color="#16281f"), dict(at=1, color="#0a120e")])),
-            frame=dict(width=0.3, paint=dict(color="#1e3b2c", gradient=dict(kind="linear", angle=45, stops=[dict(at=0, color="#2b5640"), dict(at=1, color="#16301f")])), bevel=0.6),
-            squares=dict(light=dict(gradient=dict(kind="linear", angle=135, stops=[dict(at=0, color="#f6efd6"), dict(at=1, color="#e7dcb8")])), dark=dict(gradient=dict(kind="linear", angle=135, stops=[dict(at=0, color="#4a9068"), dict(at=1, color="#357452")])), gloss=0.2, bevel=0.1),
-            highlights=dict(style="fill", lastMove="rgba(255,226,90,0.55)", selected="rgba(70,150,255,0.5)", legal="rgba(10,40,20,0.4)", check="rgba(235,60,60,0.7)", hint="#ffd23f"),
-            coordinates=dict(placement="frame", color="rgba(230,244,230,0.85)"), ambient=[])))
-    print("done")
+
+
 
 if __name__ == "__main__":
     main()

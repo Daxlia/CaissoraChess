@@ -29,6 +29,7 @@ button, input, select { font: inherit; color: inherit; }
 .shell { display: grid; grid-template-columns: var(--nav-w) 1fr; height: 100%; }
 .nav { display: flex; flex-direction: column; gap: 4px; padding: 20px 14px; background: var(--bg-sunken); border-right: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+.brand-logo { width: 32px; height: 32px; border-radius: 8px; flex: none; }
 .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: conic-gradient(var(--accent) 25%, transparent 0 50%, var(--accent) 0 75%, transparent 0) 0 0/50% 50%, var(--bg-raised); border: 1.5px solid var(--accent); }
 .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: var(--radius-sm); border: 0; background: none; color: var(--text-dim); cursor: pointer; text-align: left; transition: background .15s var(--ease), color .15s var(--ease); }
 .nav-item:hover { background: var(--bg-raised); color: var(--text); }
@@ -196,7 +197,9 @@ a { color: var(--accent-text, var(--accent)); text-underline-offset: 2px; }
 .stress-item { padding: 12px; }
 
 .first-run-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-.first-run { width: min(440px, 100%); }
+.first-run { width: min(440px, 100%); text-align: center; align-items: center; }
+.first-run-logo { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.first-run .col { width: 100%; }
 .btn.btn.danger, .btn.btn.danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
 
 /* compagna */
@@ -232,3 +235,16 @@ a { color: var(--accent-text, var(--accent)); text-underline-offset: 2px; }
 .settings-grid { columns: 2 420px; column-gap: 16px; max-width: 1040px; }
 .settings-grid > section { break-inside: avoid; margin-bottom: 16px; }
 .settings-grid > section.card { margin-top: 0; }
+.about-card { margin-bottom: 14px; }
+.about-card p { margin: 4px 0 0; }
+
+.banner { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); border-left-width: 6px; background: var(--card, #fff); animation: banner-in .35s ease-out; }
+.banner strong { font-size: 1.1rem; }
+.banner-icon { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; color: #fff; }
+.banner.success { border-left-color: #2f9e5a; background: rgba(47,158,90,.10); } .banner.success .banner-icon { background: #2f9e5a; }
+.banner.warn { border-left-color: #d99a1b; background: rgba(217,154,27,.12); } .banner.warn .banner-icon { background: #d99a1b; }
+.banner.fail { border-left-color: #d64545; background: rgba(214,69,69,.10); } .banner.fail .banner-icon { background: #d64545; }
+@keyframes banner-in { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .banner { animation: none; } }
+.tab-help { margin: 10px 0 14px; color: var(--dim, #6b6a64); max-width: 70ch; }
+.settings-grid > section > * { overflow-wrap: anywhere; }

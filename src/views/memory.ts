@@ -1,7 +1,7 @@
 import { api, errText, type MemoryCard, type MemoryQuestion, type Opening, type StressFinding } from "../api";
 import { Board } from "../board/Board";
 import { bindAppearance, turnOf } from "../board/appearance";
-import { clear, h, toast } from "../dom";
+import { banner, clear, h, toast } from "../dom";
 import { t } from "../i18n";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -150,7 +150,7 @@ export class MemoryTab {
     const msg = h("p", { role: "status", "aria-live": "polite" }, t("memory.review.go"));
     const nextBtn = h("button", { class: "btn primary", type: "button", hidden: true, onClick: onNext }, t("memory.review.next"));
     const hintBtn = h("button", { class: "btn small", type: "button" }, t("openings.practice.hint"));
-    const result = h("p", { class: "dim" });
+    const result = h("div", { class: "col" });
     this.root.append(h("div", { class: "card col" },
       h("div", { class: "row between" }, h("h3", {}, `${card.opening.name} `, h("span", { class: "badge" }, card.opening.eco)), h("span", { class: "dim" }, line ? "" : t("memory.review.progress", { n, total }))),
       h("p", { class: "dim" }, t(line ? "memory.stress.trainAs" : "memory.review.as", { colour: t(white ? "memory.white" : "memory.black") })),
@@ -161,10 +161,10 @@ export class MemoryTab {
     const sync = async () => { board.setPosition(fen, turnOf(fen)); board.setInteractive(!finished && !failed); await board.reloadLegal(); };
     const finish = async (outcome: "clean" | "hinted" | "failed") => {
       if (line) { // allenamento mirato: nessuna pianificazione, solo l'esito
-        result.textContent = t(`memory.stress.result.${outcome}`); hintBtn.hidden = true; return;
+        clear(result); result.append(banner(outcome === "failed" ? "fail" : outcome === "hinted" ? "warn" : "success", t(`memory.doneTitle.${outcome}`), t(`memory.stress.result.${outcome}`))); hintBtn.hidden = true; return;
       }
       const g = await api.memoryGrade(card.opening.id, card.colour, outcome);
-      result.textContent = t(`memory.result.${outcome}`, { d: Math.max(1, Math.round(g.interval_days)) });
+      clear(result); result.append(banner(outcome === "failed" ? "fail" : outcome === "hinted" ? "warn" : "success", t(`memory.doneTitle.${outcome}`), t(`memory.result.${outcome}`, { d: Math.max(1, Math.round(g.interval_days)) })));
       nextBtn.hidden = false; nextBtn.focus(); hintBtn.hidden = true;
     };
     const s = line ? await api.practiceStartLine(line, white, "recall") : await api.practiceStart(card.opening.id, white, "recall");
@@ -185,7 +185,7 @@ export class MemoryTab {
           await board.animateMove(uci, mine.fen, turnOf(mine.fen));
           if (r.opponent_reply) await board.animateMove(r.opponent_reply, r.fen, turnOf(r.fen));
           fen = r.fen; finished = r.finished;
-          msg.textContent = finished ? t("openings.practice.complete") : t("openings.practice.correct");
+          msg.textContent = finished ? "" : t("openings.practice.correct");
           if (finished) await finish(hinted ? "hinted" : "clean");
         }
       } catch (e) { msg.textContent = errText(e); }

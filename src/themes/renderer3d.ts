@@ -73,7 +73,7 @@ export class Scene3D {
   private camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
   private spec: BoardSpec;
   private pieceSpec: PieceSpec | null = null;
-  private pieceMats: { w: THREE.MeshPhysicalMaterial; b: THREE.MeshPhysicalMaterial; dark: THREE.MeshStandardMaterial } | null = null;
+  private pieceMats: { w: THREE.MeshPhysicalMaterial; b: THREE.MeshPhysicalMaterial; dw: THREE.Material; db: THREE.Material } | null = null;
   private sprites: PieceSet | null = null;
   private nodes = new Map<number, Node>();
   private animNode: { key: string; node: Node } | null = null;
@@ -171,11 +171,18 @@ export class Scene3D {
     if (model) {
       const mk = (m: PieceMaterial) => new THREE.MeshPhysicalMaterial({
         color: parseCss(m.color).color, metalness: m.metalness ?? 0, roughness: m.roughness ?? 0.4, clearcoat: m.clearcoat ?? 0, clearcoatRoughness: 0.15,
-        transmission: this.quality === "low" ? 0 : m.transmission ?? 0, ior: m.ior ?? 1.5, thickness: 0.6, attenuationColor: parseCss(m.color).color, attenuationDistance: 1.2,
+        transmission: this.quality === "low" ? 0 : m.transmission ?? 0, ior: m.ior ?? 1.5, thickness: 0.6, attenuationColor: parseCss(m.color).color.clone().lerp(new THREE.Color(0xffffff), (m.transmission ?? 0) > 0 ? 0.4 : 0), attenuationDistance: 1.6,
         emissive: m.emissive ? parseCss(m.emissive).color : new THREE.Color(0), emissiveIntensity: m.emissiveIntensity ?? 0,
         transparent: (m.opacity ?? 1) < 1, opacity: m.opacity ?? 1, envMapIntensity: 1.1,
       });
-      this.pieceMats = { w: mk(model.white), b: mk(model.black), dark: new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.4 }) };
+      // Dettagli scuri (occhio del cavallo, fessura dell'alfiere…): nei pezzi traslucidi sono vetro scuro che lascia passare la luce,
+      // non un nero opaco; nei pezzi opachi restano un materiale scuro pieno.
+      const detail = (m: PieceMaterial): THREE.Material => {
+        if (this.quality === "low" || !(m.transmission && m.transmission > 0)) return new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.4 });
+        const c = parseCss(m.color).color.clone().multiplyScalar(0.3);
+        return new THREE.MeshPhysicalMaterial({ color: c, metalness: 0, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08, transmission: 0.92, ior: m.ior ?? 1.4, thickness: 0.35, attenuationColor: c.clone().lerp(new THREE.Color(0xffffff), 0.35), attenuationDistance: 0.8, envMapIntensity: 1.2 });
+      };
+      this.pieceMats = { w: mk(model.white), b: mk(model.black), dw: detail(model.white), db: detail(model.black) };
     } else this.pieceMats = null;
   }
   get busy(): boolean { return this.fxList.length > 0; }
@@ -188,7 +195,7 @@ export class Scene3D {
       const mat = p.color === "w" ? this.pieceMats.w : this.pieceMats.b, sc = spec.model.scale ?? 1;
       const type = p.type as PType;
       for (const g of pieceParts(type)) { const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; inner.add(m); }
-      for (const g of detailParts(type)) { const m = new THREE.Mesh(g, this.pieceMats.dark); m.castShadow = false; inner.add(m); }
+      for (const g of detailParts(type)) { const m = new THREE.Mesh(g, p.color === "w" ? this.pieceMats.dw : this.pieceMats.db); m.castShadow = false; inner.add(m); }
       inner.scale.setScalar(sc);
       if (type === "n") inner.rotation.y = p.color === "w" ? 0.3 : -2.84; // quasi di profilo (≈75° dalla direzione di marcia), uno verso destra e uno verso sinistra: si legge sempre la testa
       return { id, root, inner, sprite: false };

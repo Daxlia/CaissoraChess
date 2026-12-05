@@ -2,6 +2,7 @@ import "./styles.css";
 import { api, errText } from "./api";
 import { clear, h } from "./dom";
 import { ICONS } from "./icons";
+import logo from "./assets/logo.svg";
 import { t } from "./i18n";
 import { applySavedLanguage, firstRunLanguage } from "./language";
 import { getSetting, loadSettings } from "./settings";
@@ -38,7 +39,7 @@ async function boot(): Promise<void> {
   applyReducedMotion(getSetting("reduce_motion", "0") === "1");
 
   const main = h("main", { class: "main", id: "main" });
-  const nav = h("nav", { class: "nav", "aria-label": t("nav.label") }, h("div", { class: "brand" }, h("span", { class: "brand-mark" }), "CaissoraChess"));
+  const nav = h("nav", { class: "nav", "aria-label": t("nav.label") }, h("div", { class: "brand" }, h("img", { class: "brand-logo", src: logo, alt: "", width: 32, height: 32 }), "CaissoraChess"));
   const buttons = new Map<Section, HTMLButtonElement>();
   for (const s of SECTIONS) {
     const b = h("button", { class: "nav-item", type: "button", onClick: () => void go(s) });

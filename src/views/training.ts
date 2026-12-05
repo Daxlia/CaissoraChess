@@ -1,7 +1,7 @@
 import { api, errText, type Opening } from "../api";
 import { Board } from "../board/Board";
 import { bindAppearance, turnOf } from "../board/appearance";
-import { clear, h, toast } from "../dom";
+import { banner, clear, h, toast } from "../dom";
 import { t } from "../i18n";
 import { MemoryTab } from "./memory";
 import { PuzzleExplorer } from "./puzzles";
@@ -12,17 +12,17 @@ const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
 export async function trainingView(): Promise<View> {
   const root = h("div", { class: "view" });
-  const body = h("div");
+  const body = h("div"); const help = h("p", { class: "tab-help" });
   const tabs = h("div", { class: "tabs", role: "tablist" });
   let active: { destroy: () => void } | null = null;
   const open = (id: "openings" | "memory" | "puzzles") => {
     for (const b of tabs.children) b.setAttribute("aria-selected", String((b as HTMLElement).dataset.id === id));
-    active?.destroy(); clear(body);
+    active?.destroy(); clear(body); help.textContent = t(`training.help.${id}`);
     const view = id === "openings" ? new OpeningExplorer(body) : id === "memory" ? new MemoryTab(body) : new PuzzleExplorer(body);
     active = view; void view.init();
   };
   for (const id of ["openings", "memory", "puzzles"] as const) tabs.append(h("button", { class: "tab", role: "tab", "data-id": id, onClick: () => open(id) }, t(`training.${id}`)));
-  root.append(h("div", { class: "page-head" }, h("h1", {}, t("nav.training")), h("p", { class: "dim" }, t("training.subtitle"))), tabs, body);
+  root.append(h("div", { class: "page-head" }, h("h1", {}, t("nav.training")), h("p", { class: "dim" }, t("training.subtitle"))), tabs, help, body);
   open("openings");
   return { el: root, destroy: () => active?.destroy() };
 }
@@ -108,12 +108,19 @@ class OpeningExplorer {
     let fen = START; let done = false;
     const board = new Board(host, { legalMoves: () => api.legalMoves(fen), onMove: (uci) => void move(uci), askPromotion: async () => "q" });
     this.practiceBoard = board; this.cleanup.push(bindAppearance(board)); board.setFlipped(!userWhite);
-    box.append(host, h("div", { class: "row" }, msg, hintBtn));
+    const result = h("div", { class: "col" });
+    box.append(host, h("div", { class: "row" }, msg, hintBtn), result);
+    const showDone = () => {
+      clear(result); hintBtn.hidden = true;
+      result.append(banner("success", t("openings.practice.doneTitle"), t("openings.practice.doneText", { name: o.name }),
+        [h("button", { class: "btn small primary", type: "button", onClick: () => void this.practice(o, userWhite, mode, box) }, t("openings.practice.again"))]));
+      toast(t("openings.practice.doneTitle"), "info");
+    };
     const sync = async () => { board.setPosition(fen, turnOf(fen)); board.setInteractive(!done); await board.reloadLegal(); };
     const s = await api.practiceStart(o.id, userWhite, mode);
     fen = s.fen; done = s.finished;
     if (mode === "guided") board.setHint(s.hint);
-    await sync(); if (done) msg.textContent = t("openings.practice.complete");
+    await sync(); if (done) { msg.textContent = ""; showDone(); }
     hintBtn.onclick = async () => { board.setHint(await api.practiceHint()); };
     hintBtn.hidden = mode === "guided";
     const move = async (uci: string) => {
@@ -121,14 +128,14 @@ class OpeningExplorer {
       try {
         const r = await api.practiceMove(uci);
         if (r.verdict === "illegal") { msg.textContent = t("openings.practice.illegal"); }
-        else if (r.verdict === "deviation") { msg.textContent = t("openings.practice.deviation", { move: r.expected ?? "" }); }
+        else if (r.verdict === "deviation") { msg.textContent = ""; clear(result); result.append(banner("warn", t("openings.practice.notBook"), t("openings.practice.deviation", { move: r.expected ?? "" }))); }
         else {
           const mine = await api.play(fen, uci);
           board.setHint(null);
           await board.animateMove(uci, mine.fen, turnOf(mine.fen));
           if (r.opponent_reply) await board.animateMove(r.opponent_reply, r.fen, turnOf(r.fen));
           fen = r.fen; done = r.finished;
-          msg.textContent = done ? t("openings.practice.complete") : t("openings.practice.correct");
+          clear(result); msg.textContent = done ? "" : t("openings.practice.correct"); if (done) showDone();
           if (mode === "guided") board.setHint(r.hint);
         }
       } catch (e) { msg.textContent = errText(e); }

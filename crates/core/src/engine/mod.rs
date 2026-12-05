@@ -29,12 +29,16 @@ pub struct EngineIo {
 
 /// Avvia un processo UCI. `kill_on_drop`: l'engine non sopravvive all'app.
 pub fn spawn_process(program: &str, args: &[&str]) -> Result<EngineIo> {
-    let mut child = Command::new(program)
-        .args(args)
+    let mut cmd = Command::new(program);
+    cmd.args(args)
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped())
-        .kill_on_drop(true)
+        .kill_on_drop(true);
+    // Windows: Stockfish è un programma a console; senza questo flag apre una finestra terminale visibile.
+    #[cfg(windows)]
+    cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    let mut child = cmd
         .spawn()
         .map_err(|e| Error::Engine(format!("cannot start `{program}`: {e}")))?;
     let (mut stdin, stdout, stderr) = (

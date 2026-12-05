@@ -15,5 +15,5 @@ fn every_builtin_theme_passes_import_validation() {
         ids.push(pkg.manifest.id);
     }
     ids.sort();
-    assert_eq!(ids, ["classic", "emerald", "glacier", "ivory-ebony", "neon", "obsidian"]);
+    assert_eq!(ids, ["classic", "glacier", "obsidian"]);
 }

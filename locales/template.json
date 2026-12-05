@@ -136,7 +136,19 @@
     "licence": "Licence",
     "round": "Round",
     "original": "Original game on Lichess",
-    "sources": "Sources and licences",
+    "sources": "Game collections",
+    "aboutTitle": "What is this?",
+    "about": "Real games played by masters and in top tournaments. Click a game to replay it move by move, let the engine analyse it, or try “what if” from any position.",
+    "aboutMore": "Only a few famous games are included. To add thousands more, use “Add more games” on the left (it downloads one month of tournament games at a time).",
+    "whiteWins": "White won",
+    "blackWins": "Black won",
+    "drawn": "Draw",
+    "unknownResult": "Unfinished",
+    "moves": "moves",
+    "broadcasts": "Lichess tournament broadcasts",
+    "gamesCount": "{n} games",
+    "manage": "Show the {n} installed files",
+    "addMore": "Add more games",
     "broadcastText": "Tournament games from Lichess Broadcasts (CC BY-SA 4.0): one file per month, 1–30 MB. Games are checked move by move and the original file is kept untouched.",
     "month": "Month",
     "download": "Download",
@@ -146,7 +158,12 @@
     "subtitle": "Practice openings and solve puzzles — everything runs on this device.",
     "openings": "Opening Explorer",
     "puzzles": "Puzzles",
-    "memory": "Opening Memory"
+    "memory": "Opening Memory",
+    "help": {
+      "openings": "Browse thousands of named openings, watch the moves on the board and practise them yourself.",
+      "memory": "Spaced-repetition review of the openings you saved: the app asks again just before you would forget.",
+      "puzzles": "Tactics puzzles from real games, filtered by theme and difficulty."
+    }
   },
   "openings": {
     "preparing": "Preparing the opening database…",
@@ -168,7 +185,11 @@
       "correct": "Correct — that is the book move.",
       "illegal": "That move is not legal.",
       "deviation": "Legal, but not part of this line. The line continues with {move}.",
-      "complete": "Line complete."
+      "complete": "Line complete.",
+      "doneTitle": "Opening completed!",
+      "doneText": "You played the whole {name} line with no mistakes.",
+      "again": "Practice again",
+      "notBook": "Not the book move"
     }
   },
   "academy": {
@@ -570,6 +591,11 @@
       "next": "Next",
       "stop": "Back",
       "done": "Review complete."
+    },
+    "doneTitle": {
+      "clean": "Opening completed — perfectly!",
+      "hinted": "Opening completed, with hints",
+      "failed": "Wrong move — this opening will come back tomorrow"
     },
     "result": {
       "clean": "Remembered. Next review in {d} d.",

@@ -1,0 +1,1039 @@
+{
+  "meta": {
+    "name": "Deutsch"
+  },
+  "app": {
+    "startFailed": "CaissoraChess konnte nicht gestartet werden: {error}",
+    "viewFailed": "Dieser Bereich konnte nicht geladen werden: {error}"
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "play": "Spielen",
+    "training": "Training",
+    "academy": "Akademie",
+    "themes": "Designs",
+    "settings": "Einstellungen",
+    "archive": "Archiv"
+  },
+  "common": {
+    "retry": "Erneut versuchen",
+    "cancel": "Abbrechen"
+  },
+  "board": {
+    "flip": "Brett drehen",
+    "view": {
+      "label": "Kamera",
+      "reset": "Zurücksetzen",
+      "top": "Oben",
+      "low": "Flach",
+      "hint": "Brett ziehen zum Drehen und Neigen · Scrollen oder Zwei-Finger-Zoom zum Zoomen · Ziehen mit rechter Maustaste dreht ebenfalls"
+    }
+  },
+  "piece": {
+    "queen": "Dame",
+    "rook": "Turm",
+    "bishop": "Läufer",
+    "knight": "Springer"
+  },
+  "replay": {
+    "start": "Anfang",
+    "first": "Erster Zug",
+    "prev": "Voriger Zug",
+    "next": "Nächster Zug",
+    "last": "Letzter Zug"
+  },
+  "play": {
+    "tab": {
+      "game": "Partie",
+      "archive": "Meine Partien",
+      "tournaments": "Turniere"
+    },
+    "moves": "Züge",
+    "vsEngine": "Gegen Stockfish spielen",
+    "engine": "Engine",
+    "you": "Du",
+    "newGame": "Neue Partie",
+    "start": "Partie starten",
+    "resign": "Aufgeben",
+    "offerDraw": "Remis anbieten",
+    "undo": "Zug zurücknehmen",
+    "engineStarting": "Engine wird gestartet …",
+    "pressNew": "Tippe auf „Neue Partie“, um zu beginnen.",
+    "strength": "Engine-Stärke",
+    "strengthElo": "Begrenzt auf Elo {elo}",
+    "fullStrength": "Volle Stärke",
+    "eloNote": "Von der Engine angegebener Bereich {min}–{max}. Das ist eine Einstellung der Engine, keine offizielle Wertung.",
+    "noEloSupport": "Diese Engine-Version unterstützt keine Begrenzung der Spielstärke.",
+    "color": "Deine Farbe",
+    "white": "Weiß",
+    "black": "Schwarz",
+    "random": "Zufällig",
+    "timeControl": "Bedenkzeit",
+    "minutes": "Minuten",
+    "increment": "Zeitbonus (s)",
+    "tc": {
+      "bullet": "Bullet",
+      "blitz": "Blitz",
+      "rapid": "Schnellschach",
+      "classical": "Klassisch",
+      "unlimited": "Ohne Zeit",
+      "custom": "Eigene"
+    },
+    "promoteTitle": "Umwandeln in",
+    "draw": "Remis",
+    "youWon": "Du hast gewonnen",
+    "youLost": "Du hast verloren",
+    "result": {
+      "checkmate": "Schachmatt",
+      "stalemate": "Patt",
+      "insufficient": "ungenügendes Material",
+      "fifty": "50-Züge-Regel",
+      "threefold": "dreifache Stellungswiederholung",
+      "resigned": "Aufgabe",
+      "timeout": "Zeitüberschreitung",
+      "agreed": "Remis vereinbart"
+    },
+    "drawDeclined": "Die Engine hat das Remis abgelehnt.",
+    "saveFailed": "Die Partie konnte nicht gespeichert werden: {error}",
+    "adaptive": "Stärke an meine Ergebnisse anpassen",
+    "adaptiveNote": "Vorschlag nach deinen letzten Partien: Elo {elo}",
+    "personality": {
+      "label": "Persönlichkeit des Gegners",
+      "hint": "Die Engine wählt nur unter Zügen, die wenig kosten; die Persönlichkeit entscheidet sich für den, der zu ihrem Charakter passt.",
+      "neutral": "Neutral (bester Zug)",
+      "random": "Jede Partie zufällig",
+      "aggressive": "Aggressiv",
+      "defensive": "Defensiv",
+      "positional": "Positionell",
+      "tactical": "Taktisch",
+      "unpredictable": "Unberechenbar"
+    }
+  },
+  "archive": {
+    "mine": "Meine Partien",
+    "empty": "Noch keine gespeicherten Partien – beende eine Partie unter „Spielen“, dann erscheint sie hier.",
+    "pick": "Wähle eine Partie zum Nachspielen aus.",
+    "win": "Sieg",
+    "loss": "Niederlage",
+    "unfinished": "Unbeendet",
+    "subtitle": "Berühmte Partien und Turnierübertragungen mit Wiedergabe, Engine-Analyse und „Was wäre wenn“.",
+    "tab": {
+      "historical": "Historische Partien",
+      "mine": "Meine Partien",
+      "dna": "Schach-DNA"
+    },
+    "back": "Zurück zur Liste",
+    "matches": "{n} Partien",
+    "noMatch": "Keine Partie entspricht diesen Filtern.",
+    "searchPlaceholder": "Spieler oder Turnier",
+    "yearMin": "Ab Jahr",
+    "yearMax": "Bis Jahr",
+    "minElo": "Mindest-Elo (eines der Spieler)",
+    "result": "Ergebnis",
+    "anyResult": "Beliebiges Ergebnis",
+    "source": "Quelle",
+    "allSources": "Alle Quellen",
+    "licence": "Lizenz",
+    "round": "Runde",
+    "original": "Originalpartie auf Lichess",
+    "sources": "Partiensammlungen",
+    "aboutTitle": "Was ist das?",
+    "about": "Echte Partien von Meistern und aus Spitzenturnieren. Klicke auf eine Partie, um sie Zug für Zug nachzuspielen, sie von der Engine analysieren zu lassen oder von jeder Stellung aus „Was wäre wenn“ auszuprobieren.",
+    "aboutMore": "Es sind nur einige berühmte Partien enthalten. Um Tausende weitere hinzuzufügen, nutze links „Weitere Partien hinzufügen“ (lädt jeweils die Turnierpartien eines Monats herunter).",
+    "whiteWins": "Weiß gewann",
+    "blackWins": "Schwarz gewann",
+    "drawn": "Remis",
+    "unknownResult": "Unbeendet",
+    "moves": "Züge",
+    "broadcasts": "Lichess-Turnierübertragungen",
+    "gamesCount": "{n} Partien",
+    "manage": "Die {n} installierten Dateien anzeigen",
+    "addMore": "Weitere Partien hinzufügen",
+    "broadcastText": "Turnierpartien von Lichess Broadcasts (CC BY-SA 4.0): eine Datei pro Monat, 1–30 MB. Die Partien werden Zug für Zug geprüft, die Originaldatei bleibt unverändert erhalten.",
+    "month": "Monat",
+    "download": "Herunterladen",
+    "imported": "{month}: {games} Partien importiert ({skipped} übersprungen, da ungültig oder kein Standardschach)."
+  },
+  "training": {
+    "subtitle": "Übe Eröffnungen und löse Aufgaben – alles läuft auf diesem Gerät.",
+    "openings": "Eröffnungsexplorer",
+    "puzzles": "Aufgaben",
+    "memory": "Eröffnungsgedächtnis",
+    "help": {
+      "openings": "Stöbere durch Tausende benannte Eröffnungen, sieh dir die Züge auf dem Brett an und übe sie selbst.",
+      "memory": "Wiederholung nach dem Prinzip der verteilten Wiederholung für deine gespeicherten Eröffnungen: Die App fragt kurz bevor du sie vergessen würdest.",
+      "puzzles": "Taktikaufgaben aus echten Partien, filterbar nach Thema und Schwierigkeit."
+    }
+  },
+  "openings": {
+    "preparing": "Eröffnungsdatenbank wird vorbereitet …",
+    "downloading": "Eröffnungen werden heruntergeladen … {kb} KB",
+    "failed": "Die Eröffnungsdatenbank konnte nicht vorbereitet werden: {error}",
+    "searchPlaceholder": "Nach Name oder ECO-Code suchen",
+    "savedOnly": "Nur gespeicherte",
+    "noResults": "Keine Eröffnung entspricht deiner Suche.",
+    "noSaved": "Du hast keine gespeicherten Eröffnungen.",
+    "pick": "Wähle eine Eröffnung, um ihre Variante zu sehen.",
+    "save": "In der Bibliothek speichern",
+    "remove": "Aus der Bibliothek entfernen",
+    "practice": {
+      "title": "Diese Eröffnung üben",
+      "guided": "Geführtes Üben",
+      "recall": "Aus dem Gedächtnis üben",
+      "go": "Du bist am Zug.",
+      "hint": "Tipp anzeigen",
+      "correct": "Richtig – das ist der Buchzug.",
+      "illegal": "Dieser Zug ist nicht erlaubt.",
+      "deviation": "Erlaubt, aber nicht Teil dieser Variante. Die Variante geht mit {move} weiter.",
+      "complete": "Variante abgeschlossen.",
+      "doneTitle": "Eröffnung abgeschlossen!",
+      "doneText": "Du hast die gesamte Variante {name} fehlerfrei gespielt.",
+      "again": "Nochmal üben",
+      "notBook": "Nicht der Buchzug"
+    }
+  },
+  "academy": {
+    "subtitle": "{done} von {total} Lektionen abgeschlossen.",
+    "completed": "Abgeschlossen",
+    "steps": "{n} Schritte",
+    "back": "Lektionen",
+    "next": "Weiter",
+    "finish": "Lektion beenden",
+    "correct": "Richtig!",
+    "tryAgain": "Nicht ganz – versuche es noch einmal.",
+    "lessons": {
+      "checkmate-basics": {
+        "title": "Grundlagen des Schachmatts",
+        "summary": "Setze mit Turm und Dame matt.",
+        "s1": "Schachmatt beendet die Partie: Der König steht im Schach und kann weder fliehen noch den Angriff blockieren noch den angreifenden Stein schlagen.",
+        "s2": "Das ist ein Grundreihenmatt. Der Turm gibt Schach entlang der ersten Reihe, und der schwarze König ist hinter seinen eigenen Bauern gefangen.",
+        "s3": "Du bist am Zug: Der schwarze König ist von seinen Bauern eingesperrt. Finde das Matt in einem Zug.",
+        "s4": "König und Dame arbeiten zusammen. Finde den Zug, der den König mit Schach bedroht, während er die Dame nicht schlagen kann."
+      },
+      "forks": {
+        "title": "Gabeln",
+        "summary": "Greife mit einem Springer zwei Figuren gleichzeitig an.",
+        "s1": "Eine Gabel ist ein einziger Zug, der zwei oder mehr gegnerische Figuren angreift. Springer sind darin hervorragend, weil sie springen.",
+        "s2": "Der Springer auf f7 gibt Schach und greift gleichzeitig die Dame an. Schwarz muss den König retten, danach schlägt Weiß die Dame.",
+        "s3": "Finde den Springerzug, der König und Dame zugleich angreift."
+      },
+      "opening-principles": {
+        "title": "Eröffnungsprinzipien",
+        "summary": "Kontrolliere das Zentrum und entwickle deine Figuren.",
+        "s1": "In der Eröffnung kämpfst du um das Zentrum, entwickelst Springer und Läufer und bringst deinen König in Sicherheit.",
+        "s2": "Spiele einen guten ersten Zug, der um das Zentrum kämpft oder eine Figur entwickelt.",
+        "s3": "Schwarz hat im Zentrum Raum gewonnen. Entwickle einen Springer in Richtung Zentrum.",
+        "s4": "Gut gemacht. Merke dir: Zentrum, Entwicklung, Königssicherheit."
+      }
+    },
+    "tab": {
+      "lessons": "Lektionen",
+      "scenarios": "Szenarien",
+      "campaigns": "Kampagnen"
+    }
+  },
+  "themes": {
+    "subtitle": "Bretter und Figuren sind unabhängig: Kombiniere jedes Brett mit jedem Figurensatz. Designs sind einfache Dateien, die du importieren kannst.",
+    "tab": {
+      "gallery": "Galerie",
+      "create": "Erstellen"
+    },
+    "import": "Design importieren",
+    "dropHint": "oder ziehe eine .cctheme-Datei irgendwo auf diese Seite",
+    "installed": "Design „{name}“ installiert",
+    "importFailed": "Dieses Design kann nicht installiert werden",
+    "nowUsing": "Aktuell in Benutzung",
+    "nowBoard": "Brett",
+    "nowPieces": "Figuren",
+    "demo": "Animationsdemo abspielen",
+    "demoHint": "Züge, Schlagen und Effekte folgen dem gewählten Design.",
+    "hoverHint": "Fahre über eine Karte, um ihre Animationen zu sehen.",
+    "filter": {
+      "all": "Alle",
+      "complete": "Brett + Figuren",
+      "boards": "Bretter",
+      "pieces": "Figuren",
+      "imported": "Importiert"
+    },
+    "use": "Dieses Design verwenden",
+    "useBoard": "Als Brett verwenden",
+    "usePieces": "Als Figuren verwenden",
+    "inUse": "In Benutzung",
+    "boardInUse": "Brett in Benutzung",
+    "piecesInUse": "Figuren in Benutzung",
+    "remove": "Entfernen",
+    "removeTitle": "Design entfernen?",
+    "removeBody": "„{name}“ wird von diesem Gerät gelöscht. Deine Partien bleiben unberührt.",
+    "removed": "Design entfernt",
+    "by": "von {author}",
+    "license": "Lizenz: {license}",
+    "empty": "Kein Design entspricht diesem Filter.",
+    "badge": {
+      "board": "Brett",
+      "pieces": "Figuren",
+      "tilt": "3D-Ansicht",
+      "animated": "Animiert",
+      "hd": "HD-Texturen",
+      "imported": "Importiert"
+    },
+    "studio": {
+      "warnTitle": "Absichtlich ein einfaches Werkzeug",
+      "warnBody": "Dieses Studio erstellt Brett-Designs aus Farben, Verläufen, eigenen Texturen und den eingebauten Effekten. Es ist nicht der beste Weg, Designs zu erstellen, und es kann keine 3D-Figurenmodelle, animierten oder gerenderten Figuren erzeugen: Dafür braucht man einen Texteditor für theme.json und Grafikwerkzeuge wie Blender. Nutze es für den Einstieg und um das Format kennenzulernen.",
+      "previewNote": "Die Vorschau verwendet deine aktuellen Figuren.",
+      "identity": "Identität",
+      "name": "Name",
+      "id": "Design-ID",
+      "author": "Autor",
+      "license": "Lizenz",
+      "description": "Beschreibung",
+      "squares": "Felder",
+      "light": "Helle Felder",
+      "dark": "Dunkle Felder",
+      "lightTex": "Textur der hellen Felder",
+      "darkTex": "Textur der dunklen Felder",
+      "chooseImage": "Bild auswählen",
+      "clearImage": "Bild entfernen",
+      "gloss": "Glanz",
+      "bevel": "Abschrägung",
+      "grid": "Leuchtende Gitterlinien",
+      "gridColor": "Gitterfarbe",
+      "frame": "Rahmen",
+      "frameWidth": "Rahmenbreite",
+      "frameColor": "Rahmenfarbe",
+      "frameTex": "Rahmentextur",
+      "glow": "Leuchtender Rahmen",
+      "glowColor": "Leuchtfarbe",
+      "scene": "Szene",
+      "bg1": "Hintergrund Mitte",
+      "bg2": "Hintergrund Rand",
+      "tilt": "3D-Neigung",
+      "highlights": "Hervorhebungen",
+      "hlStyle": "Stil",
+      "hlFill": "Füllung",
+      "hlRing": "Ring",
+      "hlGlow": "Leuchten",
+      "hlLast": "Letzter Zug",
+      "hlSel": "Gewähltes Feld",
+      "effects": "Effekte",
+      "particles": "Partikel",
+      "pNone": "Keine",
+      "pSnow": "Schnee",
+      "pEmbers": "Glut",
+      "pSparkles": "Funkeln",
+      "sweep": "Lichtstreifen",
+      "vignette": "Vignette",
+      "install": "Installieren und als Brett verwenden",
+      "download": ".cctheme herunterladen",
+      "needName": "Gib deinem Design zuerst einen Namen und eine gültige ID (Kleinbuchstaben, Ziffern, Bindestriche).",
+      "bigImage": "Dieses Bild ist größer als 6 MB.",
+      "installedOk": "Installiert und in Benutzung.",
+      "guideTitle": "So funktionieren Designs",
+      "guideFormat": "Ein Design ist eine .cctheme-Datei: ein ZIP-Archiv mit einer theme.json im Hauptverzeichnis sowie Bildern (png, webp, jpg, svg). Es ist rein deklarativ: kein Code jeglicher Art. Beim Import wird alles geprüft: Unbekannte Felder, Werte außerhalb des Bereichs, unsichere Pfade, gefälschte Bilder und zu große Dateien werden mit einer genauen Meldung abgelehnt.",
+      "guideFieldsTitle": "Wichtigste Felder der theme.json (Format 1)",
+      "guideFields": "format (muss 1 sein), id, name, version (1.0.0), author, license, description. Dann board und/oder pieces.\nboard.view.tilt: Kameraneigung in Grad (0 = Draufsicht; über 0 rendert die App eine echte 3D-Szene). board.lighting: Belichtung, Umgebung (Spiegelungen), Haupt- und Fülllichtfarben. board.scene: Hintergrund. board.frame: Breite in Feldern, Farbe, Abschrägung, Leuchten. board.squares.light / dark: Farbe, Verlauf oder Textur, dazu Glanz, Abschrägung, Gitter. board.highlights: Stil fill / ring / glow und Farben. board.ambient: Lichtstreifen, Partikel, Vignette.\npieces.model: 3D-Staunton-Figuren mit weißen und schwarzen Materialien. Oder pieces.source: Bild-Sprites mit einem Pfadmuster, das {piece} (wK, bQ …) und optional {res} (1x, 2x, 4x) enthält, dazu baseSize, scale, anchor, offsetY, frames. Beide Arten akzeptieren shadow, idle (float / breathe / glow / frames), motion (slide / arc / hop, easing, lift, squash, trail, impact) und capture (fade / burst / shatter / dissolve).",
+      "guide3dTitle": "So erstellst du ein 3D-Design (das Studio kann es nicht)",
+      "guide3d": "Echtes 3D ist eingebaut: Wenn ein Design pieces.model verwendet oder das Brett eine Neigung über 0 hat, rendert die App eine echte WebGL-Szene mit Perspektivkamera, Lichtern, Schatten und Spiegelungen.\n1. Prozedurale Figuren. Setze in theme.json pieces.model auf ein Objekt mit dem Stil staunton, einem weißen und einem schwarzen Material und einem optionalen scale. Ein Material kennt color, metalness, roughness, clearcoat, transmission (Glas), ior, emissive, emissiveIntensity und opacity. Poliertes Gold: metalness 1, roughness 0.2. Glas: transmission 0.9, roughness 0.05. Elfenbein: roughness 0.3, clearcoat 0.6.\n2. Szene. board.view.tilt (0 bis 65 Grad) legt fest, wie weit sich die Kamera aus der Draufsicht neigt. board.lighting bestimmt Belichtung, Spiegelungen sowie Haupt- und Fülllichtfarben. Felder, Rahmen und Glanz stammen aus dem, was du lieferst: Male zwei nahtlose Feldtexturen mit 1024 px (helle und dunkle Felder) und eine für den Rahmen.\n3. Animation: pieces.idle, pieces.motion (slide, arc oder hop, mit Spur und Aufprallringen), pieces.capture (fade, burst, shatter, dissolve), board.ambient (Partikel, Lichtstreifen) und board.frame.glow.\n4. Eigene modellierte Figuren (Blender oder ein anderes 3D-Programm): Rendere die 12 Figuren als transparente Bilder aus einer Kamera mit 1024, 512 und 256 px in pieces/4x, pieces/2x und pieces/1x, benannt wP, wN, wB, wR, wQ, wK, bP … bK. Setze pieces.source auf pieces/{res}/{piece}.webp, resolutions auf [\"1x\",\"2x\",\"4x\"], baseSize auf 256 und anchor.y auf die Stelle, an der der Fuß im Bild steht. Backe keinen Schatten ein. Sie stehen als Billboards in der 3D-Szene mit weichem Schatten. Für animierte Figuren rendere pro Figur einen horizontalen Streifen aus Einzelbildern und setze pieces.frames und pieces.idle.style auf frames.\n5. Packe den Inhalt des Ordners in ein ZIP (theme.json im Hauptverzeichnis des Archivs, nicht in einem Unterordner), benenne die Datei in .cctheme um und importiere sie. Wenn etwas nicht stimmt, sagt dir der Import genau, was.\nGrenzen: 64 MB pro Archiv, Bilder bis 8192 px und 36 Megapixel, nur png / webp / jpg / svg. Eigene 3D-Meshes (glTF) und Shader gehören nicht zu Format 1: Ein Mesh-Loader braucht eine eigene Sicherheitsprüfung, daher werden heute nur das prozedurale Staunton-Modell und Sprites akzeptiert."
+    }
+  },
+  "settings": {
+    "appearance": "Darstellung",
+    "colorMode": "Farbmodus",
+    "modeSystem": "System folgen",
+    "modeLight": "Hell",
+    "modeDark": "Dunkel",
+    "accent": "Akzentfarbe",
+    "reduceMotion": "Bewegung und Effekte reduzieren",
+    "qualityLabel": "Grafikqualität",
+    "qualityAuto": "Automatisch",
+    "qualityHigh": "Hoch",
+    "qualityLow": "Niedrig (spart Speicher und Akku)",
+    "qualityHint": "Begrenzt die Pixeldichte des Bretts.",
+    "language": "Sprache",
+    "languageHint": "Aktuell: {current}. Systemsprache: {system}. Übersetzungen sind noch nicht installiert; es wird Englisch verwendet.",
+    "game": "Partie",
+    "defaultTc": "Standard-Bedenkzeit",
+    "allowUndo": "Zugrücknahmen erlauben",
+    "about": "Über",
+    "aboutText": "CaissoraChess ist kostenlos, werbefrei und speichert deine Daten auf diesem Gerät.",
+    "viewMode": "Brettansicht",
+    "viewAuto": "Dem Design folgen (2D oder 3D)",
+    "view2d": "Immer flaches 2D",
+    "viewHint": "Flaches 2D schont den Akku und ältere Grafikkarten. Reine 3D-Figuren werden durch den klassischen Satz ersetzt.",
+    "languageOnline": "Mit „Herunterladen“ markierte Sprachen werden einmalig aus dem Projekt-Repository geladen und funktionieren danach offline.",
+    "languageOffline": "Du bist offline: Es werden nur installierte Sprachen angezeigt."
+  },
+  "puzzles": {
+    "tab": {
+      "solve": "Lösen",
+      "browse": "Stöbern",
+      "library": "Bibliothek",
+      "stats": "Statistik"
+    },
+    "noneTitle": "Noch keine Aufgaben heruntergeladen",
+    "noneText": "Die Aufgaben stammen aus der Lichess-Datenbank, aufgeteilt in 62 Pakete mit je etwa 100.000 Aufgaben (≈5 MB pro Paket). Lade in der Bibliothek ein oder mehrere Pakete herunter; sie werden auf diesem Gerät gespeichert und funktionieren offline.",
+    "openLibrary": "Bibliothek öffnen",
+    "ratingMin": "Min. Wertung",
+    "ratingMax": "Max. Wertung",
+    "addTheme": "Thema hinzufügen …",
+    "removeFilter": "Diesen Filter entfernen",
+    "openingTag": "Eröffnungs-Tag (z. B. Sicilian_Defense)",
+    "savedOnly": "Nur gespeicherte",
+    "unsolvedOnly": "Noch nicht gelöst",
+    "matches": "{n} passende Aufgaben",
+    "noMatch": "In den heruntergeladenen Paketen entspricht keine Aufgabe diesen Filtern.",
+    "pick": "Tippe auf „Nächste Aufgabe“, um zu beginnen.",
+    "rating": "Wertung {n}",
+    "opponentMoves": "Der Gegner spielt …",
+    "yourMoveWhite": "Du bist am Zug – Weiß zieht.",
+    "yourMoveBlack": "Du bist am Zug – Schwarz zieht.",
+    "correct": "Richtig! Weiter so.",
+    "wrong": "Nicht der richtige Zug. Versuche es noch einmal.",
+    "illegal": "Dieser Zug ist nicht erlaubt.",
+    "solved": "Gelöst! 🎉",
+    "gaveUp": "Hier ist die Lösung.",
+    "next": "Nächste Aufgabe",
+    "hint": "Tipp",
+    "giveUp": "Lösung zeigen",
+    "save": "Aufgabe speichern",
+    "unsave": "Aufgabe nicht mehr speichern",
+    "loadMore": "Mehr laden",
+    "libraryTitle": "Aufgabenbibliothek",
+    "libraryText": "{total} Aufgaben sind installiert. Jedes Paket wird aus dem Datensatz des Projekts heruntergeladen und auf diesem Gerät importiert.",
+    "loadIndex": "Aufgabenanzahl anzeigen",
+    "indexLoaded": "Anzahlen geladen",
+    "indexUnavailable": "Die Anzahlen konnten nicht geladen werden: {error}",
+    "partition": "Paket {n}",
+    "installedRows": "Installiert · {rows} Aufgaben",
+    "rows": "{rows} Aufgaben",
+    "notInstalled": "Nicht heruntergeladen",
+    "download": "Herunterladen",
+    "remove": "Entfernen",
+    "imported": "Paket {n} installiert ({rows} Aufgaben).",
+    "stat": {
+      "attempts": "Versuche",
+      "solved": "Gelöst",
+      "clean": "Fehlerfrei gelöst",
+      "streak": "Aktuelle Serie",
+      "avgTime": "Durchschnittliche Zeit",
+      "recentRating": "Wertung zuletzt gelöster Aufgaben",
+      "saved": "Gespeicherte Aufgaben",
+      "byTheme": "Nach Thema",
+      "empty": "Löse ein paar Aufgaben, um deine Statistik zu sehen."
+    },
+    "theme": {
+      "advancedPawn": "Vorgerückter Bauer",
+      "advantage": "Vorteil",
+      "anastasiaMate": "Anastasia-Matt",
+      "arabianMate": "Arabisches Matt",
+      "attackingF2F7": "Angriff auf f2/f7",
+      "attraction": "Anziehung",
+      "backRankMate": "Grundreihenmatt",
+      "balestraMate": "Balestra-Matt",
+      "bishopEndgame": "Läuferendspiel",
+      "blindSwineMate": "Blindes-Schwein-Matt",
+      "bodenMate": "Boden-Matt",
+      "capturingDefender": "Verteidiger schlagen",
+      "castling": "Rochade",
+      "clearance": "Räumung",
+      "collinearMove": "Kollinearer Zug",
+      "cornerMate": "Eckmatt",
+      "crushing": "Vernichtend",
+      "defensiveMove": "Verteidigungszug",
+      "deflection": "Ablenkung",
+      "discoveredAttack": "Abzugsangriff",
+      "discoveredCheck": "Abzugsschach",
+      "doubleBishopMate": "Doppelläufermatt",
+      "doubleCheck": "Doppelschach",
+      "dovetailMate": "Schwalbenschwanzmatt",
+      "enPassant": "En passant",
+      "endgame": "Endspiel",
+      "epauletteMate": "Epauletten-Matt",
+      "equality": "Ausgeglichen",
+      "exposedKing": "Ungeschützter König",
+      "fork": "Gabel",
+      "hangingPiece": "Ungedeckte Figur",
+      "hookMate": "Hakenmatt",
+      "interference": "Interferenz",
+      "intermezzo": "Zwischenzug",
+      "killBoxMate": "Kill-Box-Matt",
+      "kingsideAttack": "Königsangriff",
+      "knightEndgame": "Springerendspiel",
+      "long": "Lange Aufgabe",
+      "master": "Meisterpartie",
+      "masterVsMaster": "Meister gegen Meister",
+      "mate": "Matt",
+      "mateIn1": "Matt in 1",
+      "mateIn2": "Matt in 2",
+      "mateIn3": "Matt in 3",
+      "mateIn4": "Matt in 4",
+      "mateIn5": "Matt in 5",
+      "middlegame": "Mittelspiel",
+      "morphysMate": "Morphy-Matt",
+      "oneMove": "Einzüger",
+      "opening": "Eröffnung",
+      "operaMate": "Opernmatt",
+      "pawnEndgame": "Bauernendspiel",
+      "pillsburysMate": "Pillsbury-Matt",
+      "pin": "Fesselung",
+      "promotion": "Umwandlung",
+      "queenEndgame": "Damenendspiel",
+      "queenRookEndgame": "Dame-und-Turm-Endspiel",
+      "queensideAttack": "Damenflügelangriff",
+      "quietMove": "Stiller Zug",
+      "rookEndgame": "Turmendspiel",
+      "sacrifice": "Opfer",
+      "short": "Kurze Aufgabe",
+      "skewer": "Spieß",
+      "smotheredMate": "Erstickungsmatt",
+      "superGM": "Superg-Großmeister-Partie",
+      "swallowstailMate": "Schwalbenschwanzmatt",
+      "trappedPiece": "Gefangene Figur",
+      "triangleMate": "Dreiecksmatt",
+      "underPromotion": "Unterverwandlung",
+      "veryLong": "Sehr lange Aufgabe",
+      "vukovicMate": "Vuković-Matt",
+      "xRayAttack": "Röntgenangriff",
+      "zugzwang": "Zugzwang"
+    }
+  },
+  "study": {
+    "white": "Weiß",
+    "black": "Schwarz",
+    "thinking": "Die Engine denkt nach …",
+    "yourMove": "Du bist am Zug.",
+    "mateWhite": "Schachmatt – Weiß gewinnt.",
+    "mateBlack": "Schachmatt – Schwarz gewinnt.",
+    "drawn": "Die Partie ist remis.",
+    "playWhite": "Ab hier als Weiß weiterspielen",
+    "playBlack": "Ab hier als Schwarz weiterspielen",
+    "hint": "Ziehe eine beliebige Figur auf dem Brett, um einen anderen Zug auszuprobieren („Was wäre wenn“): Die Engine antwortet, und du kannst mit der echten Partie vergleichen.",
+    "variation": "Variante ab Zug {move}",
+    "engineReplies": "Engine antwortet",
+    "level": "Engine-Stufe",
+    "levelMax": "Maximum",
+    "compare": "Mit der Partie vergleichen",
+    "backToGame": "Zurück zur Partie",
+    "compareNone": "Die Variante hat noch nicht dieselbe Stellung wie die Partie erreicht. Spiele noch ein paar Züge.",
+    "compareBetter": "Nach Zug {move}: Deine Variante ist besser als die Partie (Partie {orig}, deine {mine}).",
+    "compareWorse": "Nach Zug {move}: Deine Variante ist schlechter als die Partie (Partie {orig}, deine {mine}).",
+    "compareEqual": "Nach Zug {move}: ungefähr gleich wie die Partie (Partie {orig}, deine {mine}).",
+    "analyse": "Partie analysieren",
+    "cancel": "Stopp",
+    "analysing": "Jede Stellung wird analysiert …",
+    "depth": "Analysegeschwindigkeit",
+    "fast": "Schnell",
+    "normal": "Normal",
+    "deep": "Tief",
+    "accuracy": "Genauigkeit · Fehler",
+    "graph": "Bewertungsverlauf (Weiß über der Linie)",
+    "decisive": "Entscheidende Momente",
+    "noDecisive": "Keine entscheidenden Fehler: Beide Seiten haben sauber gespielt.",
+    "showBest": "Besten Zug zeigen",
+    "tryIt": "Selbst finden",
+    "exercise": "Finde den besseren Zug für {side}.",
+    "exerciseOk": "Ja – das ist die Wahl der Engine.",
+    "exerciseNo": "Das nicht. Versuche es noch einmal.",
+    "class": {
+      "best": "Bester",
+      "good": "Gut",
+      "inaccuracy": "Ungenauigkeit",
+      "mistake": "Fehler",
+      "blunder": "Patzer"
+    },
+    "comment": {
+      "inaccuracy": "{side} spielte {san}: ein kleiner Ausrutscher von etwa {pawns} Bauern. Die Engine bevorzugte {best}.",
+      "mistake": "{side} spielte {san}, ein Fehler im Wert von etwa {pawns} Bauern. Die Engine bevorzugte {best}.",
+      "blunder": "{side} spielte {san}, ein schwerer Patzer im Wert von etwa {pawns} Bauern. Die Engine bevorzugte {best}.",
+      "good": "{san} ist in Ordnung.",
+      "best": "{san} ist die Wahl der Engine.",
+      "mateAhead": "{side} spielte {san}, und nun steht ein erzwungenes Matt in {mate} auf dem Brett.",
+      "allowsMate": "{side} spielte {san}, was ein erzwungenes Matt in {mate} erlaubt. Die Engine bevorzugte {best}."
+    }
+  },
+  "memory": {
+    "title": "Dein Eröffnungsgedächtnis",
+    "intro": "Baue ein Repertoire auf, und Caissora bringt jede Variante zurück, kurz bevor du sie vergessen würdest.",
+    "stat": {
+      "total": "Varianten im Repertoire",
+      "due": "Jetzt fällig",
+      "learned": "Gut gelernt",
+      "recognition": "Erkennungsgenauigkeit"
+    },
+    "startReview": "Fällige Varianten wiederholen ({n})",
+    "emptyHint": "Dein Repertoire ist leer. Suche unten nach einer Eröffnung und füge sie als Weiß oder Schwarz hinzu.",
+    "nothingDue": "Nichts ist fällig. Komm später wieder – oder übe das Erkennen.",
+    "white": "Weiß",
+    "black": "Schwarz",
+    "lapses": "{n}× vergessen in {a} Wiederholungen",
+    "dueNow": "jetzt fällig",
+    "dueIn": "fällig in {d} T.",
+    "remove": "Aus dem Repertoire entfernen",
+    "added": "„{name}“ zu deinem Repertoire hinzugefügt.",
+    "weak": {
+      "title": "Am wenigsten bekannte Varianten",
+      "hint": "Die Varianten, die du am häufigsten vergisst oder am längsten liegen gelassen hast.",
+      "none": "Noch keine schwachen Varianten – wiederhole zuerst einige Varianten."
+    },
+    "repertoire": {
+      "title": "Repertoire",
+      "none": "Noch keine Varianten."
+    },
+    "add": {
+      "title": "Zum Repertoire hinzufügen",
+      "hint": "Wähle die Farbe, mit der du diese Variante spielst."
+    },
+    "addWhite": "Als Weiß",
+    "addBlack": "Als Schwarz",
+    "review": {
+      "go": "Spiele die Variante aus dem Gedächtnis.",
+      "as": "Du spielst {colour}.",
+      "progress": "{n} von {total}",
+      "next": "Weiter",
+      "stop": "Zurück",
+      "done": "Wiederholung abgeschlossen."
+    },
+    "doneTitle": {
+      "clean": "Eröffnung abgeschlossen – perfekt!",
+      "hinted": "Eröffnung abgeschlossen, mit Tipps",
+      "failed": "Falscher Zug – diese Eröffnung kommt morgen wieder"
+    },
+    "result": {
+      "clean": "Gemerkt. Nächste Wiederholung in {d} T.",
+      "hinted": "Mit Hilfe gemerkt. Nächste Wiederholung in {d} T.",
+      "failed": "Vergessen – sie kommt morgen wieder."
+    },
+    "recognition": {
+      "start": "Eröffnung erkennen",
+      "title": "Welche Eröffnung ist das?",
+      "hint": "Benenne die Eröffnung anhand der gespielten Züge.",
+      "right": "Richtig!",
+      "wrong": "Es war {name} ({eco})."
+    },
+    "stress": {
+      "title": "Stresstest fürs Repertoire",
+      "intro": "Stockfish spielt den Gegner: An jeder Stelle, an der er abweichen könnte, findet er sinnvolle Antworten, die dein Repertoire nicht abdeckt.",
+      "run": "Stresstest starten",
+      "running": "Stockfish prüft dein Repertoire …",
+      "needRepertoire": "Füge zuerst einige Varianten zu deinem Repertoire hinzu.",
+      "none": "Keine nicht abgedeckten Antworten gefunden – dein Repertoire besteht diesen Test.",
+      "summary": "{n} nicht abgedeckte Antworten gefunden, davon {danger} gefährlich für dich.",
+      "danger": "Gefährlich",
+      "playable": "Spielbar",
+      "detail": "Engine-Bewertung für dich: {eval}. Gegnerstile, die sie wählen würden: {styles}.",
+      "noStyle": "keine bestimmten",
+      "train": "Diese Variante trainieren",
+      "more": "{n} weitere nicht angezeigt.",
+      "trainAs": "Gezieltes Training – du spielst {colour}: Finde die besten Züge der Engine.",
+      "result": {
+        "clean": "Du hast die beste Variante gefunden.",
+        "hinted": "Geschafft, mit Tipps.",
+        "failed": "Nicht die Wahl der Engine – versuche es aus der Liste erneut."
+      }
+    },
+    "notReviewed": "noch nicht wiederholt"
+  },
+  "dna": {
+    "title": "Deine Schach-DNA",
+    "empty": "Spiele und speichere zuerst einige Partien – dein Stilprofil wird daraus erstellt.",
+    "noData": "nicht genug Daten",
+    "needMore": "braucht mehr Partien (bisher {n})",
+    "dim": {
+      "aggression": "Aggression",
+      "tactics": "Taktik",
+      "defence": "Verteidigung",
+      "strategy": "Strategie",
+      "endgames": "Endspiele"
+    },
+    "label": {
+      "attacker": "Du spielst wie ein Angriffsspieler: Schlagzüge und Schachgebote kommen früh und oft.",
+      "positional": "Du spielst wie ein Positionsspieler: geduldiges Manövrieren statt schneller Schläge.",
+      "resilient": "Du bist zäh: Du punktest gut, auch wenn du materiell zurückliegst.",
+      "endgame": "Du bist ein Endspielspezialist: Du verwertest gut, sobald das Brett sich leert.",
+      "balanced": "Dein Stil liegt ausgewogen zwischen Angriff und Manövrieren.",
+      "unknown": "Noch nicht genug Partien, um deinen Stil zu beschreiben."
+    },
+    "record": "{w} Siege, {d} Remis, {l} Niederlagen in {n} Partien; durchschnittliche Länge {plies} Züge.",
+    "evolution": {
+      "title": "Entwicklung",
+      "need": "Spiele mindestens zwei Partienblöcke, um zu sehen, wie sich dein Stil verändert.",
+      "hint": "Jeder Punkt ist ein Block von etwa {n} Partien."
+    },
+    "habits": {
+      "title": "Gewohnheiten",
+      "first": "Als Weiß eröffnest du in {n} von {of} Partien mit {mv}.",
+      "e4": "Als Schwarz antwortest du auf 1.e4 in {n} von {of} Partien mit {mv}.",
+      "early": "In weniger als 15 Zügen verlorene Partien: {n}."
+    },
+    "method": "Die Werte sind einfache Heuristiken, die auf diesem Gerät aus deinen gespeicherten Partien und Aufgabenergebnissen berechnet werden – keine Engine, kein Raten: Eine Dimension bleibt leer, bis genug Partien dahinterstehen."
+  },
+  "language": {
+    "choose": "Wähle deine Sprache",
+    "chooseHint": "Sprachen werden einmalig heruntergeladen und funktionieren danach offline.",
+    "offlineHint": "Du bist offline: Es werden nur Englisch und bereits installierte Sprachen angezeigt.",
+    "download": "herunterladen",
+    "downloading": "Wird heruntergeladen …",
+    "failed": "Die Sprache konnte nicht installiert werden: {error}"
+  },
+  "backup": {
+    "title": "Sichern und Wiederherstellen",
+    "intro": "Eine .caissora-Datei enthält deine Partien, Einstellungen, dein Repertoire, deinen Aufgabenfortschritt und installierte Designs. Heruntergeladene Datensätze sind nicht enthalten.",
+    "create": "Sicherung erstellen",
+    "fromFile": "Aus Datei wiederherstellen …",
+    "restore": "Wiederherstellen",
+    "confirm": "Meine Daten ersetzen?",
+    "none": "Noch keine Sicherungen.",
+    "where": "Gespeichert in: {path}",
+    "created": "Sicherung gespeichert: {name} ({size}).",
+    "restored": "{n} Einträge und {themes} Designs wiederhergestellt. Wird neu geladen …",
+    "tooLarge": "Diese Datei ist zu groß für eine Sicherung."
+  },
+  "companion": {
+    "name": "Caissora",
+    "opening": "Eröffnung: {name} ({eco})",
+    "tone": {
+      "label": "Begleiterin",
+      "coach": "Trainerin – erklärt",
+      "friend": "Freundin – locker",
+      "brief": "Kurz – wenige Worte",
+      "off": "Aus"
+    },
+    "hint": "Die Kommentare stammen aus Regeln und der Stockfish-Bewertung, auf diesem Gerät. Es ist keine Online-KI beteiligt.",
+    "coach": {
+      "best": {
+        "0": "Ausgezeichnet – genau so einen Zug mag auch die Engine.",
+        "1": "Präzise. Du hast das Gleichgewicht der Stellung zu deinen Gunsten gehalten.",
+        "2": "Gut gespielt: genau und zielstrebig."
+      },
+      "good": {
+        "0": "Guter Zug. Es gab etwas Besseres, aber kein Grund zur Sorge.",
+        "1": "Solide Wahl. Du behältst die Stellung unter Kontrolle.",
+        "2": "Vernünftig. Eine kleine Verbesserung war möglich, doch der Plan trägt."
+      },
+      "inaccuracy": {
+        "0": "Eine kleine Ungenauigkeit: Prüfe, ob es eine aktivere Möglichkeit gab.",
+        "1": "Nicht der genaueste Zug. Frage dich vor dem Ziehen, was dein Gegner droht.",
+        "2": "Etwas ungenau – die Stellung wurde ein wenig schwieriger."
+      },
+      "mistake": {
+        "0": "Das war ein Fehler. Liste vor jedem Zug Schachgebote, Schlagzüge und Drohungen auf.",
+        "1": "Ein echter Ausrutscher: Die Bewertung hat sich deutlich verschoben. Sieh dir diese Stellung später noch einmal an.",
+        "2": "Vorsicht – dieser Zug hat deinem Gegner echte Chancen gegeben."
+      },
+      "blunder": {
+        "0": "Das ist ein schwerer Patzer. Atme durch und suche jetzt die beste Verteidigung.",
+        "1": "Ein großer Fehler – aber eine Partie ist erst vorbei, wenn sie vorbei ist. Finde den zähesten Zug.",
+        "2": "Autsch. Speichere diese Stellung für deine spätere Zugautopsie."
+      },
+      "status": {
+        "winning": "Du stehst jetzt klar besser. Verwerte vorsichtig: Tausche Figuren, vermeide Gegenspiel.",
+        "losing": "Du stehst schwierig. Suche nach Tricks, behalte Figuren auf dem Brett und mache es deinem Gegner schwer.",
+        "equal": "Die Stellung hat sich ausgeglichen.",
+        "mating": "Es gibt ein erzwungenes Matt in {n}. Rechne es bis zum Ende aus!",
+        "mated": "Achtung: Dein Gegner hat ein erzwungenes Matt in {n}."
+      },
+      "start": "Willkommen. Spiele mit Plan: entwickeln, das Zentrum kontrollieren, rochieren.",
+      "won": "Glückwunsch! Sieh dir die Partie noch einmal an, um zu erkennen, wo der Sieg entschieden wurde.",
+      "lost": "Jede Niederlage ist eine Lektion. Das Archiv kann diese Partie für dich analysieren.",
+      "draw": "Remis – ein fairer Punkteanteil."
+    },
+    "friend": {
+      "best": {
+        "0": "Stark! Einfach perfekt.",
+        "1": "Ja! Genau so.",
+        "2": "Ooh, guter Zug. Du bist in Fahrt."
+      },
+      "good": {
+        "0": "Gut gemacht.",
+        "1": "Gar nicht schlecht!",
+        "2": "Passt für mich."
+      },
+      "inaccuracy": {
+        "0": "Hmm, da hat es kurz gewackelt.",
+        "1": "Na ja, wohl nicht der beste – kein Drama.",
+        "2": "Ich hätte etwas Schärferes gesucht."
+      },
+      "mistake": {
+        "0": "Hoppla – das hat ein bisschen wehgetan.",
+        "1": "Oje. Damit hast du ihm eine Chance gegeben.",
+        "2": "Ah, ein Ausrutscher. Schüttel es ab!"
+      },
+      "blunder": {
+        "0": "Autsch!! Tief durchatmen. Such die beste Verteidigung.",
+        "1": "Oh nein. Okay – das passiert jedem. Kämpf weiter!",
+        "2": "Das war hart. Aber mach weiter, alles ist möglich."
+      },
+      "status": {
+        "winning": "Du stehst jetzt total auf Gewinn! Nur nichts überstürzen.",
+        "losing": "Es sieht schwierig aus … aber lass es sie sich verdienen.",
+        "equal": "Wieder ausgeglichen. Weiter geht's!",
+        "mating": "Matt in {n}! Siehst du es?",
+        "mated": "Vorsicht – gegen dich droht ein Matt in {n}!"
+      },
+      "start": "Los geht's! Hab Spaß und spiel dein Spiel.",
+      "won": "Geschafft! Tolle Partie!",
+      "lost": "Guter Kampf. Wollen wir uns ansehen, was schiefgelaufen ist?",
+      "draw": "Remis. Handschlag!"
+    },
+    "brief": {
+      "best": {
+        "0": "Bester.",
+        "1": "Präzise.",
+        "2": "Stark."
+      },
+      "good": {
+        "0": "Gut.",
+        "1": "Okay.",
+        "2": "Passt."
+      },
+      "inaccuracy": {
+        "0": "Ungenauigkeit.",
+        "1": "Ungenau.",
+        "2": "Kleiner Ausrutscher."
+      },
+      "mistake": {
+        "0": "Fehler.",
+        "1": "Irrtum.",
+        "2": "Das tut weh."
+      },
+      "blunder": {
+        "0": "Patzer.",
+        "1": "Schwerer Fehler.",
+        "2": "Großer Fehler."
+      },
+      "status": {
+        "winning": "Auf Gewinn.",
+        "losing": "Auf Verlust.",
+        "equal": "Ausgeglichen.",
+        "mating": "Matt in {n}.",
+        "mated": "Matt in {n} gegen dich."
+      },
+      "start": "Viel Glück.",
+      "won": "Gewonnen.",
+      "lost": "Verloren.",
+      "draw": "Remis."
+    }
+  },
+  "scenario": {
+    "title": "Szenarien",
+    "intro": "Baue eine beliebige Stellung auf, wähle Farbe, Gegner, Uhr und Ziel – und spiele sie, speichere sie oder teile sie als Code.",
+    "new": "Neues Szenario",
+    "none": "Noch keine gespeicherten Szenarien.",
+    "import": "Code importieren",
+    "imported": "„{name}“ importiert.",
+    "play": "Spielen",
+    "edit": "Bearbeiten",
+    "delete": "Szenario löschen",
+    "back": "Zurück",
+    "retry": "Erneut versuchen",
+    "full": "volle Stärke",
+    "name": "Name",
+    "yourColor": "Du spielst",
+    "opponent": "Gegner",
+    "goalLabel": "Ziel",
+    "noteLabel": "Notiz",
+    "saved": "Szenario gespeichert.",
+    "code": "Szenario-Code",
+    "copied": "Code in die Zwischenablage kopiert.",
+    "copyManually": "Wähle den Code aus und kopiere ihn.",
+    "go": "Mach dich bereit …",
+    "thinking": "Der Gegner denkt nach …",
+    "yourTurn": "Du bist am Zug.",
+    "moves": "Deine Züge: {n}",
+    "success": "Ziel erreicht!",
+    "engineError": "Die Engine ist nicht verfügbar: {error}",
+    "fail": {
+      "lost": "Diese hast du verloren. Versuche es noch einmal!",
+      "drawn": "Es war Remis – das Ziel verlangte einen Sieg.",
+      "too_slow": "Zu langsam: Das Ziel hatte ein Zuglimit.",
+      "timeout": "Deine Zeit ist abgelaufen."
+    },
+    "goal": {
+      "win": "Setze deinen Gegner matt.",
+      "winWithin": "Setze innerhalb von {n} Zug/Zügen matt.",
+      "survive": "Verliere {n} Zug/Züge lang nicht.",
+      "kindWin": "Gewinnen",
+      "kindWinWithin": "Gewinnen in N Zügen",
+      "kindSurvive": "N Züge überleben"
+    },
+    "editor": {
+      "title": "Szenario",
+      "board": "Stellungseditor",
+      "palette": "Figuren",
+      "erase": "Löschen",
+      "valid": "Die Stellung ist gültig.",
+      "badFen": "Diese FEN konnte nicht gelesen werden.",
+      "toMove": "Zugrecht",
+      "whiteToMove": "Weiß am Zug",
+      "blackToMove": "Schwarz am Zug",
+      "fullStrength": "Volle Stärke",
+      "clock": "Deine Uhr",
+      "noClock": "Keine Uhr",
+      "minutes": "{n} Min.",
+      "test": "Probespiel",
+      "save": "Speichern",
+      "share": "Code teilen",
+      "start": "Grundstellung",
+      "kingsOnly": "Nur Könige"
+    }
+  },
+  "campaign": {
+    "title": "Kampagnen",
+    "intro": "Kurze Kapitelketten. Schließe eine ab, um die nächste freizuschalten.",
+    "chapterCount": "{done} von {total} Kapiteln",
+    "locked": "Gesperrt – schließe zuerst das vorherige Kapitel ab.",
+    "start": "Kapitel starten",
+    "next": "Nächstes Kapitel",
+    "back": "Alle Kampagnen",
+    "chapter": "Kapitel {n}",
+    "goalHeader": "Deine Aufgabe",
+    "lesson": "Das solltest du dir merken",
+    "allDone": "Kampagne abgeschlossen!",
+    "attempts": "{n} Versuche"
+  },
+  "campaigns": {
+    "endgames": {
+      "title": "Endspiel-Grundlagen",
+      "summary": "Lerne die Technik, die ein gewonnenes Endspiel zum echten Sieg macht.",
+      "chapters": {
+        "queen": {
+          "title": "König und Dame",
+          "task": "Mit der Dame mattsetzen",
+          "intro": "Schneide mit der Dame den König ab und führe dann deinen eigenen König heran. Vorsicht vor Patt: Lasse den gegnerischen König nie ohne Zug, außer es ist Matt.",
+          "done": "Matt mit Dame und König: einengen, annähern, mattsetzen – und immer zuerst auf Patt prüfen."
+        },
+        "rook": {
+          "title": "König und Turm",
+          "task": "Mit dem Turm mattsetzen",
+          "intro": "Schneide den gegnerischen König entlang einer Reihe ab und dränge ihn dann mit deinem König Schritt für Schritt zurück. Der Turm gibt das letzte Schach am Brettrand.",
+          "done": "Matt mit Turm und König: Verkleinere den Käfig Schritt für Schritt; der Turm steht nie dort, wo der König ihn angreifen kann."
+        },
+        "bishops": {
+          "title": "Zwei Läufer",
+          "task": "Mit zwei Läufern mattsetzen",
+          "intro": "Zwei Läufer decken benachbarte Diagonalen und fegen den König in eine Ecke. Halte sie nebeneinander und bringe deinen König zu Hilfe.",
+          "done": "Zwei Läufer können Matt erzwingen, aber nur in der richtigen Ecke – sei geduldig."
+        },
+        "lucena": {
+          "title": "Die Lucena-Stellung",
+          "task": "Die Brücke bauen",
+          "intro": "Der Bauer steht auf der siebten Reihe und dein König davor. Befreie den König aus dem Weg des Bauern, indem du mit dem Turm auf der vierten Reihe eine Brücke baust.",
+          "done": "Lucena: Turm auf die vierte Reihe, dann den König vor den Schachs abschirmen."
+        },
+        "pawn": {
+          "title": "Dame gegen Bauer",
+          "task": "Den Bauern aufhalten",
+          "intro": "Ein Bauer kurz vor der Umwandlung ist gefährlich, aber deine Dame kann mit Schachgeboten den gegnerischen König vor den eigenen Bauern zwingen. Dann holt dein König auf.",
+          "done": "Schachgebote, die den König auf ein ungünstiges Feld zwingen, gewinnen Tempi."
+        }
+      }
+    },
+    "tactics": {
+      "title": "Taktische Muster",
+      "summary": "Erkenne die klassischen Mattbilder und beende die Partie.",
+      "chapters": {
+        "backrank": {
+          "title": "Grundreihenmatt",
+          "task": "Das Matt finden",
+          "intro": "Ein von den eigenen Bauern eingesperrter König hat kein Fluchtfeld. Ein Turm oder eine Dame auf der Grundreihe setzt matt.",
+          "done": "Grundreihenmatt: Halte danach Ausschau, wenn der gegnerische König kein Luftloch hat."
+        },
+        "scholar": {
+          "title": "Das schwache Feld f7",
+          "task": "Auf f7 zuschlagen",
+          "intro": "Zu Beginn der Partie wird f7 nur vom König gedeckt. Dame und Läufer, die darauf zielen, können die Partie schnell beenden.",
+          "done": "Lasse f7 (oder f2) nie nur vom König gedeckt."
+        },
+        "smothered": {
+          "title": "Erstickungsmatt",
+          "task": "Opfern, um zu ersticken",
+          "intro": "Der König ist von eigenen Figuren umringt. Ein Springerschach genügt – doch zuerst muss die Dame geopfert werden, um den Turm nach g8 zu lenken.",
+          "done": "Erstickungsmatt: Die eigenen Figuren des Königs bauen die Falle."
+        },
+        "sacrifice": {
+          "title": "Angriff auf den König",
+          "task": "Durchbrechen",
+          "intro": "Wenn deine Figuren auf den König zielen, gewinnt oft ein Opfer, das die Stellung öffnet, mit Gewalt. Zähle die Angreifer und die Verteidiger.",
+          "done": "Figuren in Königsnähe schlagen Material anderswo – berechne zuerst die forcierten Züge."
+        }
+      }
+    },
+    "defence": {
+      "title": "Verteidigung und Verwertung",
+      "summary": "Halte, was schwierig ist, und verwerte, was einfach ist.",
+      "chapters": {
+        "pawns": {
+          "title": "Die Festung halten",
+          "task": "Deine Bauern sicher halten",
+          "intro": "Dieses Bauernendspiel ist ausgeglichen. Halte deinen König aktiv, vermeide Schwächen und überstürze nichts.",
+          "done": "In einem ausgeglichenen Endspiel ist es meist am sichersten, den König aktiv zu halten."
+        },
+        "opposition": {
+          "title": "Kampf um die Opposition",
+          "task": "Remis durch Opposition",
+          "intro": "Du verteidigst mit dem König vor dem Bauern. Halte die Opposition und bleibe vor dem Bauern: Der Angreifer kommt nicht voran.",
+          "done": "Die Opposition entscheidet Bauernendspiele: Wer NICHT am Zug ist, gewinnt sie."
+        },
+        "philidor": {
+          "title": "Die Philidor-Stellung",
+          "task": "Das Turmendspiel halten",
+          "intro": "Halte deinen Turm auf der sechsten Reihe, bis der Bauer vorrückt, und wechsle dann zu Schachgeboten von hinten.",
+          "done": "Philidor: Turm auf die sechste Reihe, nach dem Bauernzug Schachs von hinten."
+        },
+        "convert": {
+          "title": "Den Vorteil verwerten",
+          "task": "Deine Mehrdame nutzen",
+          "intro": "Du bist eine ganze Dame im Vorteil. Entwickle, rochiere und tausche Figuren; tappe nicht in billige Fallen.",
+          "done": "Wenn du vorne liegst, vereinfache und halte alles gedeckt."
+        }
+      }
+    }
+  },
+  "tournament": {
+    "title": "Lokales Turnier",
+    "intro": "Ein Spießrutenlauf gegen Computergegner mit steigender Stärke und unterschiedlichen Stilen. Je eine Partie, die Farben wechseln, offline. Die Ergebnisse werden gespeichert, damit du später weiterspielen kannst.",
+    "defaultName": "Mein Turnier",
+    "opponents": "Anzahl der Gegner",
+    "eloStart": "Elo des ersten Gegners",
+    "eloStep": "Elo-Steigerung pro Gegner",
+    "firstColor": "Deine Farbe in Runde 1",
+    "engineRange": "Diese Engine spielt zwischen Elo {lo} und {hi}; Werte außerhalb werden angepasst.",
+    "create": "Turnier erstellen",
+    "none": "Noch keine Turniere.",
+    "progress": "{done} von {total} Partien",
+    "finished": "beendet",
+    "resume": "Fortsetzen",
+    "view": "Ansehen",
+    "delete": "Turnier löschen",
+    "all": "Alle Turniere",
+    "record": "{w} Siege · {d} Remis · {l} Niederlagen",
+    "performance": "Turnierleistung: {elo}",
+    "complete": "Turnier abgeschlossen!",
+    "playRound": "Runde {n} spielen",
+    "starting": "Engine wird gestartet …",
+    "resign": "Aufgeben",
+    "leave": "Verlassen (Partie zählt nicht)",
+    "continue": "Weiter",
+    "roundTitle": "Runde {n} von {total}",
+    "youWhite": "Du spielst Weiß.",
+    "youBlack": "Du spielst Schwarz.",
+    "eloClamped": "Gegner auf Elo {elo} angepasst (Grenze der Engine).",
+    "result": {
+      "win": "Du hast gewonnen!",
+      "draw": "Remis.",
+      "loss": "Du hast verloren."
+    },
+    "why": {
+      "checkmate": "Schachmatt",
+      "stalemate": "Patt",
+      "insufficient_material": "ungenügendes Material",
+      "threefold_repetition": "dreifache Stellungswiederholung",
+      "fifty_move_rule": "50-Züge-Regel"
+    },
+    "col": {
+      "opponent": "Gegner",
+      "style": "Stil",
+      "color": "Farbe",
+      "result": "Ergebnis"
+    }
+  }
+}

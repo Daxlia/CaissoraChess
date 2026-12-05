@@ -25,7 +25,7 @@ export function t(key: string, params: Record<string, string | number> = {}): st
 export function setDictionary(code: string, dict: Dict | null): void {
   current = dict ?? fallback;
   language = dict ? code : "en";
-  document.documentElement.lang = language;
+  document.documentElement.lang = language.toLowerCase();
 }
 
 /** Lingua preferita dal sistema, ridotta al codice a due lettere ("it-IT" → "it"). */

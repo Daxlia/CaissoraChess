@@ -515,7 +515,7 @@ pub fn games_list(state: State<'_, AppState>) -> Res<Vec<games::Game>> {
 // ------------------------------------------------------------------ temi (.cctheme)
 
 /// Id dei temi incorporati: non sovrascrivibili da un file importato.
-const BUILTIN_THEMES: &[&str] = &["classic", "obsidian", "neon", "glacier", "ivory-ebony", "emerald"];
+const BUILTIN_THEMES: &[&str] = &["classic", "obsidian", "glacier"];
 
 /// Il file arriva come corpo binario grezzo; viene validato per intero prima di scrivere su disco.
 #[tauri::command]
