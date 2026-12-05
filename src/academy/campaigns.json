@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "campaigns": [
+  {
+   "id": "endgames",
+   "chapters": [
+    {
+     "id": "queen",
+     "fen": "8/8/8/4k3/8/8/2Q5/4K3 w - - 0 1",
+     "color": "white",
+     "elo": 800,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": 15
+     }
+    },
+    {
+     "id": "rook",
+     "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+     "color": "white",
+     "elo": 800,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": 30
+     }
+    },
+    {
+     "id": "bishops",
+     "fen": "8/8/8/3k4/8/8/3K4/4BB2 w - - 0 1",
+     "color": "white",
+     "elo": 800,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": 40
+     }
+    },
+    {
+     "id": "lucena",
+     "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+     "color": "white",
+     "elo": 1400,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": null
+     }
+    },
+    {
+     "id": "pawn",
+     "fen": "8/8/8/8/8/2k5/1p6/1K1Q4 w - - 0 1",
+     "color": "white",
+     "elo": 1200,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "tactics",
+   "chapters": [
+    {
+     "id": "backrank",
+     "fen": "6k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1",
+     "color": "white",
+     "elo": 1500,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": 1
+     }
+    },
+    {
+     "id": "scholar",
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+     "color": "white",
+     "elo": 1500,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": 1
+     }
+    },
+    {
+     "id": "smothered",
+     "fen": "6rk/6pp/8/6N1/8/8/8/Q5K1 w - - 0 1",
+     "color": "white",
+     "elo": 1500,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": 1
+     }
+    },
+    {
+     "id": "sacrifice",
+     "fen": "r1bq2r1/b4pk1/p1pp1p2/1p2pP2/1P2P1PB/3P4/1PPQ2P1/R3K2R w - - 0 1",
+     "color": "white",
+     "elo": 1500,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "defence",
+   "chapters": [
+    {
+     "id": "pawns",
+     "fen": "8/5pk1/6p1/7p/7P/6P1/5PK1/8 w - - 0 1",
+     "color": "white",
+     "elo": 1400,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "survive",
+      "moves": 25
+     }
+    },
+    {
+     "id": "opposition",
+     "fen": "8/8/4k3/8/8/4K3/4P3/8 b - - 0 1",
+     "color": "black",
+     "elo": 1400,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "survive",
+      "moves": 20
+     }
+    },
+    {
+     "id": "philidor",
+     "fen": "8/3k4/r7/3KP3/8/8/8/6R1 b - - 0 1",
+     "color": "black",
+     "elo": 1400,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "survive",
+      "moves": 30
+     }
+    },
+    {
+     "id": "convert",
+     "fen": "rnb1kbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1",
+     "color": "white",
+     "elo": 1000,
+     "style": "neutral",
+     "seconds": null,
+     "goal": {
+      "kind": "win",
+      "within": null
+     }
+    }
+   ]
+  }
+ ]
+}
